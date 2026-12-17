@@ -497,7 +497,7 @@ def render_page(lang, readme, data, template, version, videos):
                 f'<details class="more"><summary>{esc(summary)}</summary>'
                 f'<ul class="entries">{"".join(render_case(c) for c in rest)}</ul></details>'
             )
-        intro = (
+        top = (
             f'<p class="group-verdict">{inline(loc(cat, "verdict"))}</p>'
             f'<p class="group-hidden"><i class="key-unseen"></i><span>{esc(t["group_hidden"])} {inline(loc(cat, "what_is_hidden"))}</span></p>'
         )
@@ -505,14 +505,14 @@ def render_page(lang, readme, data, template, version, videos):
         if demo:
             about = anchor("#" + demo["case"], inline(loc(by_id[demo["case"]], "title")), external=False)
             caption = esc(t["how_caption"]).replace("{link}", about)
-            intro = (
-                f'<div class="group-top"><div>{intro}</div>'
+            top = (
+                f'<div class="group-top"><div>{top}</div>'
                 f'<figure class="group-demo">{loop(demo)}<figcaption>{caption}</figcaption></figure></div>'
             )
         groups.append(
             f'<section class="group" id="{esc(cat["id"])}">'
             f'<div class="group-head"><h2>{esc(loc(cat, "title"))}</h2><span class="group-count">{count_text(len(mine))}</span></div>'
-            f'{intro}'
+            f'{top}'
             f'<ul class="entries">{"".join(render_case(c) for c in featured)}</ul>{more}</section>'
         )
 
