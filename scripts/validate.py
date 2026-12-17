@@ -142,6 +142,14 @@ def check_case_pages(data: dict, errors: list[str]) -> None:
             errors.append(f"{file}#{case['id']}: add this line under its **Models:** line ({HOW_TO}):\n    {want}")
 
 
+def check_tables(errors: list[str]) -> None:
+    """The README tables and label definitions are generated from the data."""
+    import build_tables
+
+    for path in build_tables.stale():
+        errors.append(f"{path.relative_to(ROOT)} is out of date: run python3 scripts/build_tables.py")
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -167,6 +175,8 @@ def main() -> int:
     check_model_loop(data, errors)
     check_case_pages(data, errors)
     check_showcase(data, errors)
+    if not errors:
+        check_tables(errors)
 
     # Check all markdown files
     md_files = [

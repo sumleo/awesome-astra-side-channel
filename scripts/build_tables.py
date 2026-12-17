@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Write the README tables and the "Model in the loop" blocks from data/cases.json.
+
+    python3 scripts/build_tables.py          # rewrite the generated blocks
+    python3 scripts/build_tables.py --check  # fail if they are out of date
+
+Only the text between each pair of markers is touched:
+
+  README.md and README.zh-CN.md
+    <!-- glance:start -->      the "At a glance" table, one row per category
+    <!-- model-loop:start -->  what each "Model in the loop" label means, with counts
+    <!-- cases:start -->       each category's featured tests, with the label column
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from build_showcase import splice
+
+ROOT = Path(__file__).resolve().parent.parent
+EXAMPLES = 3  # linked examples per label in the "Model in the loop" table
+
+TEXT = {
+    "en": {
+        "file": "README.md",
+        "glance_head": "| Category | What is hidden | Cases | Summary | Details |\n|---|---|---:|---|---|",
+        "cases_head": "| Test | Input | Result & caveat | [Model in the loop](#model-loop) |\n|---|---|---|---|",
+        "notes": "notes",
+        "more": "+ {n} more cases in [{file}]({file}).",
+        "more_one": "+ 1 more case in [{file}]({file}).",
+        "loop_intro": "Does each new recording have to go through the model? Each test is tagged with what its source reported. The tag does not rate whether the result holds up.",
+        "loop_head": "| Label | What it means | Tests | Examples |\n|---|---|---:|---|",
+        "loop_total": "Tests that need the model for every new recording: {inside} of {total}.",
+    },
+    "zh": {
+        "file": "README.zh-CN.md",
+        "glance_head": "| 类别 | 隐藏了什么 | 条目数 | 小结 | 详情页 |\n|---|---|---:|---|---|",
+        "cases_head": "| 测试 | 输入 | 结果与局限 | [模型要一直参与](#model-loop) |\n|---|---|---|---|",
+        "notes": "详情",
+        "more": "+ 另有 {n} 条同类测试与补充记录见 [{file}]({file})。",
+        "more_one": "+ 另有 1 条同类测试与补充记录见 [{file}]({file})。",
+        "loop_intro": "每段新的录像或录音都要交给模型吗?每条测试按来源报告的做法标注。这个标注不评价结果是否可靠。",
+        "loop_head": "| 标注 | 含义 | 条数 | 例子 |\n|---|---|---:|---|",
+        "loop_total": "每段新的录像或录音都要交给模型的测试:{inside} 条,共 {total} 条。",
+    },
+}
+
+
+def loc(obj: dict, key: str, lang: str) -> str:
+    """A field in the given language, falling back to English."""
+    return (obj.get(f"{key}_zh") if lang == "zh" else None) or obj[key]
+
+
+def glance_block(lang: str, data: dict) -> str:
+    rows = []
+    for cat in data["categories"]:
+        n = sum(1 for c in data["cases"] if c["category"] == cat["id"])
+        name = cat["file"].rsplit("/", 1)[-1]
+        rows.append(
+            f'| [{loc(cat, "title", lang)}](#{cat["id"]}) | {loc(cat, "what_is_hidden", lang)} | {n} '
+            f'| {loc(cat, "verdict", lang)} | [{name}]({cat["file"]}) |'
+        )
+    return TEXT[lang]["glance_head"] + "\n" + "\n".join(rows)
+
+
+def loop_block(lang: str, data: dict) -> str:
+    t = TEXT[lang]
+    pages = {c["id"]: c["file"] for c in data["categories"]}
+    rows = []
+    for label in data["model_loop_labels"]:
+        mine = [c for c in data["cases"] if c["model_loop"] == label["id"]]
+        mine.sort(key=lambda c: not c.get("featured"))  # stable: featured tests first
+        examples = " · ".join(
+            f'[{loc(c, "title", lang)}]({pages[c["category"]]}#{c["id"]})' for c in mine[:EXAMPLES]
+        )
+        rows.append(f'| {loc(label, "label", lang)} | {loc(label, "meaning", lang)} | {len(mine)} | {examples} |')
+    total = len(data["cases"])
+    inside = sum(1 for c in data["cases"] if c["model_loop"] != "standalone")
+    return "\n\n".join([
+        t["loop_intro"],
+        t["loop_head"] + "\n" + "\n".join(rows),
+        t["loop_total"].format(inside=inside, total=total),
+    ])
+
+
+def cases_block(lang: str, data: dict) -> str:
+    t = TEXT[lang]
+    labels = {label["id"]: label for label in data["model_loop_labels"]}
+    parts = []
+    for cat in data["categories"]:
+        mine = [c for c in data["cases"] if c["category"] == cat["id"]]
+        shown = [c for c in mine if c.get("featured")]
+        section = [f'<a id="{cat["id"]}"></a>\n### {loc(cat, "title", lang)}', loc(cat, "verdict", lang)]
+        if shown:
+            rows = [
+                f'| [{loc(c, "title", lang)}]({c["source_url"]}) · [{t["notes"]}]({cat["file"]}#{c["id"]}) '
+                f'| {loc(c, "short_input", lang)} | {loc(c, "short_result", lang)} '
+                f'| {loc(labels[c["model_loop"]], "label", lang)} |'
+                for c in shown
+            ]
+            section.append(t["cases_head"] + "\n" + "\n".join(rows))
+        rest = len(mine) - len(shown)
+        if rest:
+            section.append(t["more_one" if rest == 1 else "more"].format(n=rest, file=cat["file"]))
+        parts.append("\n\n".join(section))
+    return "\n\n".join(parts)
+
+
+def wanted() -> dict[Path, str]:
+    """Each file with its generated blocks filled in from the data."""
+    data = json.loads((ROOT / "data" / "cases.json").read_text(encoding="utf-8"))
+    out = {}
+    for lang, t in TEXT.items():
+        path = ROOT / t["file"]
+        text = path.read_text(encoding="utf-8")
+        text = splice(text, "glance", glance_block(lang, data), path)
+        text = splice(text, "model-loop", loop_block(lang, data), path)
+        text = splice(text, "cases", cases_block(lang, data), path)
+        out[path] = text
+    return out
+
+
+def stale() -> dict[Path, str]:
+    """The files whose generated blocks no longer match the data, with the text they should hold."""
+    return {path: text for path, text in wanted().items() if path.read_text(encoding="utf-8") != text}
+
+
+def main() -> int:
+    todo = stale()
+    if "--check" in sys.argv[1:]:
+        for path in todo:
+            print(f"ERROR: {path.relative_to(ROOT)} is out of date: run python3 scripts/build_tables.py", file=sys.stderr)
+        return 1 if todo else 0
+    for path, text in todo.items():
+        path.write_text(text, encoding="utf-8")
+        print(f"updated {path.relative_to(ROOT)}")
+    if not todo:
+        print("Tables are up to date.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
