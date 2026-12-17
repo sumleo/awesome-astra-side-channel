@@ -10,6 +10,8 @@ Only the text between each pair of markers is touched:
     <!-- glance:start -->      the "At a glance" table, one row per category
     <!-- model-loop:start -->  what each "Model in the loop" label means, with counts
     <!-- cases:start -->       each category's featured tests, with the label column
+  CONTRIBUTING.md
+    <!-- model-loop:start -->  the label definitions, so collaborators read the same words
 """
 from __future__ import annotations
 
@@ -108,6 +110,14 @@ def cases_block(lang: str, data: dict) -> str:
     return "\n\n".join(parts)
 
 
+def contributing_block(data: dict) -> str:
+    rows = [
+        f'| `{label["id"]}` | {label["label"]} / {label["label_zh"]} | {label["meaning"]} |'
+        for label in data["model_loop_labels"]
+    ]
+    return "| `model_loop` | Shown as | What it means |\n|---|---|---|\n" + "\n".join(rows)
+
+
 def wanted() -> dict[Path, str]:
     """Each file with its generated blocks filled in from the data."""
     data = json.loads((ROOT / "data" / "cases.json").read_text(encoding="utf-8"))
@@ -119,6 +129,8 @@ def wanted() -> dict[Path, str]:
         text = splice(text, "model-loop", loop_block(lang, data), path)
         text = splice(text, "cases", cases_block(lang, data), path)
         out[path] = text
+    path = ROOT / "CONTRIBUTING.md"
+    out[path] = splice(path.read_text(encoding="utf-8"), "model-loop", contributing_block(data), path)
     return out
 
 

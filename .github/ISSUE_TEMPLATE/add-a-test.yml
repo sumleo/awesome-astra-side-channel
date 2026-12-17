@@ -39,6 +39,24 @@ body:
       placeholder: Got "Hello World" with both capitals.
     validations:
       required: true
+  - type: dropdown
+    id: model_loop
+    attributes:
+      label: Does each new recording have to go through the model? / 每段新的录像或录音都要交给模型吗?
+      description: Pick what the source shows; this does not rate whether the result holds up. See https://github.com/sumleo/awesome-astra-side-channel/blob/main/CONTRIBUTING.md#model-in-the-loop 按来源写的情况选,不评价结果是否可靠。
+      options:
+        - "Yes: the model looked at or listened to it and answered / 是:模型直接看或听后给出答案"
+        - "Yes, with code: the model wrote or ran code or other tools for it / 是,另写代码:模型为它写了或运行了代码或其他工具"
+        - "Yes, via an app: an app or service sends it to the model / 是,经由应用:应用或服务把它发给模型"
+        - "No: published code or a method works without the model / 否:已发布的代码或方法不需要模型"
+        - "Not sure / 不确定"
+    validations:
+      required: true
+  - type: textarea
+    id: model_loop_note
+    attributes:
+      label: Which code, tool or app? / 用了什么代码、工具或应用?
+      description: Leave empty if you picked plain "Yes". Link it if it is public. 选"是"可留空;公开的请附链接。
   - type: textarea
     id: related
     attributes:
