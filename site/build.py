@@ -63,7 +63,7 @@ TEXT = {
         "caption": "An illustration of [Kai's test](#kai-hello-world): the camera saw only his hand and the top half of the pen.",
         "explain_h": "The one-minute version",
         "q_side": "What is a side channel?",
-        "a_side": "A way to learn a secret without ever seeing it. The answer itself is never filmed. What gets filmed or recorded is something around it: how the pen wobbles, how the keys sound, what glints in an eye. Working back from those clues to the answer is a side channel.",
+        "a_side": "A way to learn a secret without being given it. The answer itself is never in the video, the recording or the picture. What the model gets is something around it: how the pen wobbles, how the keys sound, how dark each block of a mosaic is. Working back from those clues to the answer is a side channel.",
         "q_list": "What is on this page?",
         "a_list": "{n} tests in {groups} groups, each linked to the original post. Every one says what the model was given, what was hidden from it, what happened, and what to be careful about.",
         "cats": "Jump to a group",
@@ -118,13 +118,13 @@ TEXT = {
         "caption": "示意图,原型是 [Kai 的测试](#kai-hello-world):镜头里只有手和笔的上半截。",
         "explain_h": "一分钟看懂",
         "q_side": "什么是“侧信道”?",
-        "a_side": "不直接看到答案,也能把答案弄到手的办法。答案本身没被拍到,被拍到、录到的是它周围的东西:笔杆怎么晃,键盘怎么响,眼球上有什么反光。顺着这些线索倒推出答案,就是侧信道。",
+        "a_side": "不直接拿到答案,也能把答案弄到手的办法。给模型的视频、录音或图片里都没有答案本身,有的只是它周围的东西:笔杆怎么晃,键盘怎么响,马赛克每一格是深是浅。顺着这些线索倒推出答案,就是侧信道。",
         "q_list": "这个页面有什么?",
         "a_list": "{n} 条测试,分成 {groups} 类,每条都附原帖链接。每条都写明:给了模型什么,没给它什么,结果怎样,要注意什么。",
         "cats": "跳到某一类",
         "count": "{n} 条",
         "count_one": "1 条",
-        "group_hidden": "没给模型看的:",
+        "group_hidden": "没给模型的:",
         "given": "给了模型",
         "kept": "没给它",
         "caveat": "要注意:",
@@ -350,11 +350,12 @@ def render_blocks(bl, fix):
 
 
 def headline(tagline):
-    """Break the headline at its comma so each clause stays on one line."""
-    m = re.match(r"^(.*?[,\uff0c])\s*(.*)$", tagline)
-    if not m:
+    """Break the headline after each comma so each clause stays on one line."""
+    clauses = [c for c in re.split(r"(?<=[,\uff0c\u3001])\s*", tagline) if c]
+    if len(clauses) < 2:
         return esc(tagline)
-    return f"<span>{esc(m.group(1))}</span> <span>{esc(m.group(2))}</span>"
+    # Full-width punctuation carries its own space; a second one would show as a gap.
+    return "".join(f"<span>{esc(c)}</span>" + ("" if c[-1] in "\uff0c\u3001" else " ") for c in clauses).strip()
 
 
 def render_page(lang, readme, data, template, version, videos):

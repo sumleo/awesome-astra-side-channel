@@ -1,5 +1,5 @@
 name: Add a test / 提交一个测试
-description: A post, video or page where a model infers something it was not shown. 模型猜出了没给它看的东西。
+description: A post, video or page where a model infers something it was not given. 模型猜出了没给它的东西。
 title: "[Test] "
 labels: ["new entry"]
 body:

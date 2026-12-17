@@ -14,7 +14,7 @@ Failed runs, misses, and corrections are as welcome as hits. Tests on other mode
 
 ## Three rules
 
-1. Link to the original. Never re-upload other people's clips.
+1. Link to the original. Never re-upload other people's videos, recordings or images.
 2. Do not submit tests aimed at a person who did not agree to it.
 3. No instructions for targeting a specific person or account.
 

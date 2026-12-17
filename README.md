@@ -1,10 +1,10 @@
 # Awesome Astra Side Channel
 
-> What the camera didn't show, the model inferred.
+> What it never saw or heard, the model inferred.
 
 English | [中文](README.zh-CN.md) · [Website](https://sumleo.github.io/awesome-astra-side-channel/) · [Data (JSON)](data/cases.json) · [All References](cases/references.md) · [Contributing](CONTRIBUTING.md)
 
-GPT-6.3 Astra came out on December 11, 2026 and takes video and audio as native input. Within days people were posting clips where it guesses things never shown on screen: handwriting from the top half of a pen, typed words from key sounds, a phone passcode from the back of the phone.
+GPT-6.3 Astra came out on December 11, 2026 and takes video and audio as native input. Within days people were posting tests where it guesses things it was never given: handwriting from a video of the top half of a pen, typed words from a recording of the keys, a number from a pixelated screenshot.
 
 ## Watch the tests
 
@@ -262,10 +262,10 @@ Selected fact-checks and classic side-channel papers. Full lists (26 coverage ar
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) or [open an issue](../../issues/new/choose). Three rules:
 
-1. Link to the original. Never re-upload other people's clips.
+1. Link to the original. Never re-upload other people's videos, recordings or images.
 2. Do not submit tests aimed at a person who did not agree to it.
 3. No instructions for targeting a specific person or account.
 
 ## License
 
-[CC0 1.0](LICENSE). The linked posts and videos belong to their authors.
+[CC0 1.0](LICENSE). The linked posts and the videos, recordings and images in them belong to their authors.

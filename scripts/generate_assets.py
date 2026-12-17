@@ -44,7 +44,7 @@ def generate_overview_svg(data: dict) -> None:
     ]
 
     steps = [
-        ("1. Raw Input", "Video + audio stream", "Pen shaft, key clicks"),
+        ("1. Raw Input", "Video, audio or image", "Pen shaft, keys, mosaic"),
         ("2. Signal Extract", "Python + FFmpeg", "Track rod, 4-12k STFT"),
         ("3. Search / Tools", "Brute-force / OSS", "Re-pixelate, lip tools"),
         ("4. Language Prior", "LLM completion", "Poems, short phrases"),
