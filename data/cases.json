@@ -2746,6 +2746,30 @@
       "note": "Bilingual 78-record catalog including 25 Astra cases",
       "note_zh": "双语 78 条隐私推断图谱(含 25 条 Astra 案例)",
       "featured": false
+    },
+    {
+      "title": "GitHub (TKasperczyk/jarvis-arc): Skydive WebRTC media-stream analysis",
+      "title_zh": "GitHub (TKasperczyk/jarvis-arc):Skydive 实时音视频流协议分析",
+      "url": "https://github.com/TKasperczyk/jarvis-arc",
+      "note": "Independent Skydive protocol analysis and WebRTC testing; continuous screen/audio transport, not a side-channel accuracy evaluation.",
+      "note_zh": "独立 Skydive 协议分析与 WebRTC 实测;记录持续屏幕/音频传输,并非侧信道准确率评估。",
+      "featured": false
+    },
+    {
+      "title": "YouTube (@Mark_Kashef): Skydive 18-task macOS sandbox evaluation",
+      "title_zh": "YouTube (@Mark_Kashef):Skydive 18 项 macOS 沙盒实测",
+      "url": "https://www.youtube.com/watch?v=PHURcA-M8a8",
+      "note": "18 sandbox tasks testing Skydive approvals and visible-screen access; includes an uncontrolled approval discrepancy.",
+      "note_zh": "18 项沙盒任务测试 Skydive 审批行为与可见屏幕访问(含一项未受控的审批差异)。",
+      "featured": false
+    },
+    {
+      "title": "Hacker News: Opensky (turn-based alternative to Skydive)",
+      "title_zh": "Hacker News:Opensky 与 Skydive 持续流架构讨论",
+      "url": "https://news.ycombinator.com/item?id=50920909",
+      "note": "Discussion comparing local/screenshot-based alternatives with Skydive's continuous cloud-streaming architecture; no exploit test.",
+      "note_zh": "137 条评论对比本地/按轮截图替代方案与 Skydive 持续云端流架构;无利用测试。",
+      "featured": false
     }
   ],
   "papers": [

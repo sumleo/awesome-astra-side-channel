@@ -44,6 +44,9 @@ All media roundups, independent fact-checks, and related security papers referen
 | [Hacker News: OpenAI Skydive launch & privacy thread](https://news.ycombinator.com/item?id=50895017) | 1,476 comments debating continuous screen/audio streaming |
 | [GitHub (ds-kimi/keytremor): MacBook IMU keystroke side-channel](https://github.com/ds-kimi/keytremor) | Non-Astra same-wave 1D CNN accelerometer/gyroscope test |
 | [GitHub (OpenBotDetection/ai-privacy-atlas): AI Privacy Atlas](https://github.com/OpenBotDetection/ai-privacy-atlas) | Bilingual 78-record catalog including 25 Astra cases |
+| [GitHub (TKasperczyk/jarvis-arc): Skydive WebRTC media-stream analysis](https://github.com/TKasperczyk/jarvis-arc) | Independent Skydive protocol analysis and WebRTC testing; continuous screen/audio transport, not a side-channel accuracy evaluation. |
+| [YouTube (@Mark_Kashef): Skydive 18-task macOS sandbox evaluation](https://www.youtube.com/watch?v=PHURcA-M8a8) | 18 sandbox tasks testing Skydive approvals and visible-screen access; includes an uncontrolled approval discrepancy. |
+| [Hacker News: Opensky (turn-based alternative to Skydive)](https://news.ycombinator.com/item?id=50920909) | Discussion comparing local/screenshot-based alternatives with Skydive's continuous cloud-streaming architecture; no exploit test. |
 
 ## Background papers
 
