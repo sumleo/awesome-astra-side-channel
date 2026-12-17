@@ -277,6 +277,9 @@ html:lang(zh) h1 {
 }
 html:lang(zh) .qa dt { letter-spacing: 0; }
 .qa dd { margin: 0; max-width: 36em; }
+.qa .loop-list { margin: 0.75rem 0 0; padding-left: 1.2rem; }
+.qa .loop-list li + li { margin-top: 0.5rem; }
+.qa .loop-list span { display: block; color: var(--ink-2); }
 
 /* -------------------------------------------------------------- tests */
 
@@ -369,7 +372,7 @@ html:lang(zh) .setup dd { line-height: 1.65; }
 html:lang(zh) .entry h3 { letter-spacing: 0; }
 .entry p { max-width: 44em; margin: 0; overflow-wrap: anywhere; }
 .entry .src { margin-top: 0.15rem; color: var(--ink-2); font-size: 0.9375rem; }
-.entry .caveat, .entry .models { margin-top: 0.3rem; color: var(--ink-2); font-size: 0.9375rem; }
+.entry .caveat, .entry .models, .entry .loop { margin-top: 0.3rem; color: var(--ink-2); font-size: 0.9375rem; }
 .entry .caveat strong { color: var(--ink); }
 .entry .links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; margin-top: 0.65rem; font-size: 0.9375rem; }
 

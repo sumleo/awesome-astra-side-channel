@@ -99,6 +99,10 @@ TEXT = {
         "watch_here": "Watch here",
         "watch_close": "Close the video",
         "how_caption": "An illustration of {link}, not the original footage.",
+        "q_loop": "Does each new recording have to go through the model?",
+        "a_loop": "Each test is tagged with what its source reported. The tag does not rate whether the result holds up.",
+        "loop_item": "{label} ({count})",
+        "loop_tag": "Model in the loop: {label}",
     },
     "zh": {
         "html_lang": "zh-Hans",
@@ -154,6 +158,10 @@ TEXT = {
         "watch_here": "在这里看",
         "watch_close": "收起视频",
         "how_caption": "{link} 的示意动画,不是原视频。",
+        "q_loop": "每段新的录像或录音都要交给模型吗?",
+        "a_loop": "每条测试按来源报告的做法标注。这个标注不评价结果是否可靠。",
+        "loop_item": "{label}({count})",
+        "loop_tag": "模型要一直参与:{label}",
     },
 }
 
@@ -372,6 +380,8 @@ def render_page(lang, readme, data, template, version, videos):
 
     cases, categories = data["cases"], data["categories"]
     total = len(cases)
+    labels = data.get("model_loop_labels", [])
+    loop_labels = {label["id"]: label for label in labels}
 
     # --- video: the original where there is one, an illustration where not
     PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.7-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>'
@@ -446,11 +456,25 @@ def render_page(lang, readme, data, template, version, videos):
 
     # --- the one-minute explainer
     intro = [fix(p) for p in readme["intro"]]
-    qa = [
-        (t["q_side"], esc(t["a_side"])),
-        (t["q_list"], esc(t["a_list"].format(n=total, groups=len(categories)))),
-    ]
-    qa_html = "\n".join(f"<div><dt>{esc(q)}</dt><dd>{a}</dd></div>" for q, a in qa)
+    def qa_item(question, answer, id_=""):
+        attr = f' id="{esc(id_)}"' if id_ else ""
+        return f"<div{attr}><dt>{esc(question)}</dt><dd>{answer}</dd></div>"
+
+    loop_items = "".join(
+        "<li><strong>{}</strong><span>{}</span></li>".format(
+            esc(t["loop_item"].format(
+                label=loc(label, "label"),
+                count=count_text(sum(1 for c in cases if c.get("model_loop") == label["id"])),
+            )),
+            esc(loc(label, "meaning")),
+        )
+        for label in labels
+    )
+    qa_html = "\n".join([
+        qa_item(t["q_side"], esc(t["a_side"])),
+        qa_item(t["q_list"], esc(t["a_list"].format(n=total, groups=len(categories)))),
+        qa_item(t["q_loop"], f'<p>{esc(t["a_loop"])}</p><ul class="loop-list">{loop_items}</ul>', "model-loop"),
+    ])
 
     # --- the groups of tests
     def render_case(case):
@@ -462,6 +486,12 @@ def render_page(lang, readme, data, template, version, videos):
             models_html = f'<p class="models">{esc(t["models"])} {esc(joined)}</p>'
         caveat = loc(case, "caveat")
         caveat_html = f'<p class="caveat"><strong>{esc(t["caveat"])}</strong> {inline(caveat)}</p>' if caveat else ""
+        loop = loop_labels.get(case.get("model_loop"))
+        loop_html = ""
+        if loop:
+            note = loc(case, "model_loop_note")
+            tag = esc(t["loop_tag"].format(label=loc(loop, "label")))
+            loop_html = f'<p class="loop"><a href="#model-loop">{tag}</a>{" " + inline(note) if note else ""}</p>'
         links = [anchor(case["source_url"], esc(t["source"]))]
         video = videos.get(case["id"])
         if video:
@@ -479,7 +509,7 @@ def render_page(lang, readme, data, template, version, videos):
             f'<div><dt><i class="key-unseen"></i>{esc(t["kept"])}</dt><dd>{inline(loc(case, "hidden"))}</dd></div>'
             "</dl>"
             f'<p class="result">{inline(loc(case, "result"))}</p>'
-            f'{caveat_html}{models_html}<p class="links">{"".join(links)}</p></div></li>'
+            f'{caveat_html}{loop_html}{models_html}<p class="links">{"".join(links)}</p></div></li>'
         )
 
     cats, groups = [], []
