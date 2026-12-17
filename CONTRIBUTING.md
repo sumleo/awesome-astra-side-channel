@@ -28,3 +28,9 @@ Failed runs, misses, and corrections are as welcome as hits. Tests on other mode
 python3 scripts/generate_assets.py
 python3 scripts/validate.py
 ```
+
+The [website](https://sumleo.github.io/awesome-astra-side-channel/) is rebuilt from `data/cases.json` and the two READMEs whenever a pull request is merged, so there is nothing extra to regenerate. To preview it locally:
+
+```sh
+python3 site/build.py && python3 -m http.server -d _site
+```

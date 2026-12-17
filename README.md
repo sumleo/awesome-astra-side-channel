@@ -2,7 +2,7 @@
 
 > What the camera didn't show, the model inferred.
 
-English | [中文](README.zh-CN.md) · [Data (JSON)](data/cases.json) · [Samples](assets/samples/) · [All References](cases/references.md) · [Contributing](CONTRIBUTING.md)
+English | [中文](README.zh-CN.md) · [Website](https://sumleo.github.io/awesome-astra-side-channel/) · [Data (JSON)](data/cases.json) · [Samples](assets/samples/) · [All References](cases/references.md) · [Contributing](CONTRIBUTING.md)
 
 GPT-6.3 Astra came out on December 11, 2026 and takes video and audio as native input. Within days people were posting clips where it guesses things never shown on screen: handwriting from the top half of a pen, typed words from key sounds, a phone passcode from the back of the phone.
 

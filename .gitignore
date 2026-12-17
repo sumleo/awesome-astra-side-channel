@@ -1,0 +1,4 @@
+# Built by site/build.py; GitHub Actions rebuilds it on every push.
+_site/
+__pycache__/
+.DS_Store

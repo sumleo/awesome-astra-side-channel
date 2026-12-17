@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="{{html_lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" hreflang="en" href="{{url_en}}">
+<link rel="alternate" hreflang="zh-Hans" href="{{url_zh}}">
+<link rel="alternate" hreflang="x-default" href="{{url_en}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{site_name}}">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{site_url}}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFE45C">
+<link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{base}}assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}assets/style.css?v={{version}}">
+{{redirect}}
+</head>
+<body>
+<a class="skip" href="#tests">{{t_skip}}</a>
+
+<div class="pad">
+  <header class="top wrap">
+    <a class="brand" href="{{home}}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="brand-ink" d="M8 15.5c2.2-4.2 3.6 1.4 8-7" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>{{site_name}}</span>
+    </a>
+    <nav class="top-links" aria-label="{{t_site_nav}}">
+      <a href="{{other_href}}" lang="{{other_code}}" hreflang="{{other_code}}" data-set-lang="{{other}}">{{other_name}}</a>
+      <a href="{{repo_url}}">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>{{h1}}</h1>
+      <p class="lede">{{lede}}</p>
+      <p class="actions">
+        <a class="btn btn-ink" href="#tests">{{browse}}</a>
+        <a class="btn btn-line" href="#explain">{{t_what}}</a>
+      </p>
+    </div>
+
+    <figure class="demo">
+      <svg viewBox="0 0 560 410" role="img" aria-label="{{t_demo_alt}}">
+        <defs>
+          <clipPath id="in-frame"><rect x="28" y="20" width="504" height="236" rx="16"/></clipPath>
+          <clipPath id="off-frame"><rect x="0" y="256" width="560" height="154"/></clipPath>
+          <radialGradient id="frame-bg" cx="62%" cy="38%" r="80%">
+            <stop offset="0" stop-color="#22306B"/>
+            <stop offset="1" stop-color="#0E1634"/>
+          </radialGradient>
+        </defs>
+
+        <!-- off camera: the page being written on -->
+        <path class="rule" d="M28 328H532M28 384H532"/>
+        <path class="margin" d="M66 270V404"/>
+
+        <!-- on camera: the viewfinder -->
+        <rect x="28" y="20" width="504" height="236" rx="16" fill="url(#frame-bg)"/>
+        <path class="bracket" d="M44 58V40a4 4 0 0 1 4-4h18M494 36h18a4 4 0 0 1 4 4v18M516 218v18a4 4 0 0 1-4 4h-18M66 240H48a4 4 0 0 1-4-4v-18"/>
+        <circle class="rec" cx="66" cy="62" r="5.5"/>
+        <text class="rec-text" x="78" y="67">REC</text>
+        <g class="meter">
+          <rect x="62" y="202" width="4" height="22" rx="2" style="--d:.26s"/>
+          <rect x="70" y="202" width="4" height="22" rx="2" style="--d:.19s"/>
+          <rect x="78" y="202" width="4" height="22" rx="2" style="--d:.31s"/>
+          <rect x="86" y="202" width="4" height="22" rx="2" style="--d:.22s"/>
+          <rect x="94" y="202" width="4" height="22" rx="2" style="--d:.28s"/>
+          <rect x="102" y="202" width="4" height="22" rx="2" style="--d:.2s"/>
+        </g>
+
+        <!-- on camera: the path traced by the top of the pen -->
+        <g clip-path="url(#in-frame)"><g class="traces" transform="translate(74.4 -259.5)">
+          <path class="trace" pathLength="1" d="M98.4 334C95.9 351 94.4 368 94 384"/>
+          <path class="trace" pathLength="1" d="M126.4 334C123.9 351 122.4 368 123 384"/>
+          <path class="trace" pathLength="1" d="M96.1 360C105.4 357 115.4 357 124.2 359"/>
+          <path class="trace" pathLength="1" d="M136.1 371C143.1 371 155.4 368 156.9 362C158.5 355 148.6 354 143.2 359C136.7 365 134.5 378 141.1 383C146.7 387 155 384 160.5 378"/>
+          <path class="trace" pathLength="1" d="M176.4 334C173.8 352 171 372 172.3 381C173 384 175.9 385 179.2 382"/>
+          <path class="trace" pathLength="1" d="M194.4 334C191.8 352 189 372 190.3 381C191 384 193.9 385 197.2 382"/>
+          <path class="trace" pathLength="1" d="M221.4 357C213.4 356 207.7 364 208 373C208.2 382 215.8 386 223.2 382C230.6 377 232.7 364 227.3 358C225.4 356 222.4 356 220.3 358"/>
+          <path class="trace" pathLength="1" d="M262.3 335C263.9 351 265.4 368 268.1 383C273.4 368 279.6 354 285.5 344C288.4 357 291.1 371 295.1 383C300.5 367 305.9 351 310.4 334"/>
+          <path class="trace" pathLength="1" d="M331.4 357C323.4 356 317.7 364 318 373C318.2 382 325.8 386 333.2 382C340.6 377 342.7 364 337.3 358C335.4 356 332.4 356 330.3 358"/>
+          <path class="trace" pathLength="1" d="M355.4 357C355.6 366 354.8 375 354 384C355 372 360.3 358 372.2 359"/>
+          <path class="trace" pathLength="1" d="M388.4 334C385.8 352 383 372 384.3 381C385 384 387.9 385 391.2 382"/>
+          <path class="trace" pathLength="1" d="M423.9 362C419.5 355 407.4 356 403.5 367C399.5 378 405.9 385 413 384C419.1 383 423.7 376 424.2 370"/>
+          <path class="trace" pathLength="1" d="M428.4 334C425.9 351 424.2 370 424.3 380C425 384 427.9 385 431.2 382"/>
+        </g></g>
+
+        <!-- the pen: its top half is filmed, the rest is not -->
+        <g clip-path="url(#in-frame)">
+          <g class="pen" transform="translate(431.2 382)"><g transform="rotate(16)">
+            <rect x="-9" y="-238" width="18" height="196" fill="#FFC93C"/>
+            <rect x="3" y="-238" width="6" height="196" fill="#E8A61C"/>
+            <rect x="-6" y="-238" width="2.5" height="196" fill="#FFF0B5"/>
+            <rect x="-9.5" y="-270" width="19" height="38" rx="5" fill="#4763FF"/>
+            <rect x="-6" y="-264" width="2.5" height="28" rx="1.25" fill="#93A4FF"/>
+          </g></g>
+        </g>
+        <g clip-path="url(#off-frame)">
+          <g class="pen" transform="translate(431.2 382)"><g transform="rotate(16)">
+            <path class="ghost" d="M-9-270H9V-44L4-16 0 0-4-16-9-44z"/>
+          </g></g>
+        </g>
+
+        <!-- off camera: what the pen writes -->
+        <g class="writing">
+          <path class="ink" pathLength="1" d="M98.4 334C95.9 351 94.4 368 94 384"/>
+          <path class="ink" pathLength="1" d="M126.4 334C123.9 351 122.4 368 123 384"/>
+          <path class="ink" pathLength="1" d="M96.1 360C105.4 357 115.4 357 124.2 359"/>
+          <path class="ink" pathLength="1" d="M136.1 371C143.1 371 155.4 368 156.9 362C158.5 355 148.6 354 143.2 359C136.7 365 134.5 378 141.1 383C146.7 387 155 384 160.5 378"/>
+          <path class="ink" pathLength="1" d="M176.4 334C173.8 352 171 372 172.3 381C173 384 175.9 385 179.2 382"/>
+          <path class="ink" pathLength="1" d="M194.4 334C191.8 352 189 372 190.3 381C191 384 193.9 385 197.2 382"/>
+          <path class="ink" pathLength="1" d="M221.4 357C213.4 356 207.7 364 208 373C208.2 382 215.8 386 223.2 382C230.6 377 232.7 364 227.3 358C225.4 356 222.4 356 220.3 358"/>
+          <path class="ink" pathLength="1" d="M262.3 335C263.9 351 265.4 368 268.1 383C273.4 368 279.6 354 285.5 344C288.4 357 291.1 371 295.1 383C300.5 367 305.9 351 310.4 334"/>
+          <path class="ink" pathLength="1" d="M331.4 357C323.4 356 317.7 364 318 373C318.2 382 325.8 386 333.2 382C340.6 377 342.7 364 337.3 358C335.4 356 332.4 356 330.3 358"/>
+          <path class="ink" pathLength="1" d="M355.4 357C355.6 366 354.8 375 354 384C355 372 360.3 358 372.2 359"/>
+          <path class="ink" pathLength="1" d="M388.4 334C385.8 352 383 372 384.3 381C385 384 387.9 385 391.2 382"/>
+          <path class="ink" pathLength="1" d="M423.9 362C419.5 355 407.4 356 403.5 367C399.5 378 405.9 385 413 384C419.1 383 423.7 376 424.2 370"/>
+          <path class="ink" pathLength="1" d="M428.4 334C425.9 351 424.2 370 424.3 380C425 384 427.9 385 431.2 382"/>
+        </g>
+      </svg>
+
+      <p class="answer"><span>{{t_bubble_label}}</span> <strong>{{t_bubble_text}}</strong></p>
+
+      <figcaption>
+        <span class="key"><i class="key-seen"></i>{{t_seen}}</span>
+        <span class="key"><i class="key-trail"></i>{{t_trail}}</span>
+        <span class="key"><i class="key-unseen"></i>{{t_unseen}}</span>
+        <span class="caption">{{caption}}</span>
+      </figcaption>
+
+      <script>
+      // Plays once on load: the pen writes below the frame, the top of
+      // the pen leaves the same shape inside it, then the model answers.
+      // Without this script the figure simply shows the finished state.
+      (function () {
+        var fig = document.currentScript.parentNode;
+        var ink = [].slice.call(fig.querySelectorAll(".ink"));
+        var trace = [].slice.call(fig.querySelectorAll(".trace"));
+        var pens = [].slice.call(fig.querySelectorAll(".pen"));
+        if (!ink.length || !ink[0].getTotalLength || !window.requestAnimationFrame) return;
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        var SPEED = 290;   // drawing speed, in SVG units per second
+        var LIFT = 0.06;   // pause each time the pen leaves the paper
+        var WAIT = 0.5;    // pause before the first stroke
+        var clock = 0, last = null;
+        var plan = ink.map(function (path, i) {
+          var length = path.getTotalLength();
+          var from = path.getPointAtLength(0);
+          if (last) clock += LIFT + Math.hypot(from.x - last.x, from.y - last.y) / 900;
+          var step = { path: path, echo: trace[i], length: length, start: clock, end: clock + length / SPEED, from: from };
+          clock = step.end;
+          last = step.to = path.getPointAtLength(length);
+          return step;
+        });
+
+        function draw(step, amount) {
+          [step.path, step.echo].forEach(function (el) {
+            if (!el) return;
+            el.style.opacity = amount > 0 ? 1 : 0;
+            el.style.strokeDashoffset = 1 - amount;
+          });
+        }
+        function movePen(point) {
+          pens.forEach(function (pen) {
+            pen.setAttribute("transform", "translate(" + point.x.toFixed(1) + " " + point.y.toFixed(1) + ")");
+          });
+        }
+
+        plan.forEach(function (step) { draw(step, 0); });
+        movePen(plan[0].from);
+        fig.classList.add("is-playing");
+
+        var began = null;
+        function frame(now) {
+          if (began === null) began = now + WAIT * 1000;
+          var t = (now - began) / 1000;
+          var point = plan[0].from;
+          plan.forEach(function (step, i) {
+            var amount = Math.min(1, Math.max(0, (t - step.start) / (step.end - step.start)));
+            draw(step, amount);
+            if (t >= step.start && t <= step.end) {
+              point = step.path.getPointAtLength(step.length * amount);
+            } else if (t > step.end) {
+              var next = plan[i + 1];
+              if (!next) {
+                point = step.to;
+              } else if (t < next.start) {
+                var k = (t - step.end) / (next.start - step.end);
+                point = { x: step.to.x + (next.from.x - step.to.x) * k, y: step.to.y + (next.from.y - step.to.y) * k };
+              }
+            }
+          });
+          movePen(point);
+          if (t < clock) requestAnimationFrame(frame);
+          else fig.classList.remove("is-playing");
+        }
+        requestAnimationFrame(frame);
+      })();
+      </script>
+    </figure>
+  </section>
+</div>
+
+<main>
+  <section class="explain wrap" id="explain">
+    <h2>{{t_explain_h}}</h2>
+    <dl class="qa">
+{{qa}}
+    </dl>
+  </section>
+
+  <section class="marks" id="marks">
+    <div class="wrap marks-grid">
+      <div>
+        <h2>{{t_marks_h}}</h2>
+        <p class="marks-lead">{{marks_lead}}</p>
+        <p class="marks-hint">{{t_marks_hint}}</p>
+      </div>
+      <div>
+        <div class="bar" aria-hidden="true">{{bar}}</div>
+        <ul class="legend">
+{{legend}}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="tests" id="tests">
+    <nav class="cats" aria-label="{{t_cats}}">
+      <div class="wrap cats-row">
+{{cats}}
+      </div>
+    </nav>
+    <div class="wrap">
+      <p class="note" hidden data-template="{{note_template}}" data-total="{{total}}">
+        <span data-note></span>
+        <button type="button" data-clear>{{t_clear}}</button>
+      </p>
+{{groups}}
+    </div>
+  </div>
+
+  <section class="reading">
+    <div class="wrap">
+      <h2>{{t_reading_h}}</h2>
+      <div class="read-grid">
+{{reading}}
+      </div>
+    </div>
+  </section>
+
+  <section class="contribute" id="contribute">
+    <div class="wrap contribute-grid">
+      <div>
+        <h2>{{contribute_title}}</h2>
+        <p><a class="btn btn-pad" href="{{issue_url}}">{{t_submit}}</a></p>
+      </div>
+      <div class="contribute-rules">
+{{contribute_body}}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    {{footer}}
+  </div>
+</footer>
+
+<script src="{{base}}assets/app.js?v={{version}}" defer></script>
+</body>
+</html>

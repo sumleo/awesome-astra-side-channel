@@ -1,0 +1,54 @@
+# Builds the website from data/cases.json and the two READMEs, and publishes
+# it to GitHub Pages. Edit those files and the page follows on the next push.
+# On pull requests it only checks that the site still builds.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/**
+      - README.md
+      - README.zh-CN.md
+      - site/**
+      - .github/workflows/pages.yml
+  pull_request:
+    paths:
+      - data/**
+      - README.md
+      - README.zh-CN.md
+      - site/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the site
+        run: python3 site/build.py
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
