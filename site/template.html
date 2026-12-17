@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFE45C">
+<meta name="theme-color" content="#FAF4E8">
 <link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{{base}}assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{base}}assets/style.css?v={{version}}">
@@ -44,7 +44,7 @@
       <h1>{{h1}}</h1>
       <p class="lede">{{lede}}</p>
       <p class="actions">
-        <a class="btn btn-ink" href="#tests">{{browse}}</a>
+        <a class="btn btn-pen" href="#tests">{{browse}}</a>
         <a class="btn btn-line" href="#explain">{{t_what}}</a>
       </p>
     </div>
@@ -55,8 +55,8 @@
           <clipPath id="in-frame"><rect x="28" y="20" width="504" height="236" rx="16"/></clipPath>
           <clipPath id="off-frame"><rect x="0" y="256" width="560" height="154"/></clipPath>
           <radialGradient id="frame-bg" cx="62%" cy="38%" r="80%">
-            <stop offset="0" stop-color="#22306B"/>
-            <stop offset="1" stop-color="#0E1634"/>
+            <stop offset="0" stop-color="#2A261B"/>
+            <stop offset="1" stop-color="#16140E"/>
           </radialGradient>
         </defs>
 
@@ -98,11 +98,11 @@
         <!-- the pen: its top half is filmed, the rest is not -->
         <g clip-path="url(#in-frame)">
           <g class="pen" transform="translate(431.2 382)"><g transform="rotate(16)">
-            <rect x="-9" y="-238" width="18" height="196" fill="#FFC93C"/>
-            <rect x="3" y="-238" width="6" height="196" fill="#E8A61C"/>
-            <rect x="-6" y="-238" width="2.5" height="196" fill="#FFF0B5"/>
-            <rect x="-9.5" y="-270" width="19" height="38" rx="5" fill="#4763FF"/>
-            <rect x="-6" y="-264" width="2.5" height="28" rx="1.25" fill="#93A4FF"/>
+            <rect x="-9" y="-238" width="18" height="196" fill="#ECE6D4"/>
+            <rect x="3" y="-238" width="6" height="196" fill="#C9BFA6"/>
+            <rect x="-6" y="-238" width="2.5" height="196" fill="#FFFDF8"/>
+            <rect x="-9.5" y="-270" width="19" height="38" rx="5" fill="#BD5A38"/>
+            <rect x="-6" y="-264" width="2.5" height="28" rx="1.25" fill="#E39A7B"/>
           </g></g>
         </g>
         <g clip-path="url(#off-frame)">
@@ -264,7 +264,7 @@
     <div class="wrap contribute-grid">
       <div>
         <h2>{{contribute_title}}</h2>
-        <p><a class="btn btn-pad" href="{{issue_url}}">{{t_submit}}</a></p>
+        <p><a class="btn btn-amber" href="{{issue_url}}">{{t_submit}}</a></p>
       </div>
       <div class="contribute-rules">
 {{contribute_body}}

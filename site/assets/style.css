@@ -1,6 +1,10 @@
 /* Awesome Astra Side Channel
-   A yellow notepad, a ballpoint pen, and a camera frame that sees
-   only part of it. Dark = what was filmed. Yellow = what was not. */
+   A paper notepad, a terracotta pen, and a camera frame that sees
+   only part of it. Dark = what was filmed. Paper = what was not.
+
+   The colours follow cua-lite.github.io: ivory paper under a peach
+   light, taupe text, one terracotta accent, and warm near-black
+   panels where the accent turns amber. */
 
 @font-face {
   font-family: "Bricolage";
@@ -20,22 +24,38 @@
 }
 
 :root {
-  --pad: #FFE45C;
-  --pad-soft: #FFF6C7;
-  --ink: #101A3D;
-  --ink-2: #4A5475;
-  --paper: #FFFFFF;
-  --wash: #F4F6FB;
-  --line: #DFE3EE;
-  --pen: #2443E0;
-  --frame: #0E1634;
-  --rec: #F2473C;
+  /* Paper: the page, what sits on it, and the bands between sections. */
+  --paper: #FAF4E8;
+  --card: #FEFAF0;
+  --wash: #F2EADB;
+  --line: #E7DDC9;
+  --blush: #F4E5D6;
+  --peach: rgba(240, 206, 190, 0.6);
+  --peach-2: rgba(238, 210, 197, 0.45);
 
-  --ok: #0F7743;   --ok-bg: #DFF4E7;   --ok-fill: #23A862;
-  --data: #6A2FD0; --data-bg: #EEE6FD; --data-fill: #8C5BF0;
-  --clip: #4A5475; --clip-bg: #E9ECF4; --clip-fill: #9BA5C0;
-  --warn: #A54D06; --warn-bg: #FDEAD2; --warn-fill: #F08A24;
-  --miss: #BC2823; --miss-bg: #FCE2E0; --miss-fill: #E5483F;
+  /* Ink. --pen draws strokes; --pen-deep is the same pen dark enough
+     to read as text or to sit under text. */
+  --ink: #453D33;
+  --ink-2: #6F665A;
+  --pen: #BD5A38;
+  --pen-deep: #A84D2E;
+  --rec: #E5533D;
+
+  /* The camera frame and the dark sections; --amber is their accent. */
+  --frame: #16140E;
+  --frame-lit: #2A261B;
+  --frame-line: #322E22;
+  --on-frame: #ECE6D4;
+  --on-frame-2: #A49C88;
+  --amber: #EF9D62;
+
+  /* Marks. The fills stay apart for colour-blind readers; the red is
+     a brick red so it is not mistaken for the terracotta pen. */
+  --ok: #1F6B3A;   --ok-bg: #DCE8D2;   --ok-fill: #4E9A5B;
+  --data: #3D4C93; --data-bg: #DFE1EE; --data-fill: #5B6FB5;
+  --clip: #5F574C; --clip-bg: #EAE3D6; --clip-fill: #A09A94;
+  --warn: #855600; --warn-bg: #F6E5BE; --warn-fill: #E6A91F;
+  --miss: #962424; --miss-bg: #F3D9D0; --miss-fill: #A92F2F;
 
   --font: "Bricolage", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -69,7 +89,7 @@ html:lang(zh) body { line-height: 1.75; }
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
-a { color: var(--pen); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a { color: var(--pen-deep); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
 
@@ -89,7 +109,7 @@ html:lang(zh) h2 { letter-spacing: 0; line-height: 1.3; }
   z-index: 20;
   padding: 0.6rem 1rem;
   background: var(--ink);
-  color: #fff;
+  color: var(--card);
   border-radius: 0 0 8px 8px;
 }
 .skip:focus { top: 0; }
@@ -110,15 +130,20 @@ html:lang(zh) h2 { letter-spacing: 0; line-height: 1.3; }
 }
 .btn:hover { transform: translate(-1px, -2px); box-shadow: 3px 4px 0 var(--ink); }
 .btn:active { transform: none; box-shadow: none; }
-.btn-ink { background: var(--ink); color: #fff; }
-.btn-ink:hover { box-shadow: 3px 4px 0 var(--pen); }
-.btn-line { color: var(--ink); }
-.btn-pad { background: var(--pad); border-color: var(--pad); color: var(--ink); }
-.btn-pad:hover { box-shadow: 3px 4px 0 #fff; }
+.btn-pen { background: var(--pen-deep); border-color: var(--pen-deep); color: var(--card); }
+.btn-line { background: var(--card); color: var(--ink); }
+.btn-amber { background: var(--amber); border-color: var(--amber); color: var(--frame); }
+.btn-amber:hover { box-shadow: 3px 4px 0 var(--on-frame); }
 
 /* --------------------------------------------------------------- hero */
 
-.pad { background: var(--pad); }
+/* The notepad: the same paper as the page, under a peach light that
+   fades out before the hero ends. */
+.pad {
+  background:
+    radial-gradient(72% 80% at 88% 0%, var(--peach), transparent 62%),
+    radial-gradient(60% 70% at 2% 6%, var(--peach-2), transparent 64%);
+}
 
 .top {
   display: flex;
@@ -174,11 +199,11 @@ html:lang(zh) h1 {
 
 .rule { fill: none; stroke: var(--ink); stroke-opacity: 0.22; stroke-width: 1.5; }
 .margin { fill: none; stroke: var(--rec); stroke-opacity: 0.55; stroke-width: 1.5; }
-.bracket { fill: none; stroke: #fff; stroke-opacity: 0.6; stroke-width: 2; stroke-linecap: round; }
+.bracket { fill: none; stroke: var(--on-frame); stroke-opacity: 0.6; stroke-width: 2; stroke-linecap: round; }
 .rec { fill: var(--rec); }
-.rec-text { fill: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
+.rec-text { fill: var(--on-frame); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
 .meter rect {
-  fill: #fff;
+  fill: var(--on-frame);
   fill-opacity: 0.75;
   transform-box: fill-box;
   transform-origin: 50% 100%;
@@ -199,7 +224,7 @@ html:lang(zh) h1 {
   stroke-dasharray: 1;
 }
 .ink { stroke: var(--pen); stroke-width: 3.4; }
-.trace { stroke: #fff; stroke-opacity: 0.5; stroke-width: 2.2; }
+.trace { stroke: var(--on-frame); stroke-opacity: 0.5; stroke-width: 2.2; }
 
 .answer {
   display: flex;
@@ -210,13 +235,13 @@ html:lang(zh) h1 {
   margin: 0.25rem 0 0 6%;
   padding: 0.6rem 1rem 0.65rem;
   background: var(--frame);
-  color: #fff;
+  color: var(--on-frame);
   border-radius: 4px 18px 18px 18px;
   line-height: 1.3;
   transform-origin: 0 0;
   transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
-.answer span { font-size: 0.875rem; color: #B8C2EC; }
+.answer span { font-size: 0.875rem; color: var(--on-frame-2); }
 .is-playing .answer { opacity: 0; transform: translateY(0.5rem) scale(0.96); }
 .answer strong { font-size: 1.25rem; font-weight: 700; }
 
@@ -237,7 +262,7 @@ html:lang(zh) h1 {
   height: 0.55rem;
   width: 1.5rem;
   border-radius: 0;
-  background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 9' preserveAspectRatio='none'%3E%3Cpath d='M1 7C5 7 4 2 8 2s3 5 7 5 4-5 8-5' fill='none' stroke='%23101A3D' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 9' preserveAspectRatio='none'%3E%3Cpath d='M1 7C5 7 4 2 8 2s3 5 7 5 4-5 8-5' fill='none' stroke='%23453D33' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 .caption { flex-basis: 100%; max-width: 34em; }
 .caption a { color: inherit; }
@@ -288,7 +313,7 @@ html:lang(zh) .qa dt { letter-spacing: 0; }
   padding: 0.75rem 1rem;
   border: 1.5px solid transparent;
   border-radius: 12px;
-  background: var(--paper);
+  background: var(--card);
   color: inherit;
   font: inherit;
   text-align: start;
@@ -327,7 +352,7 @@ html:lang(zh) .qa dt { letter-spacing: 0; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(250, 244, 232, 0.92);
   border-bottom: 1px solid var(--line);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
@@ -352,7 +377,7 @@ html:lang(zh) .qa dt { letter-spacing: 0; }
   text-decoration: none;
   white-space: nowrap;
 }
-.cats a:hover { background: var(--pad); }
+.cats a:hover { background: var(--wash); }
 .cats a span { margin-inline-start: 0.2rem; color: var(--ink-2); font-weight: 500; }
 
 .note {
@@ -362,7 +387,7 @@ html:lang(zh) .qa dt { letter-spacing: 0; }
   gap: 0.5rem 1rem;
   margin: 2rem 0 -1rem;
   padding: 0.75rem 1rem;
-  background: var(--pad-soft);
+  background: var(--blush);
   border: 1.5px dashed var(--ink);
   border-radius: 10px;
   font-weight: 600;
@@ -372,7 +397,7 @@ html:lang(zh) .qa dt { letter-spacing: 0; }
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--ink);
-  color: #fff;
+  color: var(--card);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 700;
@@ -404,7 +429,7 @@ html:lang(zh) .group-verdict { line-height: 1.65; }
   width: fit-content;
   margin: 0 0 0.5rem;
   padding: 0.4rem 0.8rem;
-  background: var(--pad-soft);
+  background: var(--blush);
   border-radius: 8px;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -461,7 +486,7 @@ html:lang(zh) .entry h3 { letter-spacing: 0; }
 .more summary::-webkit-details-marker { display: none; }
 .more summary::after { content: "+"; font-size: 1.15em; line-height: 1; }
 .more[open] summary::after { content: "\2212"; }
-.more summary:hover { background: var(--pad); }
+.more summary:hover { background: var(--wash); }
 .is-filtered .more summary { display: none; }
 
 /* ---------------------------------------------------- further reading */
@@ -479,24 +504,24 @@ html:lang(zh) .read-block h3 { letter-spacing: 0; }
 
 /* --------------------------------------------- contributing and footer */
 
-.contribute { background: var(--frame); color: #fff; padding-block: clamp(3.5rem, 7vw, 6rem); }
-.contribute a:not(.btn) { color: var(--pad); }
-.contribute :focus-visible, .foot :focus-visible { outline-color: var(--pad); }
+.contribute { background: var(--frame); color: var(--on-frame); padding-block: clamp(3.5rem, 7vw, 6rem); }
+.contribute a:not(.btn) { color: var(--amber); }
+.contribute :focus-visible, .foot :focus-visible { outline-color: var(--amber); }
 .contribute-grid { display: grid; gap: 2rem; }
 .contribute-grid p { max-width: 36em; margin: 0 0 1.25rem; }
 .contribute-rules ul, .contribute-rules ol { margin: 0 0 1.25rem; padding-inline-start: 1.25rem; }
 .contribute-rules li { margin-bottom: 0.35rem; padding-inline-start: 0.25rem; }
-.contribute-rules li::marker { color: var(--pad); font-weight: 700; }
+.contribute-rules li::marker { color: var(--amber); font-weight: 700; }
 
 .foot {
   background: var(--frame);
-  color: #B8C2EC;
+  color: var(--on-frame-2);
   font-size: 0.9375rem;
   padding-block: 0 2.5rem;
 }
-.foot .wrap > :first-child { padding-top: 1.75rem; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.foot .wrap > :first-child { padding-top: 1.75rem; border-top: 1px solid var(--frame-line); }
 .foot p { margin: 0 0 0.35rem; }
-.foot a { color: #fff; }
+.foot a { color: var(--on-frame); }
 
 /* -------------------------------------------------------- wider screens */
 
