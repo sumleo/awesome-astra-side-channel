@@ -1,0 +1,153 @@
+/* Shared look for every demo scene. Same palette as the website
+   (site/assets/style.css): dark = what the model was given, paper =
+   what was hidden from it, terracotta = the pen, amber on dark. */
+
+@font-face {
+  font-family: "Bricolage";
+  src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 200 800;
+}
+/* Chinese text falls through to the machine's own PingFang. */
+@font-face {
+  font-family: "Demo CJK";
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("PingFang SC");
+  font-weight: 400 500;
+}
+@font-face {
+  font-family: "Demo CJK";
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("PingFang SC");
+  font-weight: 600 900;
+}
+
+:root {
+  --pad: #FAF4E8;
+  --pad-soft: #ECE6D4;
+  --ink: #453D33;
+  --ink-2: #6F665A;
+  --paper: #FEFAF0;
+  --on-frame: #ECE6D4;
+  --amber: #EF9D62;
+  --pen: #BD5A38;
+  --frame: #16140E;
+  --frame-2: #2A261B;
+  --rec: #E5533D;
+  --ok: #1F6B3A;   --ok-bg: #DCE8D2;   --ok-fill: #4E9A5B;
+  --data: #3D4C93; --data-bg: #DFE1EE; --data-fill: #5B6FB5;
+  --clip: #5F574C; --clip-bg: #EAE3D6; --clip-fill: #A09A94;
+  --warn: #855600; --warn-bg: #F6E5BE; --warn-fill: #E6A91F;
+  --miss: #962424; --miss-bg: #F3D9D0; --miss-fill: #A92F2F;
+  --font: "Bricolage", "Demo CJK", sans-serif;
+}
+
+.d-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--pad);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.d-scene * { box-sizing: border-box; margin: 0; padding: 0; }
+.d-scene svg { display: block; overflow: visible; }
+
+/* ---- header: which group, whose test, and that this is a drawing */
+.d-head {
+  position: absolute;
+  left: 40px; right: 40px; top: 26px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  white-space: nowrap;
+}
+.d-title { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; }
+.d-credit { font-size: 28px; font-weight: 600; color: var(--ink-2); }
+.d-illus {
+  margin-left: auto;
+  padding: 6px 16px 7px;
+  border: 2.5px dashed var(--ink);
+  border-radius: 999px;
+  font-size: 25px;
+  font-weight: 700;
+}
+html[lang^="zh"] .d-title { letter-spacing: 0; }
+
+/* ---- the stage (left) and the outcome column (right) */
+.d-stage { position: absolute; left: 40px; top: 108px; width: 800px; height: 580px; }
+.d-side {
+  position: absolute;
+  left: 876px; top: 108px; width: 364px; height: 580px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+}
+
+.d-cam { position: absolute; background: var(--frame); border-radius: 22px; overflow: hidden; }
+.d-ghost {
+  position: absolute;
+  border: 3px dashed var(--ink);
+  border-radius: 22px;
+  background: rgba(69, 61, 51, 0.05);
+}
+
+/* ---- labels that sit on the thing they name */
+.d-tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+html[lang^="zh"] .d-tag { letter-spacing: 0.02em; font-size: 27px; }
+.d-tag-seen { color: #ECE6D4; }
+.d-tag-seen i { width: 15px; height: 15px; border-radius: 50%; background: var(--rec); }
+.d-tag-unseen {
+  padding: 5px 14px 6px;
+  border: 2.5px dashed var(--ink);
+  border-radius: 10px;
+  background: var(--pad);
+  color: var(--ink);
+}
+
+/* ---- what the model answered */
+.d-bubble {
+  width: fit-content;
+  max-width: 364px;
+  padding: 16px 24px 20px;
+  background: var(--frame);
+  color: #ECE6D4;
+  border-radius: 6px 26px 26px 26px;
+}
+.d-bubble-label { display: block; margin-bottom: 4px; font-size: 27px; font-weight: 600; color: #A49C88; }
+.d-bubble strong { display: block; font-size: 64px; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; }
+html[lang^="zh"] .d-bubble strong { letter-spacing: 0; }
+
+/* ---- whether it held up */
+.d-verdict { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.d-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 20px 8px 14px;
+  border-radius: 12px;
+  font-size: 38px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.d-badge svg { width: 34px; height: 34px; flex: none; }
+.d-why { font-size: 29px; font-weight: 600; line-height: 1.22; color: var(--ink); text-wrap: balance; }
+html[lang^="zh"] .d-why { line-height: 1.32; }
+.d-ok .d-badge { background: var(--ok-bg); color: var(--ok); }
+.d-data .d-badge { background: var(--data-bg); color: var(--data); }
+.d-clip .d-badge { background: var(--clip-bg); color: var(--clip); }
+.d-warn .d-badge { background: var(--warn-bg); color: var(--warn); }
+.d-miss .d-badge { background: var(--miss-bg); color: var(--miss); }
+
+.d-mono { font-family: "JetBrains Mono", "Demo CJK", monospace; }

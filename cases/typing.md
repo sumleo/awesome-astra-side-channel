@@ -5,6 +5,13 @@
 > **What is hidden:** Keyboard or screen  
 > **Summary:** Needs key audio plus language priors; collapses on random characters or unfamiliar keyboards.
 
+<!-- watch:start (written by scripts/build_showcase.py) -->
+
+<p align="center"><a href="#thereal4982-typing"><img src="../assets/demos/thereal4982-typing.gif" width="640" alt="Illustration. Hands type with the keyboard out of frame while the key sound is recorded. The model gets a sentence right and random letters wrong. Marked disputed: it leaned on the key sound, not on video alone."></a></p>
+<p align="center"><sub>An illustration of <a href="#thereal4982-typing">Phone video of typing, keyboard out of frame</a>, drawn for this list. Not the original footage.</sub></p>
+
+<!-- watch:end -->
+
 ## Index
 
 | Mark | Case | Author | Date | Source |

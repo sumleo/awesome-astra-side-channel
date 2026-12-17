@@ -5,6 +5,13 @@
 > **What is hidden:** Direct evidence visible (shredded strips or photos)  
 > **Summary:** Shredded-page assembly works only when strips are spread flat; several geolocation clips are dramatized.
 
+<!-- watch:start (written by scripts/build_showcase.py) -->
+
+<p align="center"><a href="https://x.com/thijs/status/2132926162313920640"><img src="https://pbs.twimg.com/amplify_video_thumb/2132926060530675712/img/Q39clM3Jto9eb0jT.jpg" width="640" alt="Cover of the original video: P-4 cross-cut shredded documents"></a></p>
+<p align="center"><sub>▶ <a href="https://x.com/thijs/status/2132926162313920640">Watch the original on X</a> · 1:02 · <a href="#thijs-shredder">P-4 cross-cut shredded documents</a></sub></p>
+
+<!-- watch:end -->
+
 ## Index
 
 | Mark | Case | Author | Date | Source |

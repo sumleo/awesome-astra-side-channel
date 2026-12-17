@@ -1,0 +1,181 @@
+<!-- Pixelation: brute-forcing a 4-digit mosaic.
+     After coolfan's V2EX test (data/cases.json: coolfan-v2ex-mosaic).
+     The digits are this repo's own fixture (assets/samples/mosaic_test,
+     case A: 7392 with a clear "4"), in 44 blocks like the replication.
+     The mosaic and the match score are computed, not drawn. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #px-cam { left: 0; top: 0; width: 800px; height: 280px; }
+    .px-card { position: absolute; background: #FEFAF0; border-radius: 14px; }
+    .px-bits { position: absolute; }
+    .px-bits i { position: absolute; }
+    #px-ref-label { position: absolute; left: 584px; top: 236px; width: 182px; text-align: center; font-size: 24px; font-weight: 700; color: #A49C88; white-space: nowrap; }
+    #px-work { position: absolute; left: 0; top: 300px; width: 800px; height: 280px; border-radius: 22px; background: #FEFAF0; border: 3px solid #453D33; }
+    #px-how { position: absolute; left: 28px; top: 18px; font-size: 27px; font-weight: 700; white-space: nowrap; }
+    .px-arrow { position: absolute; top: 108px; font-size: 44px; font-weight: 800; color: #453D33; }
+    #px-score { position: absolute; left: 606px; top: 76px; width: 170px; font-size: 68px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    #px-score-label { position: absolute; left: 608px; top: 152px; font-size: 26px; font-weight: 700; color: #6F665A; }
+    #px-count { position: absolute; left: 28px; top: 222px; font-size: 27px; font-weight: 700; color: #6F665A; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #px-bar { position: absolute; left: 400px; top: 232px; width: 372px; height: 16px; border-radius: 8px; background: rgba(69, 61, 51, 0.14); overflow: hidden; }
+    #px-bar i { display: block; height: 100%; width: 100%; background: #BD5A38; transform-origin: 0 50%; }
+    #px-bubble strong { font-size: 96px; letter-spacing: 0; }
+    #px-sub { display: block; margin-top: 4px; font-size: 28px; font-weight: 600; color: #ECE6D4; white-space: nowrap; }
+  </style>
+
+  <div id="root" data-composition-id="px" data-width="1280" data-height="720">
+    <div id="px-scene" class="d-scene clip" data-start="0" data-duration="10" data-track-index="0">
+      <div class="d-head">
+        <span class="d-title" data-zh="马赛克">Pixelation</span>
+        <span class="d-credit" data-zh="原型：coolfan 在 V2EX 的测试，12 月 15 日">after coolfan’s test on V2EX, Dec 15</span>
+        <span class="d-illus" data-zh="示意动画，非原视频">Illustration, not the footage</span>
+      </div>
+
+      <div class="d-stage" data-layout-allow-overflow>
+        <div class="d-cam" id="px-cam">
+          <div class="px-card" style="left: 34px; top: 66px; width: 452px; height: 190px">
+            <div class="px-bits" id="px-target" style="left: 28px; top: 23px"></div>
+            <div class="px-bits" id="px-truth" style="left: 28px; top: 23px"></div>
+          </div>
+          <div class="px-card" style="left: 584px; top: 66px; width: 182px; height: 162px">
+            <div class="px-bits" id="px-ref" style="left: 46px; top: 18px"></div>
+          </div>
+          <div id="px-ref-label" data-zh="同字体，没打码">same font, clear</div>
+          <div class="d-tag d-tag-seen" style="left: 34px; top: 20px"><i></i><span data-zh="给了它：一张打码图，加一个没打码的数字">Given: a mosaic and one clear digit</span></div>
+        </div>
+        <div class="d-tag d-tag-unseen" style="left: 20px; top: 246px"><span data-zh="没给它看：这 4 位数字">Never shown: the 4 digits</span></div>
+
+        <div id="px-work">
+          <div id="px-how" data-zh="Astra 把每个数都打一遍码，再和原图比">Astra pixelates every number and compares</div>
+          <div class="px-bits" id="px-guess" style="left: 30px; top: 84px"></div>
+          <div class="px-arrow" style="left: 268px">→</div>
+          <div class="px-bits" id="px-guess-mosaic" style="left: 328px; top: 84px"></div>
+          <div id="px-score" class="d-mono">0%</div>
+          <div id="px-score-label" data-zh="吻合度">match</div>
+          <div id="px-count"></div>
+          <div id="px-bar"><i></i></div>
+        </div>
+      </div>
+
+      <div class="d-side">
+        <div class="d-bubble" id="px-bubble">
+          <span class="d-bubble-label" data-zh="Astra 的回答">Astra’s answer</span>
+          <strong class="d-mono">7392</strong>
+          <span id="px-sub" data-zh="用时约 3 分钟">in about 3 minutes</span>
+        </div>
+        <div class="d-verdict d-clip" id="px-verdict">
+          <span class="d-badge" data-icon="clip" data-zh="单条视频">Single clip</span>
+          <span class="d-why" data-zh="一共只有 1 万种可能，还有同字体的数字可以校准">Only 10,000 possibilities, plus a clear digit in the same font</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var D = window.DEMO;
+      var scene = D.setup("px-scene");
+      var zh = D.isZh();
+      var ANSWER = 7392;
+
+      // A 5x7 dot font. Each digit sits in an 11x16 cell at double size,
+      // so four digits make a 44x16 image and 4x4 blocks give 11x4 = 44.
+      var FONT = {
+        0: "01110 10001 10011 10101 11001 10001 01110", 1: "00100 01100 00100 00100 00100 00100 01110",
+        2: "01110 10001 00001 00010 00100 01000 11111", 3: "11110 00001 00001 01110 00001 00001 11110",
+        4: "00010 00110 01010 10010 11111 00010 00010", 5: "11111 10000 11110 00001 00001 10001 01110",
+        6: "00110 01000 10000 11110 10001 10001 01110", 7: "11111 00001 00010 00100 01000 01000 01000",
+        8: "01110 10001 10001 01110 10001 10001 01110", 9: "01110 10001 10001 01111 00001 00010 01100",
+      };
+      Object.keys(FONT).forEach(function (d) { FONT[d] = FONT[d].split(" "); });
+      var W = 44, H = 16;
+      function image(text) {
+        var px = new Uint8Array(W * H);
+        text.split("").forEach(function (d, n) {
+          FONT[d].forEach(function (row, r) {
+            row.split("").forEach(function (bit, c) {
+              if (bit !== "1") return;
+              for (var dy = 0; dy < 2; dy++) for (var dx = 0; dx < 2; dx++) px[(1 + r * 2 + dy) * W + n * 11 + c * 2 + dx] = 1;
+            });
+          });
+        });
+        return px;
+      }
+      function mosaic(px) {
+        var out = [];
+        for (var by = 0; by < 4; by++) for (var bx = 0; bx < 11; bx++) {
+          var sum = 0;
+          for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++) sum += px[(by * 4 + y) * W + bx * 4 + x];
+          out.push(sum / 16);
+        }
+        return out;
+      }
+      function match(a, b) {
+        var diff = 0, total = 0;
+        for (var i = 0; i < a.length; i++) { diff += Math.abs(a[i] - b[i]); total += a[i] + b[i]; }
+        return 1 - diff / total;
+      }
+      function shade(v) {
+        return "rgb(" + [254 - 185 * v, 250 - 189 * v, 240 - 189 * v].map(Math.round).join(",") + ")";
+      }
+      function pad4(n) { return ("000" + n).slice(-4); }
+
+      // Blocks and dots are made once and only recoloured afterwards.
+      function blocks(el, size) {
+        var cells = [];
+        for (var i = 0; i < 44; i++) {
+          var cell = document.createElement("i");
+          cell.style.cssText = "left:" + (i % 11) * size + "px;top:" + Math.floor(i / 11) * size + "px;width:" + size + "px;height:" + size + "px";
+          cells.push(el.appendChild(cell));
+        }
+        return cells;
+      }
+      function dots(el, size, w, h) {
+        var cells = [];
+        for (var i = 0; i < w * h; i++) {
+          var cell = document.createElement("i");
+          cell.style.cssText = "left:" + (i % w) * size + "px;top:" + Math.floor(i / w) * size + "px;width:" + size + "px;height:" + size + "px;background:#453D33";
+          cells.push(el.appendChild(cell));
+        }
+        return cells;
+      }
+      function paint(cells, px) { cells.forEach(function (cell, i) { cell.style.opacity = px[i]; }); }
+
+      var truthPx = image(pad4(ANSWER)), truthMosaic = mosaic(truthPx);
+      blocks(document.getElementById("px-target"), 36).forEach(function (cell, i) { cell.style.background = shade(truthMosaic[i]); });
+      var truth = document.getElementById("px-truth");
+      paint(dots(truth, 9, W, H), truthPx);
+      // The clear reference digit: a "4" at the same scale.
+      var ref = dots(document.getElementById("px-ref"), 9, 10, 14);
+      ref.forEach(function (cell, i) { cell.style.opacity = FONT[4][Math.floor(Math.floor(i / 10) / 2)][Math.floor((i % 10) / 2)] === "1" ? 1 : 0; });
+
+      var guess = dots(document.getElementById("px-guess"), 5, W, H);
+      var guessMosaic = blocks(document.getElementById("px-guess-mosaic"), 20);
+      var score = document.getElementById("px-score"), count = document.getElementById("px-count");
+      var bar = scene.querySelector("#px-bar i"), target = document.getElementById("px-target");
+      var bubble = document.getElementById("px-bubble"), verdict = document.getElementById("px-verdict");
+
+      D.play("px", 10, function (t) {
+        // Count up fast, then slow into the answer.
+        var n = Math.round(ANSWER * D.ease.out(D.seg(t, 0.6, 4.5)));
+        var px = image(pad4(n)), blur = mosaic(px), m = match(blur, truthMosaic), found = n === ANSWER;
+        paint(guess, px);
+        guessMosaic.forEach(function (cell, i) { cell.style.background = shade(blur[i]); });
+        score.textContent = Math.floor(m * 100) + "%";
+        score.style.color = found ? "#1F6B3A" : "#453D33";
+        bar.style.transform = "scaleX(" + m.toFixed(4) + ")";
+        bar.style.background = found ? "#4E9A5B" : "#BD5A38";
+        var shown = (n + 1).toLocaleString("en-US");
+        count.textContent = zh ? "第 " + shown + " 个，共 10,000 个" : "number " + shown + " of 10,000";
+
+        // Once it matches, the mosaic gives way to the digits under it.
+        var reveal = D.seg(t, 4.7, 5.2);
+        truth.style.opacity = reveal;
+        target.style.opacity = 1 - reveal;
+
+        D.rise(bubble, D.seg(t, 4.9, 5.3));
+        D.stamp(verdict, D.seg(t, 6.0, 6.3));
+      });
+    })();
+  </script>
+</template>

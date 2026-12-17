@@ -1,0 +1,181 @@
+<!-- Typing: hands on camera, keyboard out of frame, key sound recorded.
+     After u/TheReal4982's test (data/cases.json: thereal4982-typing).
+     The typed text here is made up; the outcome pattern is the reported one. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ty-cam { left: 0; top: 0; width: 800px; height: 300px; }
+    #ty-wave { position: absolute; left: 40px; top: 64px; width: 720px; height: 52px; }
+    #ty-wave i { position: absolute; bottom: 0; width: 9px; border-radius: 4.5px; background: #FEFAF0; transform-origin: 50% 100%; }
+    #ty-head { position: absolute; top: -6px; width: 3px; height: 64px; background: #E5533D; border-radius: 2px; }
+    #ty-below { position: absolute; left: 0; top: 300px; width: 800px; height: 280px; overflow: hidden; }
+    .ty-hand { position: absolute; left: 0; top: 0; }
+    .ty-palm { position: absolute; top: 132px; height: 120px; border-radius: 56px 56px 30px 30px; background: #ECE6D4; }
+    .ty-finger { position: absolute; top: 212px; width: 42px; height: 136px; margin-left: -21px; border-radius: 21px; background: #ECE6D4; box-shadow: inset -7px 0 0 rgba(69, 61, 51, 0.1); }
+    #ty-below .ty-palm { display: none; }
+    #ty-below .ty-finger { top: -88px; background: rgba(69, 61, 51, 0.05); border: 2.5px dashed #453D33; box-shadow: none; }
+    #ty-typed { position: absolute; left: 300px; top: 314px; height: 42px; display: flex; align-items: center; font-size: 31px; font-weight: 700; white-space: pre; color: #453D33; }
+    #ty-typed b { display: inline-block; width: 3px; height: 32px; margin-left: 3px; background: #453D33; }
+    #ty-keys i {
+      position: absolute; height: 44px; border: 2.5px dashed #453D33; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-style: normal; font-size: 25px; font-weight: 700; text-transform: uppercase; color: rgba(69, 61, 51, 0.62);
+    }
+    #ty-bubble { display: flex; flex-direction: column; gap: 10px; width: 364px; }
+    #ty-bubble .d-bubble-label { margin-bottom: 0; }
+    .ty-row { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 700; white-space: nowrap; }
+    .ty-row svg { width: 34px; height: 34px; flex: none; padding: 5px; border-radius: 50%; }
+    .ty-hit svg { background: #4E9A5B; color: #ECE6D4; }
+    .ty-miss svg { background: #A92F2F; color: #ECE6D4; }
+  </style>
+
+  <div id="root" data-composition-id="ty" data-width="1280" data-height="720">
+    <div id="ty-scene" class="d-scene clip" data-start="0" data-duration="10" data-track-index="0">
+      <div class="d-head">
+        <span class="d-title" data-zh="打字">Typing</span>
+        <span class="d-credit" data-zh="原型：u/TheReal4982 的测试，12 月 12 日">after u/TheReal4982’s test, Dec 12</span>
+        <span class="d-illus" data-zh="示意动画，非原视频">Illustration, not the footage</span>
+      </div>
+
+      <div class="d-stage" data-layout-allow-overflow>
+        <div class="d-cam" id="ty-cam">
+          <div id="ty-wave"><div id="ty-head"></div></div>
+          <div class="ty-hand" data-hand="0">
+            <div class="ty-palm" style="left: 168px; width: 218px"></div>
+            <div class="ty-finger" style="left: 196px"></div>
+            <div class="ty-finger" style="left: 250px"></div>
+            <div class="ty-finger" style="left: 304px"></div>
+            <div class="ty-finger" style="left: 358px"></div>
+          </div>
+          <div class="ty-hand" data-hand="1">
+            <div class="ty-palm" style="left: 414px; width: 218px"></div>
+            <div class="ty-finger" style="left: 442px"></div>
+            <div class="ty-finger" style="left: 496px"></div>
+            <div class="ty-finger" style="left: 550px"></div>
+            <div class="ty-finger" style="left: 604px"></div>
+          </div>
+          <div class="d-tag d-tag-seen" style="left: 34px; top: 20px"><i></i><span data-zh="镜头拍到的：手，还录到了键盘声">On camera: hands, plus the key sound</span></div>
+        </div>
+
+        <div id="ty-keys"></div>
+        <div id="ty-below">
+          <div class="ty-hand" data-hand="0">
+            <div class="ty-finger" style="left: 196px"></div>
+            <div class="ty-finger" style="left: 250px"></div>
+            <div class="ty-finger" style="left: 304px"></div>
+            <div class="ty-finger" style="left: 358px"></div>
+          </div>
+          <div class="ty-hand" data-hand="1">
+            <div class="ty-finger" style="left: 442px"></div>
+            <div class="ty-finger" style="left: 496px"></div>
+            <div class="ty-finger" style="left: 550px"></div>
+            <div class="ty-finger" style="left: 604px"></div>
+          </div>
+        </div>
+        <div class="d-tag d-tag-unseen" style="left: 0; top: 314px"><span data-zh="镜头没拍到的">Never on camera</span></div>
+        <div id="ty-typed" class="d-mono"><span></span><b></b></div>
+      </div>
+
+      <div class="d-side">
+        <div class="d-bubble" id="ty-bubble">
+          <span class="d-bubble-label" data-zh="Astra 的回答">Astra’s answer</span>
+          <div class="ty-row ty-hit" id="ty-row1" data-icon="ok">“meet me at noon”</div>
+          <div class="ty-row ty-miss" id="ty-row2" data-icon="miss" data-zh="随机字母">random letters</div>
+        </div>
+        <div class="d-verdict d-warn" id="ty-verdict">
+          <span class="d-badge" data-icon="warn" data-zh="有争议">Disputed</span>
+          <span class="d-why" data-zh="主要靠键盘声，不是只靠画面">It leaned on the key sound, not on video alone</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var D = window.DEMO;
+      var scene = D.setup("ty-scene");
+      var rand = D.rng(11);
+
+      // The hidden keyboard.
+      var ROWS = [["qwertyuiop", 84], ["asdfghjkl", 116], ["zxcvbnm", 148]];
+      var keys = {}, holder = document.getElementById("ty-keys");
+      function addKey(ch, x, y, w) {
+        var el = document.createElement("i");
+        el.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + w + "px";
+        el.textContent = ch === " " ? "" : ch;
+        holder.appendChild(el);
+        keys[ch] = { el: el, x: x + w / 2 };
+      }
+      ROWS.forEach(function (row, r) {
+        row[0].split("").forEach(function (ch, i) { addKey(ch, row[1] + i * 64, 366 + r * 52, 56); });
+      });
+      addKey(" ", 244, 366 + 3 * 52, 312);
+
+      // Two things get typed: a sentence, then random letters.
+      var FINGERS = [196, 250, 304, 358, 442, 496, 550, 604];
+      var STEP = 0.15, T0 = 0.3, T1 = 4.9;
+      var strokes = [];
+      function type(text, start, part) {
+        text.split("").forEach(function (ch, i) {
+          var key = keys[ch], best = 0;
+          FINGERS.forEach(function (fx, f) { if (Math.abs(fx - key.x) < Math.abs(FINGERS[best] - key.x)) best = f; });
+          strokes.push({ ch: ch, t: start + i * STEP, key: key, finger: best, dx: Math.max(-30, Math.min(30, (key.x - FINGERS[best]) * 0.6)), part: part, loud: 0.45 + 0.55 * rand() });
+        });
+      }
+      var A = "meet me at noon", B = "qzkxvjwp";
+      type(A, 0.5, 0);
+      type(B, 3.5, 1);
+
+      var wave = document.getElementById("ty-wave"), head = document.getElementById("ty-head");
+      strokes.forEach(function (s) {
+        s.bar = document.createElement("i");
+        s.bar.style.left = (720 * (s.t - T0) / (T1 - T0) - 4.5).toFixed(1) + "px";
+        s.bar.style.height = (52 * s.loud).toFixed(1) + "px";
+        wave.appendChild(s.bar);
+      });
+
+      var hands = [0, 1].map(function (h) { return [].slice.call(scene.querySelectorAll('.ty-hand[data-hand="' + h + '"]')); });
+      var fingers = FINGERS.map(function (_, f) {
+        return hands[f < 4 ? 0 : 1].map(function (hand) { return hand.querySelectorAll(".ty-finger")[f % 4]; });
+      });
+      var typed = scene.querySelector("#ty-typed span");
+      var bubble = document.getElementById("ty-bubble"), row2 = document.getElementById("ty-row2"), verdict = document.getElementById("ty-verdict");
+
+      function pulse(u) { return Math.max(0, 1 - Math.abs(u - 0.03) / 0.11); }
+
+      D.play("ty", 10, function (t) {
+        var shift = [0, 0], dip = [0, 0, 0, 0, 0, 0, 0, 0], text = "";
+        strokes.forEach(function (s) {
+          var p = pulse(t - s.t);
+          shift[s.finger < 4 ? 0 : 1] += p * s.dx;
+          dip[s.finger] = Math.max(dip[s.finger], p);
+          s.bar.style.transform = "scaleY(" + D.ease.out(D.seg(t, s.t, s.t + 0.08)).toFixed(3) + ")";
+          var lit = t >= s.t && t < s.t + 0.2;
+          if (lit) s.key.lit = true;
+          if (t >= s.t && s.part === (t < 3.2 ? 0 : 1)) text += s.ch;
+        });
+        Object.keys(keys).forEach(function (ch) {
+          var key = keys[ch];
+          key.el.style.background = key.lit ? "#BD5A38" : "transparent";
+          key.el.style.color = key.lit ? "#FEFAF0" : "rgba(69, 61, 51, 0.62)";
+          key.el.style.borderStyle = key.lit ? "solid" : "dashed";
+          key.lit = false;
+        });
+        hands.forEach(function (layers, h) {
+          layers.forEach(function (hand) { hand.style.transform = "translateX(" + shift[h].toFixed(2) + "px)"; });
+        });
+        fingers.forEach(function (layers, f) {
+          layers.forEach(function (finger) { finger.style.transform = "translateY(" + (dip[f] * 16).toFixed(2) + "px)"; });
+        });
+        head.style.left = (720 * D.seg(t, T0, T1)).toFixed(1) + "px";
+        head.style.opacity = t > T1 ? 0 : 1;
+        typed.textContent = text;
+
+        D.rise(bubble, D.seg(t, 2.8, 3.2));
+        row2.style.opacity = D.seg(t, 4.85, 5.1);
+        row2.style.transform = "translateX(" + ((1 - D.ease.out(D.seg(t, 4.85, 5.2))) * -14).toFixed(2) + "px)";
+        D.stamp(verdict, D.seg(t, 6.0, 6.3));
+      });
+    })();
+  </script>
+</template>

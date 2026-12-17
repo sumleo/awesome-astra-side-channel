@@ -5,6 +5,13 @@
 > **What is hidden:** Mosaic-blurred text and digits  
 > **Summary:** Re-pixelates font candidates to brute-force short numbers or public text; fails on cold chats or small blocks.
 
+<!-- watch:start (written by scripts/build_showcase.py) -->
+
+<p align="center"><a href="#coolfan-v2ex-mosaic"><img src="../assets/demos/coolfan-v2ex-mosaic.gif" width="640" alt="Illustration. A four-digit number hidden under a mosaic, next to one clear digit in the same font. The model pixelates every number from 0000 up and compares until one matches: 7392. Marked single clip: only 10,000 possibilities, plus a clear digit in the same font."></a></p>
+<p align="center"><sub>An illustration of <a href="#coolfan-v2ex-mosaic">4-digit mosaic reversed in 3 minutes</a>, drawn for this list. Not the original footage.</sub></p>
+
+<!-- watch:end -->
+
 ## Index
 
 | Mark | Case | Author | Date | Source |

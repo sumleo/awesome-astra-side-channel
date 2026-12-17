@@ -1,5 +1,6 @@
-# Builds the website from data/cases.json and the two READMEs, and publishes
-# it to GitHub Pages. Edit those files and the page follows on the next push.
+# Builds the website from data/, the two READMEs and the illustrations in
+# assets/demos/, and publishes it to GitHub Pages. Edit those files and the
+# page follows on the next push.
 # On pull requests it only checks that the site still builds.
 name: Publish website
 
@@ -8,6 +9,7 @@ on:
     branches: [main]
     paths:
       - data/**
+      - assets/demos/**
       - README.md
       - README.zh-CN.md
       - site/**
@@ -15,6 +17,7 @@ on:
   pull_request:
     paths:
       - data/**
+      - assets/demos/**
       - README.md
       - README.zh-CN.md
       - site/**

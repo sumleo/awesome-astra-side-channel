@@ -1,0 +1,406 @@
+{
+  "updated": "2026-12-17",
+  "about": "Where each case's original video lives. Written by scripts/fetch_media.py; nothing here is a copy of the video.",
+  "videos": {
+    "saad-pen-ablation": {
+      "platform": "x",
+      "id": "2131861614479769869",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2131860984587513856/img/xSB9r7Jb5YRn9wV7.jpg",
+      "width": 4,
+      "height": 5,
+      "seconds": 24
+    },
+    "kai-hello-world": {
+      "platform": "x",
+      "id": "2131982229488492833",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2131981699231997952/img/FJKZTQfL9HYFKaRy.jpg",
+      "width": 32,
+      "height": 25,
+      "seconds": 8
+    },
+    "techguyver-better-than-claude": {
+      "platform": "x",
+      "id": "2131599554143510807",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2131599483364605952/img/maDo7I-SsJBdLyYe.jpg",
+      "width": 481,
+      "height": 270,
+      "seconds": 25
+    },
+    "skalski-stick-letters": {
+      "platform": "x",
+      "id": "2132156440534270400",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132156288263983120/img/KhEweR-pJ3Yl6V4j.jpg",
+      "width": 9,
+      "height": 8,
+      "seconds": 10
+    },
+    "ice-stick-figure": {
+      "platform": "x",
+      "id": "2132086979034767730",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132086934529052672/img/O_K-jTuEIrmAbwOs.jpg",
+      "width": 3,
+      "height": 4,
+      "seconds": 20
+    },
+    "nfs360-abcd": {
+      "platform": "bilibili",
+      "id": "BV1ScCyzaEKE",
+      "poster": "https://i1.hdslb.com/bfs/archive/86e9dcd3c0aedc86e982e1c006a90a19c269d2a0.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 61
+    },
+    "dycsrl-cross-model": {
+      "platform": "bilibili",
+      "id": "BV1r5CyzXEH4",
+      "poster": "https://i2.hdslb.com/bfs/archive/cdfa8ef95acf2356238b11328d06bdd11b9fb793.jpg@640w_360h_1c.jpg",
+      "width": 3026,
+      "height": 1982,
+      "seconds": 61
+    },
+    "wangbooth-chinese": {
+      "platform": "x",
+      "id": "2131750398017012027",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2131747433516265472/img/0UWgsk-sBrDmq8ZR.jpg",
+      "width": 9,
+      "height": 16,
+      "seconds": 52
+    },
+    "xiangcao-audio-poem": {
+      "platform": "bilibili",
+      "id": "BV1hQCXz8ENS",
+      "poster": "https://i2.hdslb.com/bfs/archive/0b8194e635dae36da5866dc51afa6e4033da71db.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 109
+    },
+    "shidaduizhang-audio-writing": {
+      "platform": "bilibili",
+      "id": "BV1gqUFzZEdF",
+      "poster": "https://i0.hdslb.com/bfs/archive/4d158ffd8e8435e8070ff0d57a63afd2b807fdc5.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 90
+    },
+    "skyxiaoyu-pen": {
+      "platform": "bilibili",
+      "id": "BV1ftCUz8E6n",
+      "poster": "https://i2.hdslb.com/bfs/archive/522c869a1acb7757e89955d7eba09e2884c6f896.jpg@640w_360h_1c.jpg",
+      "width": 4094,
+      "height": 2160,
+      "seconds": 25
+    },
+    "fusheng-complex-word": {
+      "platform": "bilibili",
+      "id": "BV1vrCDzbEjd",
+      "poster": "https://i2.hdslb.com/bfs/archive/42c8572ec9e58bc40fa8eab06358af4715b9d12c.jpg@640w_360h_1c.jpg",
+      "width": 720,
+      "height": 1280,
+      "seconds": 29
+    },
+    "chaoxia-9-letters": {
+      "platform": "bilibili",
+      "id": "BV153C1zyEDR",
+      "poster": "https://i1.hdslb.com/bfs/archive/0303e2686b98bf391a5a1484e56400c6d9f04cf5.jpg@640w_360h_1c.jpg",
+      "width": 1080,
+      "height": 1920,
+      "seconds": 77
+    },
+    "hhr-13-chars": {
+      "platform": "bilibili",
+      "id": "BV1RZCSzZE4E",
+      "poster": "https://i2.hdslb.com/bfs/archive/40e420eb23f5383d892c7a709cdcad176e1d3201.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 39
+    },
+    "huaju-6-chars": {
+      "platform": "bilibili",
+      "id": "BV1BHCkzgEPy",
+      "poster": "https://i1.hdslb.com/bfs/archive/054420ae4353769e5eafc4e42c8c3bd5a57f2ead.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 61
+    },
+    "tripfz-6min": {
+      "platform": "bilibili",
+      "id": "BV1aqC2z1EbC",
+      "poster": "https://i0.hdslb.com/bfs/archive/3e2a53da5a810a0a74971e3bbdf4fbcc6edcf5fe.jpg@640w_360h_1c.jpg",
+      "width": 960,
+      "height": 1920,
+      "seconds": 17
+    },
+    "huanle-tracking-adjust": {
+      "platform": "bilibili",
+      "id": "BV1UNC2zqE7H",
+      "poster": "https://i2.hdslb.com/bfs/archive/e86cdffaaf96cd581a97e59407fe0fac16f5adee.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 38
+    },
+    "caoyifan-8s": {
+      "platform": "bilibili",
+      "id": "BV15DCCzgEzA",
+      "poster": "https://i0.hdslb.com/bfs/archive/db1283549b7b6e2681031466d1d6a799d76d3875.jpg@640w_360h_1c.jpg",
+      "width": 3840,
+      "height": 2160,
+      "seconds": 61
+    },
+    "floydbishop-186-frames": {
+      "platform": "youtube",
+      "id": "TuoWDKsftJk",
+      "poster": "https://i.ytimg.com/vi/TuoWDKsftJk/maxresdefault.jpg",
+      "width": 16,
+      "height": 9
+    },
+    "op7418-typing-audio": {
+      "platform": "x",
+      "id": "2132000510773432730",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132000435322179584/img/rIgqNVAnFsIEjd7A.jpg",
+      "width": 16,
+      "height": 9,
+      "seconds": 20
+    },
+    "ajiang-backspace-audio": {
+      "platform": "bilibili",
+      "id": "BV1juUGzvEvh",
+      "poster": "https://i1.hdslb.com/bfs/archive/42851c55666899bbd8fbc7bdb6cd8b9d769a6cee.jpg@640w_360h_1c.jpg",
+      "width": 3840,
+      "height": 2160,
+      "seconds": 295
+    },
+    "qimaomao-hinted-sentences": {
+      "platform": "bilibili",
+      "id": "BV19pCQzhE14"
+    },
+    "zhang-baoqing-persistent": {
+      "platform": "x",
+      "id": "2132043418088206589",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2131957509783224320/img/Kh_R7m-kr9yyS05f.jpg",
+      "width": 9,
+      "height": 16,
+      "seconds": 103
+    },
+    "pobi-classical-poem": {
+      "platform": "bilibili",
+      "id": "BV1FnC2ztE2V",
+      "poster": "https://i0.hdslb.com/bfs/archive/ff32822b3f7c0cd78d0f3fe70f6d6eb716801758.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 192
+    },
+    "coolish-typing-video": {
+      "platform": "x",
+      "id": "2132492456851829048",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132492117809487872/img/vXIlmBa3Psz2WA7N.jpg",
+      "width": 1186,
+      "height": 667,
+      "seconds": 31
+    },
+    "localghost-air-typing": {
+      "platform": "x",
+      "id": "2133295916090261980",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2133294543600746496/img/1Csf8aeXi5wdRHvA.jpg",
+      "width": 16,
+      "height": 9,
+      "seconds": 22
+    },
+    "intelligence-phone-pin": {
+      "platform": "x",
+      "id": "2132995321836052915",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132995235936628736/img/ArmXB97lpdgHe3Q1.jpg",
+      "width": 16,
+      "height": 9,
+      "seconds": 30
+    },
+    "caleb-retraction": {
+      "platform": "x",
+      "id": "2132211633027961219",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132211075206479872/img/FhHeTrv2g064eG3D.jpg",
+      "width": 16,
+      "height": 9,
+      "seconds": 25
+    },
+    "chinese-dialect-lip": {
+      "platform": "bilibili",
+      "id": "BV1zjUuzAE9D",
+      "poster": "https://i0.hdslb.com/bfs/archive/10c3fd6fabb6a461f9bc391e2400b45c4659f450.jpg@640w_360h_1c.jpg",
+      "width": 1080,
+      "height": 1920,
+      "seconds": 46
+    },
+    "lakshya-zero-audio-lip": {
+      "platform": "x",
+      "id": "2132681247487074457",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132681207351750657/img/KAYR-dgpZ5KzrehP.jpg",
+      "width": 1,
+      "height": 1,
+      "seconds": 48
+    },
+    "paper-flicker-movie": {
+      "platform": "bilibili",
+      "id": "BV1tcUuz5Emt",
+      "poster": "https://i2.hdslb.com/bfs/archive/fdf50d56a69c4dfa4860ae56d182ea84a3df5187.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 58
+    },
+    "doctoryev-eye-reflection": {
+      "platform": "x",
+      "id": "2132540568379220366",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132539846120087552/img/Q2ntThYpOvT4t7ZU.jpg",
+      "width": 16,
+      "height": 9,
+      "seconds": 9
+    },
+    "trackoor-paper-webcam": {
+      "platform": "x",
+      "id": "2132669826766414203",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132669175235809280/img/YPoo4bquBa92Vlu-.jpg",
+      "width": 14,
+      "height": 9,
+      "seconds": 15
+    },
+    "xiaoyu-ad-vs-gray": {
+      "platform": "bilibili",
+      "id": "BV1NTUuzgEcF",
+      "poster": "https://i0.hdslb.com/bfs/archive/081fd0147ee0efe1cbb4190dae41bfcd25f868e1.jpg@640w_360h_1c.jpg",
+      "width": 1080,
+      "height": 1920,
+      "seconds": 31
+    },
+    "ajiang-wechat-30-lines": {
+      "platform": "bilibili",
+      "id": "BV1juUGzvEvh",
+      "poster": "https://i1.hdslb.com/bfs/archive/42851c55666899bbd8fbc7bdb6cd8b9d769a6cee.jpg@640w_360h_1c.jpg",
+      "width": 3840,
+      "height": 2160,
+      "seconds": 295
+    },
+    "dice-under-cup": {
+      "platform": "x",
+      "id": "2132494564850282712",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132494320624336896/img/c9WB8NwAQafFia0e.jpg",
+      "width": 16,
+      "height": 9,
+      "seconds": 50
+    },
+    "compass-water-volume": {
+      "platform": "bilibili",
+      "id": "BV1cWUwzLEv5",
+      "poster": "https://i0.hdslb.com/bfs/archive/01c13dce6fbfa41d00623aa05e72440503c35236.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 89
+    },
+    "quanquan-hot-water": {
+      "platform": "bilibili",
+      "id": "BV1E7UTzREje",
+      "poster": "https://i2.hdslb.com/bfs/archive/0ae3552e33d75f32d89d9212223603e08a3d8796.jpg@640w_360h_1c.jpg",
+      "width": 3840,
+      "height": 2160,
+      "seconds": 547
+    },
+    "lawery-56s-scene": {
+      "platform": "x",
+      "id": "2131565952256930149",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2131554565254176768/img/tg0IDGVgTTY7GMAP.jpg",
+      "width": 4,
+      "height": 5,
+      "seconds": 56
+    },
+    "atareh-car-audio": {
+      "platform": "x",
+      "id": "2132229301802295714",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132228375754543104/img/gODsS8MHjCVzPJdq.jpg",
+      "width": 1,
+      "height": 1,
+      "seconds": 56
+    },
+    "raychui-mahjong-call": {
+      "platform": "youtube",
+      "id": "6p_uQrRhAF8",
+      "poster": "https://i.ytimg.com/vi/6p_uQrRhAF8/maxresdefault.jpg",
+      "width": 16,
+      "height": 9
+    },
+    "zheryouliao-23-shuffle": {
+      "platform": "bilibili",
+      "id": "BV1i5UAzgExr",
+      "poster": "https://i1.hdslb.com/bfs/archive/0ca320e6fbf5f2820e6ae3749a45caec97b11906.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 89
+    },
+    "yike-go-nigiri": {
+      "platform": "bilibili",
+      "id": "BV1o6UMzoEea",
+      "poster": "https://i0.hdslb.com/bfs/archive/fa3b5dcb5c474ed66c4e5943302aca6b05195880.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 70
+    },
+    "paradigma-card-shuffle": {
+      "platform": "x",
+      "id": "2132805792831299735",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132805737512390656/img/aA1flasViQiS1orL.jpg",
+      "width": 9,
+      "height": 16,
+      "seconds": 35
+    },
+    "thijs-shredder": {
+      "platform": "x",
+      "id": "2132926162313920640",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2132926060530675712/img/Q39clM3Jto9eb0jT.jpg",
+      "width": 16,
+      "height": 9,
+      "seconds": 62
+    },
+    "chasheng-16-strips": {
+      "platform": "youtube",
+      "id": "Vxv6zkmdtyc",
+      "poster": "https://i.ytimg.com/vi/Vxv6zkmdtyc/maxresdefault.jpg",
+      "width": 16,
+      "height": 9
+    },
+    "spacekangaroo-gemini-torn": {
+      "platform": "youtube",
+      "id": "yyZWQ8q6l4M",
+      "poster": "https://i.ytimg.com/vi/yyZWQ8q6l4M/maxresdefault.jpg",
+      "width": 16,
+      "height": 9
+    },
+    "asiaintel-myanmar-drone": {
+      "platform": "x",
+      "id": "2131853420709793890",
+      "poster": "https://pbs.twimg.com/amplify_video_thumb/2131851203256446976/img/IMZlXS2U1ZcmUQ01.jpg",
+      "width": 16,
+      "height": 9,
+      "seconds": 19
+    },
+    "matiks-four-photos": {
+      "platform": "bilibili",
+      "id": "BV1GTUKzkE3R",
+      "poster": "https://i2.hdslb.com/bfs/archive/2091531d4f0eefb10105f9f335bccf7adfdbb9cd.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 788
+    },
+    "chaoyang-ferry-photo": {
+      "platform": "bilibili",
+      "id": "BV1EbmDzGEpE",
+      "poster": "https://i0.hdslb.com/bfs/archive/716e41d9c1ff4ff492e66af563d127fddacf6f01.jpg@640w_360h_1c.jpg",
+      "width": 1440,
+      "height": 1080,
+      "seconds": 82
+    },
+    "dramatized-geo-disclaimers": {
+      "platform": "bilibili",
+      "id": "BV1Z1UgzwERV",
+      "poster": "https://i1.hdslb.com/bfs/archive/1b662efbfb0bdda11218e6badfcffb4e1c7254f7.jpg@640w_360h_1c.jpg",
+      "width": 1920,
+      "height": 1080,
+      "seconds": 82
+    }
+  }
+}

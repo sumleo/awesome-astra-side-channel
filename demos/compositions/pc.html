@@ -1,0 +1,152 @@
+<!-- Phone passcode: the camera sees the back of the phone.
+     After the Intelligence test (data/cases.json: intelligence-phone-pin).
+     The digits tapped here are made up; the scores are the reported ones. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #pc-cam { left: 0; top: 0; width: 430px; height: 580px; }
+    #pc-phone { position: absolute; left: 110px; top: 96px; width: 210px; height: 420px; }
+    #pc-back { position: absolute; inset: 0; border-radius: 34px; background: #BD5A38; box-shadow: inset -10px 0 0 rgba(0, 0, 0, 0.16); }
+    #pc-bump { position: absolute; left: 20px; top: 20px; width: 84px; height: 84px; border-radius: 24px; background: #8E4127; }
+    #pc-bump i { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: #16140E; border: 4px solid #E39A7B; }
+    .pc-grip { position: absolute; left: -26px; width: 64px; height: 44px; border-radius: 22px; background: #ECE6D4; box-shadow: inset 0 -7px 0 rgba(69, 61, 51, 0.1); }
+    #pc-palm { position: absolute; left: 268px; top: 300px; width: 104px; height: 300px; border-radius: 52px 52px 0 0; background: #ECE6D4; box-shadow: inset -9px 0 0 rgba(69, 61, 51, 0.1); }
+    #pc-front { left: 480px; top: 56px; width: 300px; height: 524px; border-radius: 40px; }
+    #pc-dots { position: absolute; left: 0; right: 0; top: 46px; display: flex; justify-content: center; gap: 22px; }
+    #pc-dots i { width: 24px; height: 24px; border-radius: 50%; border: 3px solid #453D33; }
+    #pc-pad i {
+      position: absolute; width: 68px; height: 68px; border-radius: 50%; border: 2.5px dashed #453D33;
+      display: flex; align-items: center; justify-content: center;
+      font-style: normal; font-size: 32px; font-weight: 700; color: rgba(69, 61, 51, 0.6);
+    }
+    #pc-thumb { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; border: 3px dashed #453D33; background: rgba(36, 67, 224, 0.18); }
+    #pc-board { width: 364px; padding: 18px 22px 22px; }
+    #pc-board .d-bubble-label { margin-bottom: 12px; }
+    .pc-row { display: flex; align-items: center; height: 46px; font-size: 32px; font-weight: 700; white-space: nowrap; }
+    .pc-row > span:first-child { width: 96px; }
+    .pc-row em { display: flex; gap: 9px; margin-right: 14px; }
+    .pc-row em i { width: 24px; height: 24px; border-radius: 50%; border: 3px solid #7A7262; }
+    .pc-row b { font-weight: 800; }
+    .pc-row u { text-decoration: none; color: #A49C88; font-weight: 600; font-size: 29px; }
+  </style>
+
+  <div id="root" data-composition-id="pc" data-width="1280" data-height="720">
+    <div id="pc-scene" class="d-scene clip" data-start="0" data-duration="10" data-track-index="0">
+      <div class="d-head">
+        <span class="d-title" data-zh="手机密码">Phone passcode</span>
+        <span class="d-credit" data-zh="原型：Intelligence 的测试，12 月 16 日">after Intelligence’s test, Dec 16</span>
+        <span class="d-illus" data-zh="示意动画，非原视频">Illustration, not the footage</span>
+      </div>
+
+      <div class="d-stage" data-layout-allow-overflow>
+        <div class="d-cam" id="pc-cam">
+          <div id="pc-palm"></div>
+          <div id="pc-phone">
+            <div id="pc-back"><div id="pc-bump"><i style="left: 10px; top: 10px"></i><i style="left: 46px; top: 46px"></i></div></div>
+            <div class="pc-grip" style="top: 196px"></div>
+            <div class="pc-grip" style="top: 250px"></div>
+            <div class="pc-grip" style="top: 304px"></div>
+            <div class="pc-grip" style="top: 358px"></div>
+          </div>
+          <div class="d-tag d-tag-seen" style="left: 30px; top: 24px"><i></i><span data-zh="镜头拍到的：手机背面">On camera: the back</span></div>
+        </div>
+
+        <div class="d-ghost" id="pc-front">
+          <div id="pc-dots"><i></i><i></i><i></i><i></i></div>
+          <div id="pc-pad"></div>
+          <div id="pc-thumb"></div>
+        </div>
+        <div class="d-tag d-tag-unseen" style="left: 480px; top: 0"><span data-zh="镜头没拍到的：屏幕">Never on camera: the screen</span></div>
+      </div>
+
+      <div class="d-side">
+        <div class="d-bubble" id="pc-board">
+          <span class="d-bubble-label" data-zh="5 段视频，各猜 10 次">5 clips, 10 guesses each</span>
+          <div class="pc-row" id="pc-r0"><span>Astra</span><em><i></i><i></i><i></i><i></i><i></i></em><b>4/5</b></div>
+          <div class="pc-row" id="pc-r1"><span>Neon</span><em><i></i><i></i><i></i><i></i><i></i></em><b>1/5</b></div>
+          <div class="pc-row" id="pc-r2"><span>Opus</span><u data-zh="5 段全部拒绝">refused all 5</u></div>
+        </div>
+        <div class="d-verdict d-data" id="pc-verdict">
+          <span class="d-badge" data-icon="data" data-zh="有数据">Measured</span>
+          <span class="d-why" data-zh="只有 5 段视频，方法没公开，还没人复现">Only five clips. Method unpublished, not yet repeated</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var D = window.DEMO;
+      var scene = D.setup("pc-scene");
+
+      // The hidden keypad.
+      var pad = document.getElementById("pc-pad"), keys = {};
+      "123456789 0".split("").forEach(function (ch, i) {
+        if (ch === " ") return;
+        var x = 34 + (i % 3) * 82, y = 112 + Math.floor(i / 3) * 96;
+        var el = document.createElement("i");
+        el.style.cssText = "left:" + x + "px;top:" + y + "px";
+        el.textContent = ch;
+        pad.appendChild(el);
+        keys[ch] = { el: el, x: x + 34, y: y + 34 };
+      });
+
+      // Two of the five clips: four taps each.
+      var taps = [];
+      [["4826", 0.6], ["1973", 3.3]].forEach(function (clip, c) {
+        clip[0].split("").forEach(function (ch, i) { taps.push({ key: keys[ch], t: clip[1] + i * 0.55, clip: c, n: i }); });
+      });
+
+      var phone = document.getElementById("pc-phone"), thumb = document.getElementById("pc-thumb");
+      var dots = [].slice.call(scene.querySelectorAll("#pc-dots i"));
+      var board = document.getElementById("pc-board"), verdict = document.getElementById("pc-verdict");
+      var rows = [0, 1, 2].map(function (r) { return document.getElementById("pc-r" + r); });
+      var pips = rows.map(function (row) { return [].slice.call(row.querySelectorAll("em i")); });
+      var HITS = [4, 1, 0], ROW_AT = [3.5, 4.3, 4.9];
+
+      D.play("pc", 10, function (t) {
+        // The thumb glides from key to key; each tap nudges the phone.
+        var pos = { x: taps[0].key.x, y: taps[0].key.y }, nudge = { x: 0, y: 0, r: 0 }, press = 0, clip = t < 3.0 ? 0 : 1, entered = 0;
+        taps.forEach(function (tap, i) {
+          var prev = taps[i - 1];
+          if (prev && t > prev.t) {
+            var k = D.ease.inOut(D.seg(t, prev.t + 0.08, tap.t - 0.06));
+            pos = { x: D.lerp(prev.key.x, tap.key.x, k), y: D.lerp(prev.key.y, tap.key.y, k) };
+          }
+          var p = Math.max(0, 1 - Math.abs(t - tap.t - 0.04) / 0.13);
+          press = Math.max(press, p);
+          // Seen from behind, left and right are mirrored.
+          nudge.x += p * (150 - tap.key.x) * 0.05;
+          nudge.y += p * (tap.key.y - 290) * 0.03;
+          nudge.r += p * (150 - tap.key.x) * 0.022;
+          tap.key.lit = tap.key.lit || (t >= tap.t && t < tap.t + 0.24);
+          if (tap.clip === clip && t >= tap.t) entered++;
+        });
+        if (t > 2.7 && t < 3.0) entered = 0;
+        Object.keys(keys).forEach(function (ch) {
+          var key = keys[ch];
+          key.el.style.background = key.lit ? "#BD5A38" : "transparent";
+          key.el.style.color = key.lit ? "#FEFAF0" : "rgba(69, 61, 51, 0.6)";
+          key.el.style.borderStyle = key.lit ? "solid" : "dashed";
+          key.lit = false;
+        });
+        dots.forEach(function (dot, i) { dot.style.background = i < entered ? "#453D33" : "transparent"; });
+        thumb.style.transform = "translate(" + pos.x.toFixed(1) + "px," + pos.y.toFixed(1) + "px) scale(" + (1 - press * 0.16).toFixed(3) + ")";
+        phone.style.transform = "translate(" + nudge.x.toFixed(2) + "px," + nudge.y.toFixed(2) + "px) rotate(" + nudge.r.toFixed(3) + "deg)";
+
+        D.rise(board, D.seg(t, 3.0, 3.4));
+        rows.forEach(function (row, r) {
+          var k = D.seg(t, ROW_AT[r], ROW_AT[r] + 0.3);
+          row.style.opacity = k;
+          row.style.transform = "translateX(" + ((1 - D.ease.out(k)) * -14).toFixed(2) + "px)";
+          pips[r].forEach(function (pip, i) {
+            var on = i < HITS[r] && t >= ROW_AT[r] + 0.25 + i * 0.14;
+            pip.style.background = on ? "#EF9D62" : "transparent";
+            pip.style.borderColor = on ? "#EF9D62" : "#7A7262";
+          });
+        });
+        D.stamp(verdict, D.seg(t, 6.0, 6.3));
+      });
+    })();
+  </script>
+</template>

@@ -22,6 +22,7 @@
 <link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{{base}}assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{base}}assets/style.css?v={{version}}">
+<link rel="stylesheet" href="{{base}}assets/watch.css?v={{version}}">
 {{redirect}}
 </head>
 <body>
@@ -213,6 +214,7 @@
 </div>
 
 <main>
+{{watch}}
   <section class="explain wrap" id="explain">
     <h2>{{t_explain_h}}</h2>
     <dl class="qa">
@@ -280,5 +282,6 @@
 </footer>
 
 <script src="{{base}}assets/app.js?v={{version}}" defer></script>
+<script src="{{base}}assets/watch.js?v={{version}}" defer></script>
 </body>
 </html>

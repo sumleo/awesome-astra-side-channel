@@ -10,9 +10,85 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 标记:`✅` 已复现 · `📊` 有数据(多次测试) · `🎬` 单条视频 · `⚠️` 有争议或已更正 · `❌` 没猜中
 
-![信号链路与案例分布](assets/overview.svg)
+## 直接看测试
+
+<!-- showcase:start (written by scripts/build_showcase.py, do not edit by hand) -->
+
+**原视频。** 点封面跳到原帖看视频。在[网页版](https://sumleo.github.io/awesome-astra-side-channel/#watch)里,90 条测试中有 51 条可以直接播放。
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://x.com/hqmank/status/2131982229488492833"><img src="https://pbs.twimg.com/amplify_video_thumb/2131981699231997952/img/FJKZTQfL9HYFKaRy.jpg" width="100%" alt="原视频封面:只看半截笔杆猜出 &quot;Hello World&quot;"></a><br>
+✅ <b><a href="cases/handwriting.md#kai-hello-world">只看半截笔杆猜出 &quot;Hello World&quot;</a></b><br>
+<sub>▶ <a href="https://x.com/hqmank/status/2131982229488492833">去 X 看原视频</a> · 0:08 · 猜中 &quot;Hello World&quot; 含大小写(字大且写得慢)</sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://x.com/Intelligence_ai/status/2132995321836052915"><img src="https://pbs.twimg.com/amplify_video_thumb/2132995235936628736/img/ArmXB97lpdgHe3Q1.jpg" width="100%" alt="原视频封面:五段视频,屏幕完全遮住猜手机密码"></a><br>
+📊 <b><a href="cases/passcode.md#intelligence-phone-pin">五段视频,屏幕完全遮住猜手机密码</a></b><br>
+<sub>▶ <a href="https://x.com/Intelligence_ai/status/2132995321836052915">去 X 看原视频</a> · 0:30 · 十次内:Astra 4/5,Neon 1/5,Opus 0/5</sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://x.com/weiyux2021/status/2132494564850282712"><img src="https://pbs.twimg.com/amplify_video_thumb/2132494320624336896/img/c9WB8NwAQafFia0e.jpg" width="100%" alt="原视频封面:听声猜骰盅点数(1 次命中 vs. 多方翻车)"></a><br>
+⚠️ <b><a href="cases/sound-alone.md#dice-under-cup">听声猜骰盅点数(1 次命中 vs. 多方翻车)</a></b><br>
+<sub>▶ <a href="https://x.com/weiyux2021/status/2132494564850282712">去 X 看原视频</a> · 0:50 · 原片猜中;TVBS、凰家、9 万次模拟等多方翻车</sub>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<a href="https://x.com/trackoor/status/2132669826766414203"><img src="https://pbs.twimg.com/amplify_video_thumb/2132669175235809280/img/YPoo4bquBa92Vlu-.jpg" width="100%" alt="原视频封面:白纸挡住摄像头还原屏幕"></a><br>
+🎬 <b><a href="cases/reflections-and-light.md#trackoor-paper-webcam">白纸挡住摄像头还原屏幕</a></b><br>
+<sub>▶ <a href="https://x.com/trackoor/status/2132669826766414203">去 X 看原视频</a> · 0:15 · 还原 2×2 网格并在 78 秒认出视频</sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://www.youtube.com/watch?v=6p_uQrRhAF8"><img src="https://i.ytimg.com/vi/6p_uQrRhAF8/maxresdefault.jpg" width="100%" alt="原视频封面:通话背景音里听出打麻将"></a><br>
+🎬 <b><a href="cases/sound-alone.md#raychui-mahjong-call">通话背景音里听出打麻将</a></b><br>
+<sub>▶ <a href="https://www.youtube.com/watch?v=6p_uQrRhAF8">去 YouTube 看原视频</a> · 28 秒内从音频认出麻将声</sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://www.bilibili.com/video/BV1ScCyzaEKE/"><img src="https://i1.hdslb.com/bfs/archive/86e9dcd3c0aedc86e982e1c006a90a19c269d2a0.jpg@640w_360h_1c.jpg" width="100%" alt="原视频封面:A/B/C/D 四选一,三种输入条件"></a><br>
+📊 <b><a href="cases/handwriting.md#nfs360-abcd">A/B/C/D 四选一,三种输入条件</a></b><br>
+<sub>▶ <a href="https://www.bilibili.com/video/BV1ScCyzaEKE/">去 B 站 看原视频</a> · 1:01 · 三路均 10/10(四选一,单人一轮)</sub>
+</td>
+</tr>
+</table>
+
+**没有视频的,用动画示意。** 这些测试只发了帖子或文章,没有视频。动画是按原帖写的做法和结果为本列表画的,不是实拍。
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="cases/typing.md#thereal4982-typing"><img src="assets/demos/thereal4982-typing.zh.gif" width="100%" alt="示意动画:镜头只拍到打字的手,键盘在画面外,但录到了键盘声。模型猜对了一句话,随机字母没猜对。标记为有争议:主要靠键盘声,不是只靠画面。"></a><br>
+⚠️ <b><a href="cases/typing.md#thereal4982-typing">手机拍打字,键盘不入镜</a></b><br>
+<sub>示意动画 · <a href="https://www.reddit.com/r/OpenAI/comments/1yj4jm9/">原帖</a> · 靠声音答出单词;随机字符基本失败</sub>
+</td>
+<td width="50%" valign="top">
+<a href="cases/lip-reading.md#volkov-podcast-lip"><img src="assets/demos/volkov-podcast-lip.zh.gif" width="100%" alt="示意动画:一段静音的说话视频,一共 184 个词。模型自己只读对 15 个(8.2%);调用 4 个读唇工具后读对 132 个(71.7%)。标记为有数据:只测了一段 52 秒的视频,大部分是外部工具读出来的。"></a><br>
+📊 <b><a href="cases/lip-reading.md#volkov-podcast-lip">拿自己的 52 秒播客片段做静音盲测</a></b><br>
+<sub>示意动画 · <a href="https://www.tokenpost.com/news/technology/76517">原帖</a> · 纯模型 8.2% → 调 4 个开源模型后 71.7%</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="cases/pixelation.md#coolfan-v2ex-mosaic"><img src="assets/demos/coolfan-v2ex-mosaic.zh.gif" width="100%" alt="示意动画:一个被打码的 4 位数,旁边有一个同字体、没打码的数字。模型从 0000 起把每个数都打一遍码再比对,直到吻合:7392。标记为单条视频:一共只有 1 万种可能,还有同字体的数字可以校准。"></a><br>
+🎬 <b><a href="cases/pixelation.md#coolfan-v2ex-mosaic">3 分钟还原 4 位数字马赛克</a></b><br>
+<sub>示意动画 · <a href="https://www.v2ex.com/t/1264816">原帖</a> · 约 3 分钟还原 4 位数(1 万种组合)</sub>
+</td>
+<td width="50%" valign="top">
+<a href="cases/cards-and-objects.md#zimubang-cut-deck"><img src="assets/demos/zimubang-cut-deck.zh.gif" width="100%" alt="示意动画:一副顺序已知的牌在镜头前被切了一次。模型说最上面是红桃 8(第 16 张),实际是黑桃 10(第 11 张)。标记为没猜中。"></a><br>
+❌ <b><a href="cases/cards-and-objects.md#zimubang-cut-deck">切牌猜顶牌</a></b><br>
+<sub>示意动画 · <a href="https://www.zhihu.com/question/2079054472190469850/answer/2116322388166165958">原帖</a> · 猜错(红桃 8 vs. 实际黑桃 10)</sub>
+</td>
+</tr>
+</table>
+
+想自己试试?拿[自测样本](#可复现样本)去跑任意模型,或者把你看到的测试[提交上来](../../issues/new/choose)。
+
+<!-- showcase:end -->
 
 ## 一览
+
+![信号链路与案例分布](assets/overview.svg)
 
 | 类别 | 隐藏了什么 | 条目数 | 目前已知结论 | 详情页 |
 |---|---|---:|---|---|

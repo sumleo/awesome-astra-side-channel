@@ -6,7 +6,11 @@
 Nothing on the page is typed in twice. Content comes from:
 
   data/cases.json   every test, the groups they belong to, coverage,
-                    papers and related lists (English and Chinese)
+                    papers and related lists (English and Chinese), plus
+                    which tests open the page ("showcase") and which have
+                    an illustration ("demos", rendered into assets/demos/)
+  data/media.json   where each test's original video lives, written by
+                    scripts/fetch_media.py; the page plays it from there
   README.md and     the headline, the two intro paragraphs, the table
   README.zh-CN.md   of reproducible samples, the contributing rules and
                     the license line
@@ -102,6 +106,18 @@ TEXT = {
         "updated": "Data last updated {date}.",
         "built": "This page is built from [data/cases.json](data/cases.json) and the README. To change it, edit the list on [GitHub](.).",
         "site_nav": "Site",
+        "watch_h": "Watch the tests",
+        "watch_lead": "The original videos play right here, straight from X, YouTube and Bilibili. Where a test has no video, an illustration stands in.",
+        "watch_count": "{n} of the {total} tests have an original video you can play on this page.",
+        "play_label": "Play the original video from {where}: {title}",
+        "open_on": "Open on {where}",
+        "where_x": "X",
+        "where_youtube": "YouTube",
+        "where_bilibili": "Bilibili",
+        "illus": "Illustration",
+        "watch_here": "Watch here",
+        "watch_close": "Close the video",
+        "how_caption": "An illustration of {link}, not the original footage.",
     },
     "zh": {
         "html_lang": "zh-Hans",
@@ -151,6 +167,18 @@ TEXT = {
         "updated": "数据更新于 {date}。",
         "built": "本页由 [data/cases.json](data/cases.json) 和 README 自动生成。想改内容,请到 [GitHub](.) 上编辑列表。",
         "site_nav": "站点",
+        "watch_h": "直接看测试",
+        "watch_lead": "原视频就在这里播放,来自 X、YouTube 和 B 站。没有视频的测试,用示意动画代替。",
+        "watch_count": "{total} 条测试里,有 {n} 条可以直接在本页播放原视频。",
+        "play_label": "播放 {where} 上的原视频:{title}",
+        "open_on": "去 {where} 看",
+        "where_x": "X",
+        "where_youtube": "YouTube",
+        "where_bilibili": "B 站",
+        "illus": "示意动画",
+        "watch_here": "在这里看",
+        "watch_close": "收起视频",
+        "how_caption": "{link} 的示意动画,不是原视频。",
     },
 }
 
@@ -398,7 +426,7 @@ def headline(tagline):
     return f"<span>{esc(m.group(1))}</span> <span>{esc(m.group(2))}</span>"
 
 
-def render_page(lang, readme, data, template, version):
+def render_page(lang, readme, data, template, version, videos):
     fix = POLISH[lang]
     t = {k: fix(v) for k, v in TEXT[lang].items()}
     marks = MARK_TEXT[lang]
@@ -427,6 +455,78 @@ def render_page(lang, readme, data, template, version):
     cases, categories = data["cases"], data["categories"]
     total = len(cases)
     counts = {key: sum(1 for c in cases if status_of(c) == key) for key in marks}
+
+    # --- video: the original where there is one, an illustration where not
+    PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.7-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>'
+    by_id = {c["id"]: c for c in cases}
+    # An illustration only stands in where there is no original video.
+    demos = {d["case"]: d for d in data.get("demos", []) if d["case"] in by_id and d["case"] not in videos}
+    suffix = ".zh" if lang == "zh" else ""
+
+    def where(video):
+        return t["where_" + video["platform"]]
+
+    def clock(seconds):
+        return f"{seconds // 60}:{seconds % 60:02d}"
+
+    def play_attrs(case, video):
+        """A link to the original that watch.js turns into a player in place."""
+        return (
+            f'href="{esc(case["source_url"])}" target="_blank" rel="noopener" '
+            f'data-embed="{esc(video["platform"])}" data-id="{esc(video["id"])}" '
+            f'data-ratio="{video.get("width", 16) / video.get("height", 9):.3f}" '
+            f'data-open="{esc(t["open_on"].format(where=where(video)))}"'
+        )
+
+    def poster_link(case, video):
+        label = t["play_label"].format(where=where(video), title=plain(loc(case, "title")))
+        img = ""
+        if video.get("poster"):
+            img = f'<img src="{esc(video["poster"])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+        length = f' · {clock(video["seconds"])}' if video.get("seconds") else ""
+        return (
+            f'<a class="play" {play_attrs(case, video)} aria-label="{esc(label)}">{img}'
+            f'<span class="play-btn">{PLAY}</span>'
+            f'<span class="play-where">{esc(where(video))}{length}</span></a>'
+        )
+
+    def loop(demo):
+        name = demo["case"] + suffix
+        return (
+            f'<video data-loop autoplay muted loop playsinline preload="metadata" width="1280" height="720" '
+            f'poster="{base}assets/demos/{esc(name)}.jpg" aria-label="{esc(loc(demo, "alt"))}">'
+            f'<source src="{base}assets/demos/{esc(name)}.mp4" type="video/mp4"></video>'
+        )
+
+    shots = []
+    for case_id in data.get("showcase", []):
+        case = by_id.get(case_id)
+        if not case:
+            sys.exit(f'data/cases.json: "showcase" names a case that does not exist: {case_id}')
+        kind = ""
+        if case_id in videos:
+            media = poster_link(case, videos[case_id])
+        elif case_id in demos:
+            media = loop(demos[case_id])
+            kind = f'<span class="shot-kind">{esc(t["illus"])}</span>'
+        else:
+            sys.exit(f'data/cases.json: showcase case {case_id} has neither a video in data/media.json nor a demo.')
+        key = status_of(case)
+        shots.append(
+            f'<li class="shot"><div class="shot-media">{media}</div>'
+            f'<div class="shot-text"><p class="shot-tags">{badge(key, case)}{kind}</p>'
+            f'<h3>{anchor("#" + case_id, inline(loc(case, "title")), external=False)}</h3>'
+            f'<p>{inline(loc(case, "short_result"))}</p></div></li>'
+        )
+    watch = ""
+    if shots:
+        playable = sum(1 for c in cases if c["id"] in videos)
+        watch = (
+            '<section class="watch" id="watch"><div class="wrap">'
+            f'<h2>{esc(t["watch_h"])}</h2>'
+            f'<p class="watch-lead">{esc(t["watch_lead"])} {esc(t["watch_count"].format(n=playable, total=total))}</p>'
+            f'<ul class="shots">{"".join(shots)}</ul></div></section>'
+        )
 
     # --- the one-minute explainer
     intro = [fix(p) for p in readme["intro"]]
@@ -473,6 +573,12 @@ def render_page(lang, readme, data, template, version):
         caveat = loc(case, "caveat")
         caveat_html = f'<p class="caveat"><strong>{esc(t["caveat"])}</strong> {inline(caveat)}</p>' if caveat else ""
         links = [anchor(case["source_url"], esc(t["source"]))]
+        video = videos.get(case["id"])
+        if video:
+            links.insert(0, (
+                f'<a class="watch-here" {play_attrs(case, video)} data-close="{esc(t["watch_close"])}">'
+                f'{PLAY}<span>{esc(t["watch_here"])}</span></a>'
+            ))
         links += [anchor(url, esc(fix(name))) for name, url in (case.get("more_links") or {}).items()]
         return (
             f'<li class="entry" id="{esc(case["id"])}" data-status="{key}">{badge(key, case)}'
@@ -501,11 +607,22 @@ def render_page(lang, readme, data, template, version):
                 f'<details class="more"><summary>{esc(summary)}</summary>'
                 f'<ul class="entries">{"".join(render_case(c) for c in rest)}</ul></details>'
             )
+        intro = (
+            f'<p class="group-verdict">{inline(loc(cat, "verdict"))}</p>'
+            f'<p class="group-hidden"><i class="key-unseen"></i><span>{esc(t["group_hidden"])} {inline(loc(cat, "what_is_hidden"))}</span></p>'
+        )
+        demo = next((demos[c["id"]] for c in mine if c["id"] in demos), None)
+        if demo:
+            about = anchor("#" + demo["case"], inline(loc(by_id[demo["case"]], "title")), external=False)
+            caption = esc(t["how_caption"]).replace("{link}", about)
+            intro = (
+                f'<div class="group-top"><div>{intro}</div>'
+                f'<figure class="group-demo">{loop(demo)}<figcaption>{caption}</figcaption></figure></div>'
+            )
         groups.append(
             f'<section class="group" id="{esc(cat["id"])}">'
             f'<div class="group-head"><h2>{esc(loc(cat, "title"))}</h2><span class="group-count">{count_text(len(mine))}</span></div>'
-            f'<p class="group-verdict">{inline(loc(cat, "verdict"))}</p>'
-            f'<p class="group-hidden"><i class="key-unseen"></i><span>{esc(t["group_hidden"])} {inline(loc(cat, "what_is_hidden"))}</span></p>'
+            f'{intro}'
             f'<ul class="entries">{"".join(render_case(c) for c in featured)}</ul>{more}</section>'
         )
 
@@ -577,6 +694,7 @@ def render_page(lang, readme, data, template, version):
         "lede": inline(intro[0]) if intro else "",
         "browse": esc(t["browse"].format(n=total)),
         "caption": inline(t["caption"]),
+        "watch": watch,
         "qa": qa_html,
         "bar": bar,
         "legend": legend_html,
@@ -618,18 +736,32 @@ def main():
         if not doc["tagline"] or not doc["intro"]:
             sys.exit(f"{SOURCES[lang]}: could not find the headline quote or the intro paragraph.")
 
+    media_path = ROOT / "data" / "media.json"
+    videos = json.loads(media_path.read_text(encoding="utf-8")).get("videos", {}) if media_path.exists() else {}
+
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SITE / "assets", OUT / "assets")
+    # The illustrations: the page uses the MP4s and their posters. The
+    # GIFs in the same folder are for the READMEs and stay behind.
+    (OUT / "assets" / "demos").mkdir(exist_ok=True)
+    for demo in data.get("demos", []):
+        if demo["case"] in videos:
+            continue  # the original video is shown instead
+        for suffix in (".mp4", ".jpg", ".zh.mp4", ".zh.jpg"):
+            source = ROOT / "assets" / "demos" / (demo["case"] + suffix)
+            if not source.exists():
+                sys.exit(f"assets/demos/{source.name} is missing: run python3 scripts/render_demos.py")
+            shutil.copy2(source, OUT / "assets" / "demos" / source.name)
 
     digest = hashlib.sha256()
-    for name in ("style.css", "app.js"):
+    for name in ("style.css", "watch.css", "app.js", "watch.js"):
         digest.update((SITE / "assets" / name).read_bytes())
     version = digest.hexdigest()[:8]
 
     template = (SITE / "template.html").read_text(encoding="utf-8")
     for lang, doc in readmes.items():
-        page = render_page(lang, doc, data, template, version)
+        page = render_page(lang, doc, data, template, version, videos)
         target = OUT / TEXT[lang]["path"] / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")

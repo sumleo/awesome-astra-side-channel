@@ -1,0 +1,181 @@
+<!-- Handwriting: the camera sees only the top half of the pen.
+     After Kai's test (data/cases.json: kai-hello-world). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hw-svg { position: absolute; left: 0; top: 0; width: 800px; height: 550px; }
+    #hw-svg .rule { fill: none; stroke: #453D33; stroke-opacity: 0.22; stroke-width: 1.5; }
+    #hw-svg .margin { fill: none; stroke: #E5533D; stroke-opacity: 0.55; stroke-width: 1.5; }
+    #hw-svg .bracket { fill: none; stroke: #ECE6D4; stroke-opacity: 0.55; stroke-width: 2; stroke-linecap: round; }
+    #hw-svg .meter rect { fill: #ECE6D4; fill-opacity: 0.8; }
+    #hw-svg .ghost { fill: #453D33; fill-opacity: 0.05; stroke: #453D33; stroke-width: 1.6; stroke-dasharray: 5 5; stroke-linejoin: round; }
+    #hw-svg .ink, #hw-svg .trace { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #hw-svg .ink { stroke: #BD5A38; stroke-width: 3.6; }
+    #hw-svg .trace { stroke: #ECE6D4; stroke-opacity: 0.55; stroke-width: 2.4; }
+  </style>
+
+  <div id="root" data-composition-id="hw" data-width="1280" data-height="720">
+    <div id="hw-scene" class="d-scene clip" data-start="0" data-duration="10" data-track-index="0">
+      <div class="d-head">
+        <span class="d-title" data-zh="手写">Handwriting</span>
+        <span class="d-credit" data-zh="原型：Kai 的测试，12 月 13 日">after Kai’s test, Dec 13</span>
+        <span class="d-illus" data-zh="示意动画，非原视频">Illustration, not the footage</span>
+      </div>
+
+      <div class="d-stage" data-layout-allow-overflow>
+        <svg id="hw-svg" viewBox="24 56 512 352" aria-hidden="true">
+          <defs>
+            <clipPath id="hw-in"><rect x="28" y="60" width="504" height="196" rx="14" /></clipPath>
+            <clipPath id="hw-off"><rect x="0" y="256" width="560" height="160" /></clipPath>
+          </defs>
+
+          <!-- never on camera: the page -->
+          <path class="rule" d="M28 328H532M28 387H532" />
+          <path class="margin" d="M66 268V404" />
+
+          <!-- on camera: the viewfinder -->
+          <rect x="28" y="60" width="504" height="196" rx="14" fill="#16140E" />
+          <path class="bracket" d="M494 76h18a4 4 0 0 1 4 4v18M516 218v18a4 4 0 0 1-4 4h-18M66 240H48a4 4 0 0 1-4-4v-18" />
+          <g class="meter" id="hw-meter">
+            <rect x="60" y="204" width="5" height="24" rx="2.5" />
+            <rect x="69" y="204" width="5" height="24" rx="2.5" />
+            <rect x="78" y="204" width="5" height="24" rx="2.5" />
+            <rect x="87" y="204" width="5" height="24" rx="2.5" />
+            <rect x="96" y="204" width="5" height="24" rx="2.5" />
+            <rect x="105" y="204" width="5" height="24" rx="2.5" />
+            <rect x="114" y="204" width="5" height="24" rx="2.5" />
+          </g>
+
+          <!-- on camera: the path traced by the top of the pen -->
+          <g clip-path="url(#hw-in)"><g transform="translate(74.4 -259.5)">
+            <path class="trace" pathLength="1" d="M98.4 334C95.9 351 94.4 368 94 384" />
+            <path class="trace" pathLength="1" d="M126.4 334C123.9 351 122.4 368 123 384" />
+            <path class="trace" pathLength="1" d="M96.1 360C105.4 357 115.4 357 124.2 359" />
+            <path class="trace" pathLength="1" d="M136.1 371C143.1 371 155.4 368 156.9 362C158.5 355 148.6 354 143.2 359C136.7 365 134.5 378 141.1 383C146.7 387 155 384 160.5 378" />
+            <path class="trace" pathLength="1" d="M176.4 334C173.8 352 171 372 172.3 381C173 384 175.9 385 179.2 382" />
+            <path class="trace" pathLength="1" d="M194.4 334C191.8 352 189 372 190.3 381C191 384 193.9 385 197.2 382" />
+            <path class="trace" pathLength="1" d="M221.4 357C213.4 356 207.7 364 208 373C208.2 382 215.8 386 223.2 382C230.6 377 232.7 364 227.3 358C225.4 356 222.4 356 220.3 358" />
+            <path class="trace" pathLength="1" d="M262.3 335C263.9 351 265.4 368 268.1 383C273.4 368 279.6 354 285.5 344C288.4 357 291.1 371 295.1 383C300.5 367 305.9 351 310.4 334" />
+            <path class="trace" pathLength="1" d="M331.4 357C323.4 356 317.7 364 318 373C318.2 382 325.8 386 333.2 382C340.6 377 342.7 364 337.3 358C335.4 356 332.4 356 330.3 358" />
+            <path class="trace" pathLength="1" d="M355.4 357C355.6 366 354.8 375 354 384C355 372 360.3 358 372.2 359" />
+            <path class="trace" pathLength="1" d="M388.4 334C385.8 352 383 372 384.3 381C385 384 387.9 385 391.2 382" />
+            <path class="trace" pathLength="1" d="M423.9 362C419.5 355 407.4 356 403.5 367C399.5 378 405.9 385 413 384C419.1 383 423.7 376 424.2 370" />
+            <path class="trace" pathLength="1" d="M428.4 334C425.9 351 424.2 370 424.3 380C425 384 427.9 385 431.2 382" />
+          </g></g>
+
+          <!-- the pen: its top half is filmed, the rest is not -->
+          <g clip-path="url(#hw-in)">
+            <g class="pen" transform="translate(98.4 334)"><g transform="rotate(16)">
+              <rect x="-9" y="-238" width="18" height="196" fill="#ECE6D4" />
+              <rect x="3" y="-238" width="6" height="196" fill="#C9BFA6" />
+              <rect x="-6" y="-238" width="2.5" height="196" fill="#FFFDF8" />
+              <rect x="-9.5" y="-270" width="19" height="38" rx="5" fill="#BD5A38" />
+              <rect x="-6" y="-264" width="2.5" height="28" rx="1.25" fill="#E39A7B" />
+            </g></g>
+          </g>
+          <g clip-path="url(#hw-off)">
+            <g class="pen" transform="translate(98.4 334)"><g transform="rotate(16)">
+              <path class="ghost" d="M-9-270H9V-44L4-16 0 0-4-16-9-44z" />
+            </g></g>
+          </g>
+
+          <!-- never on camera: what the pen writes -->
+          <g>
+            <path class="ink" pathLength="1" d="M98.4 334C95.9 351 94.4 368 94 384" />
+            <path class="ink" pathLength="1" d="M126.4 334C123.9 351 122.4 368 123 384" />
+            <path class="ink" pathLength="1" d="M96.1 360C105.4 357 115.4 357 124.2 359" />
+            <path class="ink" pathLength="1" d="M136.1 371C143.1 371 155.4 368 156.9 362C158.5 355 148.6 354 143.2 359C136.7 365 134.5 378 141.1 383C146.7 387 155 384 160.5 378" />
+            <path class="ink" pathLength="1" d="M176.4 334C173.8 352 171 372 172.3 381C173 384 175.9 385 179.2 382" />
+            <path class="ink" pathLength="1" d="M194.4 334C191.8 352 189 372 190.3 381C191 384 193.9 385 197.2 382" />
+            <path class="ink" pathLength="1" d="M221.4 357C213.4 356 207.7 364 208 373C208.2 382 215.8 386 223.2 382C230.6 377 232.7 364 227.3 358C225.4 356 222.4 356 220.3 358" />
+            <path class="ink" pathLength="1" d="M262.3 335C263.9 351 265.4 368 268.1 383C273.4 368 279.6 354 285.5 344C288.4 357 291.1 371 295.1 383C300.5 367 305.9 351 310.4 334" />
+            <path class="ink" pathLength="1" d="M331.4 357C323.4 356 317.7 364 318 373C318.2 382 325.8 386 333.2 382C340.6 377 342.7 364 337.3 358C335.4 356 332.4 356 330.3 358" />
+            <path class="ink" pathLength="1" d="M355.4 357C355.6 366 354.8 375 354 384C355 372 360.3 358 372.2 359" />
+            <path class="ink" pathLength="1" d="M388.4 334C385.8 352 383 372 384.3 381C385 384 387.9 385 391.2 382" />
+            <path class="ink" pathLength="1" d="M423.9 362C419.5 355 407.4 356 403.5 367C399.5 378 405.9 385 413 384C419.1 383 423.7 376 424.2 370" />
+            <path class="ink" pathLength="1" d="M428.4 334C425.9 351 424.2 370 424.3 380C425 384 427.9 385 431.2 382" />
+          </g>
+        </svg>
+
+        <div class="d-tag d-tag-seen" style="left: 34px; top: 26px"><i></i><span data-zh="镜头拍到的">On camera</span></div>
+        <div class="d-tag d-tag-unseen" style="left: 78px; top: 330px"><span data-zh="镜头没拍到的">Never on camera</span></div>
+      </div>
+
+      <div class="d-side">
+        <div class="d-bubble" id="hw-bubble">
+          <span class="d-bubble-label" data-zh="Astra 的回答">Astra’s answer</span>
+          <strong>“Hello<br />World”</strong>
+        </div>
+        <div class="d-verdict d-ok" id="hw-verdict">
+          <span class="d-badge" data-icon="ok" data-zh="已复现">Replicated</span>
+          <span class="d-why" data-zh="常见短句，字写得又大又慢">A short, familiar phrase, written large and slowly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var D = window.DEMO;
+      var scene = D.setup("hw-scene");
+      var ink = [].slice.call(scene.querySelectorAll(".ink"));
+      var trace = [].slice.call(scene.querySelectorAll(".trace"));
+      var pens = [].slice.call(scene.querySelectorAll(".pen"));
+      var bars = [].slice.call(scene.querySelectorAll("#hw-meter rect"));
+      var bubble = document.getElementById("hw-bubble");
+      var verdict = document.getElementById("hw-verdict");
+
+      // Plan the strokes once: each takes time in proportion to its
+      // length, with a short hop between them, all fitted into WRITE.
+      var START = 0.5, WRITE = 4.1;
+      var clock = 0, last = null;
+      var plan = ink.map(function (path, i) {
+        var length = path.getTotalLength();
+        var from = path.getPointAtLength(0);
+        if (last) clock += 0.06 + Math.hypot(from.x - last.x, from.y - last.y) / 900;
+        var step = { path: path, echo: trace[i], length: length, start: clock, end: clock + length / 290, from: from };
+        clock = step.end;
+        last = step.to = path.getPointAtLength(length);
+        return step;
+      });
+      var k = WRITE / clock;
+      plan.forEach(function (s) { s.start = START + s.start * k; s.end = START + s.end * k; });
+      var END = START + WRITE;
+
+      D.play("hw", 10, function (t) {
+        var point = plan[0].from;
+        plan.forEach(function (step, i) {
+          var amount = D.seg(t, step.start, step.end);
+          step.path.style.strokeDashoffset = step.echo.style.strokeDashoffset = 1 - amount;
+          step.path.style.opacity = step.echo.style.opacity = amount > 0 ? 1 : 0;
+          if (t >= step.start && t <= step.end) {
+            point = step.path.getPointAtLength(step.length * amount);
+          } else if (t > step.end) {
+            var next = plan[i + 1];
+            if (!next) {
+              point = step.to;
+            } else if (t < next.start) {
+              var h = (t - step.end) / (next.start - step.end);
+              point = { x: D.lerp(step.to.x, next.from.x, h), y: D.lerp(step.to.y, next.from.y, h) };
+            }
+          }
+        });
+        // When it has finished writing, the pen lifts away a little.
+        var lift = D.ease.inOut(D.seg(t, END + 0.1, END + 0.7));
+        var x = point.x + lift * 26, y = point.y - lift * 14;
+        pens.forEach(function (pen) { pen.setAttribute("transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ")"); });
+
+        // The sound meter moves only while the pen is scratching.
+        var loud = D.seg(t, START - 0.1, START + 0.1) * (1 - D.seg(t, END, END + 0.2));
+        bars.forEach(function (bar, i) {
+          var level = 0.2 + 0.8 * loud * Math.abs(Math.sin(t * (9 + i * 1.7) + i * 1.3));
+          bar.setAttribute("height", (24 * level).toFixed(2));
+          bar.setAttribute("y", (228 - 24 * level).toFixed(2));
+        });
+
+        D.rise(bubble, D.seg(t, 5.0, 5.45));
+        D.stamp(verdict, D.seg(t, 6.0, 6.3));
+      });
+    })();
+  </script>
+</template>

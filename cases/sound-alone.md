@@ -5,6 +5,13 @@
 > **What is hidden:** Entire scene (no video or occluded cup)  
 > **Summary:** Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing fails most reruns.
 
+<!-- watch:start (written by scripts/build_showcase.py) -->
+
+<p align="center"><a href="https://x.com/weiyux2021/status/2132494564850282712"><img src="https://pbs.twimg.com/amplify_video_thumb/2132494320624336896/img/c9WB8NwAQafFia0e.jpg" width="640" alt="Cover of the original video: A die under a cup (1 hit vs. 5 misses)"></a></p>
+<p align="center"><sub>▶ <a href="https://x.com/weiyux2021/status/2132494564850282712">Watch the original on X</a> · 0:50 · <a href="#dice-under-cup">A die under a cup (1 hit vs. 5 misses)</a></sub></p>
+
+<!-- watch:end -->
+
 ## Index
 
 | Mark | Case | Author | Date | Source |

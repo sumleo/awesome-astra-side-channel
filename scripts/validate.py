@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Validate data/cases.json, Markdown links/anchors, and README/README.zh-CN parity."""
+"""Validate data/cases.json, Markdown links/anchors, README/README.zh-CN parity,
+and the showcase (videos, illustrations and the generated blocks that show them)."""
 
 from __future__ import annotations
 
@@ -38,8 +39,9 @@ def collect_anchors(md_path: pathlib.Path) -> set[str]:
 
 def check_local_links(md_path: pathlib.Path, errors: list[str]) -> None:
     text = md_path.read_text(encoding="utf-8")
-    # Match markdown links and images
-    for target in re.findall(r"\[[^\]]*\]\(([^)\s]+)\)", text):
+    # Match markdown links and images, and links and images written as HTML
+    targets = re.findall(r"\[[^\]]*\]\(([^)\s]+)\)", text) + re.findall(r'(?:href|src)="([^"]+)"', text)
+    for target in targets:
         if target.startswith(("http://", "https://", "mailto:")):
             continue
         if target.startswith("#"):
@@ -57,6 +59,43 @@ def check_local_links(md_path: pathlib.Path, errors: list[str]) -> None:
         if anchor and resolved.is_file() and resolved.suffix == ".md":
             if anchor not in collect_anchors(resolved):
                 errors.append(f"{md_path.relative_to(ROOT)}: broken anchor #{anchor} in {path_part}")
+
+
+def check_showcase(data: dict, errors: list[str]) -> None:
+    """The tests picked to open the README and the site, and what is shown for each."""
+    import build_showcase
+
+    case_ids = {c["id"] for c in data["cases"]}
+    media_path = ROOT / "data" / "media.json"
+    if not media_path.exists():
+        errors.append("Missing data/media.json: run python3 scripts/fetch_media.py")
+        return
+    videos = json.loads(media_path.read_text(encoding="utf-8"))["videos"]
+    for cid in sorted(set(videos) - case_ids):
+        errors.append(f"data/media.json lists a video for an unknown case: {cid}")
+
+    drawn = set()
+    for demo in data.get("demos", []):
+        cid = demo["case"]
+        drawn.add(cid)
+        if cid not in case_ids:
+            errors.append(f'"demos" names an unknown case: {cid}')
+        for suffix in (".gif", ".mp4", ".jpg", ".zh.gif", ".zh.mp4", ".zh.jpg"):
+            if not (ROOT / "assets" / "demos" / (cid + suffix)).exists():
+                errors.append(f"Missing assets/demos/{cid}{suffix}: run python3 scripts/render_demos.py")
+        for key in ("alt", "alt_zh"):
+            if not demo.get(key):
+                errors.append(f'"demos" entry for {cid} has no {key} (the description read out by screen readers)')
+
+    for cid in data.get("showcase", []):
+        if cid not in case_ids:
+            errors.append(f'"showcase" names an unknown case: {cid}')
+        elif cid not in videos and cid not in drawn:
+            errors.append(f'"showcase" case {cid} has neither an original video nor an illustration')
+
+    if not errors:
+        for path in build_showcase.stale():
+            errors.append(f"{path.relative_to(ROOT)} is out of date: run python3 scripts/build_showcase.py")
 
 
 def main() -> int:
@@ -85,6 +124,8 @@ def main() -> int:
             errors.append(f"Mark mismatch on {cid}: got {case['mark']}, expected {expected_mark}")
         if "vertexaisearch.cloud.google.com" in json.dumps(case):
             errors.append(f"Unresolved vertexaisearch URL in {cid}")
+
+    check_showcase(data, errors)
 
     # Check all markdown files
     md_files = [

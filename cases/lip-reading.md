@@ -5,6 +5,13 @@
 > **What is hidden:** Audio track (muted video)  
 > **Summary:** Raw model hits ~8% blind; rises to ~72% only by calling open-source lip-reading tools.
 
+<!-- watch:start (written by scripts/build_showcase.py) -->
+
+<p align="center"><a href="#volkov-podcast-lip"><img src="../assets/demos/volkov-podcast-lip.gif" width="640" alt="Illustration. A muted video of a person talking; 184 words were spoken. On its own the model reads 15 of them, 8.2 percent. After calling four lip-reading tools, 132 of them, 71.7 percent. Marked measured: one 52-second clip, and the tools did most of the reading."></a></p>
+<p align="center"><sub>An illustration of <a href="#volkov-podcast-lip">Blind test on own 52s podcast clip</a>, drawn for this list. Not the original footage.</sub></p>
+
+<!-- watch:end -->
+
 ## Index
 
 | Mark | Case | Author | Date | Source |

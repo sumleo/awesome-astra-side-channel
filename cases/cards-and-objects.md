@@ -5,6 +5,13 @@
 > **What is hidden:** Card faces and objects inside fists  
 > **Summary:** Failed a card-cut test; the main Go-stone demo carried an entertainment-skit disclaimer.
 
+<!-- watch:start (written by scripts/build_showcase.py) -->
+
+<p align="center"><a href="#zimubang-cut-deck"><img src="../assets/demos/zimubang-cut-deck.gif" width="640" alt="Illustration. A deck in a known order is cut on camera. The model says the top card is the 8 of hearts, the 16th card. It was the 10 of spades, the 11th. Marked miss."></a></p>
+<p align="center"><sub>An illustration of <a href="#zimubang-cut-deck">Cutting a deck of cards</a>, drawn for this list. Not the original footage.</sub></p>
+
+<!-- watch:end -->
+
 ## Index
 
 | Mark | Case | Author | Date | Source |

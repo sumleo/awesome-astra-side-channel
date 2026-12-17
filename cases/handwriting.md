@@ -5,6 +5,13 @@
 > **What is hidden:** Pen tip and paper  
 > **Summary:** Works on slow, large, or familiar phrases with sound; misses on noisy audio, cursive, or messy writing.
 
+<!-- watch:start (written by scripts/build_showcase.py) -->
+
+<p align="center"><a href="https://x.com/hqmank/status/2131982229488492833"><img src="https://pbs.twimg.com/amplify_video_thumb/2131981699231997952/img/FJKZTQfL9HYFKaRy.jpg" width="640" alt="Cover of the original video: &quot;Hello World&quot; from upper pen barrel"></a></p>
+<p align="center"><sub>▶ <a href="https://x.com/hqmank/status/2131982229488492833">Watch the original on X</a> · 0:08 · <a href="#kai-hello-world">&quot;Hello World&quot; from upper pen barrel</a></sub></p>
+
+<!-- watch:end -->
+
 ## Index
 
 | Mark | Case | Author | Date | Source |

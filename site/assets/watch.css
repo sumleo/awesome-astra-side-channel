@@ -1,0 +1,114 @@
+/* Video on the page: the wall under the hero, the play link on each
+   test, and the illustration beside each group. Every colour comes
+   from the variables at the top of style.css. */
+
+/* ------------------------------------------------------------ the wall */
+
+.watch { padding-block: clamp(2.5rem, 5vw, 4rem) 0; }
+.watch h2 { margin-bottom: 0.6rem; }
+.watch-lead { max-width: 42em; margin: 0 0 1.75rem; color: var(--ink-2); }
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shot { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
+.shot-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--frame);
+}
+.shot-media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; }
+.shot-kind {
+  padding: 0.2rem 0.6rem;
+  border: 1.5px dashed var(--ink);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.shot-text h3 { margin: 0 0 0.25rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+html:lang(zh) .shot-text h3 { letter-spacing: 0; }
+.shot-text h3 a { color: var(--ink); text-decoration-color: var(--line); }
+.shot-text h3 a:hover { text-decoration-color: currentColor; }
+.shot-text p:last-child { margin: 0; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
+
+/* A cover image with a play button. Without the script it is a plain
+   link to the original; with it, the player takes the cover's place. */
+.play { position: relative; display: block; width: 100%; height: 100%; color: var(--on-frame); text-decoration: none; }
+.play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--frame) 70%, transparent), transparent 50%);
+}
+.play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: -1.75rem 0 0 -1.75rem;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--frame);
+  transition: transform 0.15s ease;
+}
+.play-btn svg { width: 1.5rem; height: 1.5rem; margin-left: 0.15rem; }
+.play:hover .play-btn { transform: scale(1.1); }
+.play-where { position: absolute; left: 0.75rem; bottom: 0.55rem; z-index: 1; font-size: 0.8125rem; font-weight: 700; }
+
+/* ---------------------------------------------------------- the player */
+
+.player { min-width: 0; }
+.player-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: var(--frame); }
+.player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player-open { display: inline-block; margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+
+.shot-media.is-playing { overflow: visible; border: 0; background: none; }
+.shot-media.is-playing .player-open { position: absolute; right: 0; top: 100%; }
+
+/* ------------------------------------------------- the link on each test */
+
+.watch-here {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.75rem 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--pen-deep);
+  color: var(--card);
+  font-weight: 700;
+  text-decoration: none;
+}
+.watch-here svg { width: 0.75rem; height: 0.75rem; flex: none; }
+.watch-here:hover, .watch-here[aria-expanded="true"] { background: var(--ink); }
+.entry .player { max-width: 44rem; margin-top: 0.9rem; }
+
+/* ------------------------------------------ the illustration of a group */
+
+.group-top { display: grid; gap: 1.25rem; margin-bottom: 0.5rem; }
+.group-demo { max-width: 27rem; margin: 0; }
+.group-demo video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.group-demo figcaption { margin-top: 0.45rem; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.5; }
+.group-demo figcaption a { color: inherit; }
+
+@media (min-width: 60rem) {
+  .group-top { grid-template-columns: minmax(0, 1fr) 25rem; gap: 3rem; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-btn { transition: none; }
+}

@@ -1,0 +1,138 @@
+<!-- Lip reading: a muted video, 184 spoken words.
+     After Alex Volkov's blind test (data/cases.json: volkov-podcast-lip).
+     15 of 184 words without tools (8.2%), 71.7% (132 words) with tools. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #lip-cam { left: 0; top: 0; width: 380px; height: 290px; }
+    #lip-face { position: absolute; left: 0; top: 0; width: 380px; height: 290px; }
+    #lip-audio { left: 400px; top: 46px; width: 400px; height: 244px; }
+    #lip-bars { position: absolute; left: 26px; right: 26px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; }
+    #lip-bars i { width: 7px; border-radius: 3.5px; background: #453D33; opacity: 0.6; }
+    #lip-label { position: absolute; left: 0; top: 302px; font-size: 27px; font-weight: 700; color: #453D33; white-space: nowrap; }
+    #lip-grid { position: absolute; left: 0; top: 344px; width: 800px; height: 236px; }
+    #lip-grid i { position: absolute; width: 26px; height: 20px; border-radius: 6px; border: 2.5px dashed rgba(69, 61, 51, 0.55); }
+    #lip-bubble { width: 364px; }
+    #lip-bubble strong { font-size: 84px; font-variant-numeric: tabular-nums; }
+    #lip-sub { display: block; margin-top: 6px; font-size: 29px; font-weight: 600; color: #ECE6D4; white-space: nowrap; }
+  </style>
+
+  <div id="root" data-composition-id="lip" data-width="1280" data-height="720">
+    <div id="lip-scene" class="d-scene clip" data-start="0" data-duration="10" data-track-index="0">
+      <div class="d-head">
+        <span class="d-title" data-zh="读唇">Lip reading</span>
+        <span class="d-credit" data-zh="原型：Alex Volkov 的盲测，12 月 16 日">after Alex Volkov’s blind test, Dec 16</span>
+        <span class="d-illus" data-zh="示意动画，非原视频">Illustration, not the footage</span>
+      </div>
+
+      <div class="d-stage" data-layout-allow-overflow>
+        <div class="d-cam" id="lip-cam">
+          <svg id="lip-face" viewBox="0 0 380 290" aria-hidden="true">
+            <path d="M70 290c0-52 44-78 120-78s120 26 120 78z" fill="#BD5A38" />
+            <rect x="166" y="186" width="48" height="44" rx="14" fill="#CFC4AB" />
+            <circle cx="190" cy="142" r="74" fill="#ECE6D4" />
+            <path d="M116 138c-6-62 36-88 74-88s82 24 74 88c-12-34-34-46-74-46s-62 12-74 46z" fill="#6A5A48" />
+            <ellipse id="lip-eye-l" cx="164" cy="140" rx="7" ry="8" fill="#453D33" />
+            <ellipse id="lip-eye-r" cx="216" cy="140" rx="7" ry="8" fill="#453D33" />
+            <ellipse id="lip-mouth" cx="190" cy="182" rx="22" ry="4" fill="#453D33" />
+            <!-- speaker with a slash: the sound was stripped -->
+            <g transform="translate(300 222)" fill="none" stroke="#ECE6D4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 16h9l12-10v32L13 28H4z" fill="#ECE6D4" />
+              <path d="M36 14l14 16M50 14L36 30" stroke="#E5533D" />
+            </g>
+          </svg>
+          <div class="d-tag d-tag-seen" style="left: 26px; top: 20px"><i></i><span data-zh="镜头拍到的：没有声音">On camera: no sound</span></div>
+        </div>
+
+        <div class="d-ghost" id="lip-audio"><div id="lip-bars"></div></div>
+        <div class="d-tag d-tag-unseen" style="left: 400px; top: 0"><span data-zh="没给它听的：音轨">Never heard: the audio</span></div>
+
+        <div id="lip-label" data-zh="他一共说了 184 个词，读对了几个？">He said 184 words. How many did it read?</div>
+        <div id="lip-grid"></div>
+      </div>
+
+      <div class="d-side">
+        <div class="d-bubble" id="lip-bubble">
+          <span class="d-bubble-label" id="lip-who"></span>
+          <strong id="lip-num">0.0%</strong>
+          <span id="lip-sub"></span>
+        </div>
+        <div class="d-verdict d-data" id="lip-verdict">
+          <span class="d-badge" data-icon="data" data-zh="有数据">Measured</span>
+          <span class="d-why" data-zh="只测了一段 52 秒的视频；大部分是外部工具读出来的">One 52-second clip. The tools did most of the reading</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var D = window.DEMO;
+      var scene = D.setup("lip-scene");
+      var zh = D.isZh();
+      var WORDS = 184, ALONE = 15, TOOLS = 132;
+      var TEXT = zh
+        ? { alone: "Astra 自己读", tools: "调用 4 个读唇工具后", of: function (n) { return WORDS + " 个词里读对 " + n + " 个"; } }
+        : { alone: "Astra on its own", tools: "With 4 lip-reading tools", of: function (n) { return n + " of " + WORDS + " words"; } };
+
+      // One pill per spoken word, lit in a fixed shuffled order.
+      var grid = document.getElementById("lip-grid"), rand = D.rng(7), order = [], pills = [];
+      for (var i = 0; i < WORDS; i++) {
+        var pill = document.createElement("i");
+        pill.style.left = ((i % 23) * 35.1).toFixed(1) + "px";
+        pill.style.top = (Math.floor(i / 23) * 30) + "px";
+        grid.appendChild(pill);
+        pills.push(pill);
+        order.push(i);
+      }
+      for (var j = WORDS - 1; j > 0; j--) {
+        var s = Math.floor(rand() * (j + 1)), tmp = order[j];
+        order[j] = order[s]; order[s] = tmp;
+      }
+      var rank = [];
+      order.forEach(function (index, r) { rank[index] = r; });
+
+      var bars = document.getElementById("lip-bars"), levels = [];
+      for (var b = 0; b < 30; b++) { levels.push(bars.appendChild(document.createElement("i"))); }
+
+      var mouth = document.getElementById("lip-mouth");
+      var eyes = [document.getElementById("lip-eye-l"), document.getElementById("lip-eye-r")];
+      var bubble = document.getElementById("lip-bubble"), who = document.getElementById("lip-who");
+      var num = document.getElementById("lip-num"), sub = document.getElementById("lip-sub");
+      var verdict = document.getElementById("lip-verdict");
+
+      function talk(t) { return Math.abs(Math.sin(t * 7.9)) * (0.5 + 0.5 * Math.pow(Math.sin(t * 2.3 + 1), 2)); }
+
+      D.play("lip", 10, function (t) {
+        var speaking = 1 - D.seg(t, 5.5, 5.8);
+        var open = talk(t) * speaking;
+        mouth.setAttribute("ry", (3.5 + 15 * open).toFixed(2));
+        mouth.setAttribute("rx", (24 - 6 * open).toFixed(2));
+        var blink = Math.max(0, 1 - Math.abs(t - 2.9) / 0.09, 1 - Math.abs(t - 6.4) / 0.09);
+        eyes.forEach(function (eye) { eye.setAttribute("ry", (8 - 7 * blink).toFixed(2)); });
+        levels.forEach(function (bar, i) {
+          var level = 0.12 + 0.88 * speaking * Math.abs(Math.sin(i * 0.83 - t * 6.5)) * (0.45 + 0.55 * Math.abs(Math.sin(i * 0.31 + t * 1.7)));
+          bar.style.height = (180 * level).toFixed(1) + "px";
+        });
+
+        // Act one: the model alone. Act two: after it calls the tools.
+        var alone = ALONE * D.seg(t, 0.9, 2.4);
+        var tools = (TOOLS - ALONE) * D.ease.inOut(D.seg(t, 3.4, 5.3));
+        var count = Math.round(alone + tools), second = t >= 3.2;
+        pills.forEach(function (pill, i) {
+          var on = rank[i] < count, mine = rank[i] < ALONE;
+          pill.style.background = on ? (mine ? "#BD5A38" : "#5B6FB5") : "transparent";
+          pill.style.borderColor = on ? (mine ? "#BD5A38" : "#5B6FB5") : "rgba(69, 61, 51, 0.55)";
+          pill.style.borderStyle = on ? "solid" : "dashed";
+        });
+        who.textContent = second ? TEXT.tools : TEXT.alone;
+        num.textContent = (100 * count / WORDS).toFixed(1) + "%";
+        num.style.color = second ? "#AEB9EA" : "#EF9D62";
+        sub.textContent = TEXT.of(count);
+
+        D.rise(bubble, D.seg(t, 0.5, 0.9));
+        D.stamp(verdict, D.seg(t, 6.0, 6.3));
+      });
+    })();
+  </script>
+</template>

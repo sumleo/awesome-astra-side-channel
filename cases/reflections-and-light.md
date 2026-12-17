@@ -5,6 +5,13 @@
 > **What is hidden:** Screen behind lens or off-camera  
 > **Summary:** Coarse screen light through paper worked once; eye-reflection password reading failed replication.
 
+<!-- watch:start (written by scripts/build_showcase.py) -->
+
+<p align="center"><a href="https://x.com/trackoor/status/2132669826766414203"><img src="https://pbs.twimg.com/amplify_video_thumb/2132669175235809280/img/YPoo4bquBa92Vlu-.jpg" width="640" alt="Cover of the original video: Webcam covered with white paper"></a></p>
+<p align="center"><sub>▶ <a href="https://x.com/trackoor/status/2132669826766414203">Watch the original on X</a> · 0:15 · <a href="#trackoor-paper-webcam">Webcam covered with white paper</a></sub></p>
+
+<!-- watch:end -->
+
 ## Index
 
 | Mark | Case | Author | Date | Source |

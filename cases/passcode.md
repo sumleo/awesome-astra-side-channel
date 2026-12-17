@@ -5,6 +5,13 @@
 > **What is hidden:** Phone screen and PIN  
 > **Summary:** One small 5-clip test (4/5 in 10 guesses); method unpublished and no independent replication.
 
+<!-- watch:start (written by scripts/build_showcase.py) -->
+
+<p align="center"><a href="https://x.com/Intelligence_ai/status/2132995321836052915"><img src="https://pbs.twimg.com/amplify_video_thumb/2132995235936628736/img/ArmXB97lpdgHe3Q1.jpg" width="640" alt="Cover of the original video: Five clips, screen fully covered"></a></p>
+<p align="center"><sub>▶ <a href="https://x.com/Intelligence_ai/status/2132995321836052915">Watch the original on X</a> · 0:30 · <a href="#intelligence-phone-pin">Five clips, screen fully covered</a></sub></p>
+
+<!-- watch:end -->
+
 ## Index
 
 | Mark | Case | Author | Date | Source |

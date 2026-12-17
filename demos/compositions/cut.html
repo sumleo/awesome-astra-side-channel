@@ -1,0 +1,131 @@
+<!-- Cards: a deck in a known order is cut on video. Which card is on top?
+     After the 字母榜 test (data/cases.json: zimubang-cut-deck).
+     Astra said the 8 of hearts (16th card); it was the 10 of spades (11th). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cut-cam { left: 0; top: 0; width: 800px; height: 300px; }
+    #cut-order-label { position: absolute; left: 34px; top: 62px; font-size: 25px; font-weight: 700; color: #A49C88; white-space: nowrap; }
+    #cut-strip { position: absolute; left: 62px; top: 100px; width: 676px; height: 30px; }
+    #cut-strip i { position: absolute; top: 0; width: 9px; height: 30px; border-radius: 3px; background: #7A7262; }
+    .cut-end { position: absolute; top: 100px; font-size: 25px; font-weight: 700; color: #A49C88; line-height: 30px; }
+    #cut-table { position: absolute; left: 60px; right: 60px; top: 276px; height: 3px; background: #7A7262; border-radius: 2px; }
+    .cut-pack { position: absolute; left: 0; top: 0; width: 220px; border-radius: 5px; background: repeating-linear-gradient(#ECE6D4 0 1.4px, #A89F8A 1.4px 2px); }
+    #cut-top { height: 20px; background: repeating-linear-gradient(#EF9D62 0 1.4px, #B9713F 1.4px 2px); }
+    #cut-rest { height: 84px; }
+    .cut-card { position: absolute; top: 372px; width: 142px; height: 196px; border-radius: 16px; }
+    #cut-back { left: 30px; border: 3px dashed #453D33; background: rgba(69, 61, 51, 0.05); display: flex; align-items: center; justify-content: center; font-size: 84px; font-weight: 800; }
+    #cut-face { left: 30px; background: #FEFAF0; border: 3px solid #453D33; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 76px; font-weight: 800; line-height: 1; }
+    #cut-face svg { width: 56px; height: 56px; }
+    .cut-line { position: absolute; left: 214px; display: flex; align-items: center; gap: 14px; font-size: 33px; font-weight: 700; white-space: nowrap; }
+    .cut-line svg { width: 34px; height: 34px; flex: none; }
+    .cut-line b { display: inline-flex; align-items: center; gap: 4px; padding: 3px 14px 5px; border-radius: 10px; background: #FEFAF0; border: 2.5px solid #453D33; font-weight: 800; }
+    .cut-line .cut-mark { width: 38px; height: 38px; padding: 6px; border-radius: 50%; color: #ECE6D4; }
+    #cut-bubble strong { display: flex; align-items: center; gap: 8px; font-size: 96px; }
+    #cut-bubble strong svg { width: 72px; height: 72px; }
+    #cut-sub { display: block; margin-top: 4px; font-size: 28px; font-weight: 600; color: #ECE6D4; white-space: nowrap; }
+  </style>
+
+  <div id="root" data-composition-id="cut" data-width="1280" data-height="720">
+    <div id="cut-scene" class="d-scene clip" data-start="0" data-duration="10" data-track-index="0">
+      <div class="d-head">
+        <span class="d-title" data-zh="切牌">Cards</span>
+        <span class="d-credit" data-zh="原型：字母榜的测试，2026 年 12 月">after 字母榜’s test, Dec 2026</span>
+        <span class="d-illus" data-zh="示意动画，非原视频">Illustration, not the footage</span>
+      </div>
+
+      <div class="d-stage" data-layout-allow-overflow>
+        <div class="d-cam" id="cut-cam">
+          <div id="cut-order-label" data-zh="还告诉了它：整副牌原来的顺序">Also given: the order the deck started in</div>
+          <span class="cut-end" style="left: 34px">1</span>
+          <div id="cut-strip"></div>
+          <span class="cut-end" style="left: 746px">52</span>
+          <div id="cut-table"></div>
+          <div class="cut-pack" id="cut-rest"></div>
+          <div class="cut-pack" id="cut-top"></div>
+          <div class="d-tag d-tag-seen" style="left: 34px; top: 20px"><i></i><span data-zh="镜头拍到的：切牌的过程">On camera: the cut</span></div>
+        </div>
+
+        <div class="d-tag d-tag-unseen" style="left: 0; top: 316px"><span data-zh="没给它看：切完后最上面那张">Never shown: the card now on top</span></div>
+        <div class="cut-card" id="cut-back">?</div>
+        <div class="cut-card" id="cut-face">10<svg viewBox="0 0 24 24"><path fill="#453D33" d="M12 2c5 5.5 9 8.5 9 12.5 0 2.7-2 4.5-4.5 4.5-1.4 0-2.6-.6-3.5-1.6.3 2 1.2 3.4 2.6 4.6H8.4c1.4-1.2 2.3-2.6 2.6-4.6-.9 1-2.1 1.6-3.5 1.6C5 19 3 17.2 3 14.5 3 10.5 7 7.5 12 2z" /></svg></div>
+
+        <div class="cut-line" id="cut-said" style="top: 400px">
+          <svg class="cut-mark" viewBox="0 0 16 16" style="background: #A92F2F"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+          <span data-zh="Astra 说是第 16 张">Astra said the 16th card</span>
+          <b>8<svg viewBox="0 0 24 24"><path fill="#A92F2F" d="M12 21C5 15.5 2 12 2 8.5 2 5.5 4.3 3.5 7 3.5c2 0 3.8 1 5 2.8 1.2-1.8 3-2.8 5-2.8 2.7 0 5 2 5 5 0 3.5-3 7-10 12.5z" /></svg></b>
+        </div>
+        <div class="cut-line" id="cut-was" style="top: 484px">
+          <svg class="cut-mark" viewBox="0 0 16 16" style="background: #4E9A5B"><path d="M3 8.6l3.1 3.1L13 4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span data-zh="实际是第 11 张">It was the 11th card</span>
+          <b>10<svg viewBox="0 0 24 24"><path fill="#453D33" d="M12 2c5 5.5 9 8.5 9 12.5 0 2.7-2 4.5-4.5 4.5-1.4 0-2.6-.6-3.5-1.6.3 2 1.2 3.4 2.6 4.6H8.4c1.4-1.2 2.3-2.6 2.6-4.6-.9 1-2.1 1.6-3.5 1.6C5 19 3 17.2 3 14.5 3 10.5 7 7.5 12 2z" /></svg></b>
+        </div>
+      </div>
+
+      <div class="d-side">
+        <div class="d-bubble" id="cut-bubble">
+          <span class="d-bubble-label" data-zh="Astra 的回答">Astra’s answer</span>
+          <strong>8<svg viewBox="0 0 24 24"><path fill="#F08A7A" d="M12 21C5 15.5 2 12 2 8.5 2 5.5 4.3 3.5 7 3.5c2 0 3.8 1 5 2.8 1.2-1.8 3-2.8 5-2.8 2.7 0 5 2 5 5 0 3.5-3 7-10 12.5z" /></svg></strong>
+          <span id="cut-sub" data-zh="红桃 8">the 8 of hearts</span>
+        </div>
+        <div class="d-verdict d-miss" id="cut-verdict">
+          <span class="d-badge" data-icon="miss" data-zh="没猜中">Miss</span>
+          <span class="d-why" data-zh="最上面是黑桃 10，差了五张">The 10 of spades was on top. Five cards off</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var D = window.DEMO;
+      var scene = D.setup("cut-scene");
+
+      // The known starting order: 52 ticks.
+      var strip = document.getElementById("cut-strip"), ticks = [];
+      for (var i = 0; i < 52; i++) {
+        var tick = document.createElement("i");
+        tick.style.left = (i * 13) + "px";
+        ticks.push(strip.appendChild(tick));
+      }
+      var top = document.getElementById("cut-top"), rest = document.getElementById("cut-rest");
+      var back = document.getElementById("cut-back"), face = document.getElementById("cut-face");
+      var said = document.getElementById("cut-said"), was = document.getElementById("cut-was");
+      var bubble = document.getElementById("cut-bubble"), verdict = document.getElementById("cut-verdict");
+
+      // Side view. The table line is at y = 276. The top ten cards lift
+      // off, land on the right, then the other 42 are set down on them.
+      var LEFT = 150, RIGHT = 470, TABLE = 276;
+      function arc(k, lift) { return Math.sin(Math.PI * k) * lift; }
+
+      D.play("cut", 10, function (t) {
+        var a = D.ease.inOut(D.seg(t, 0.6, 1.6)), b = D.ease.inOut(D.seg(t, 1.8, 2.9));
+        var topX = D.lerp(LEFT, RIGHT, a), topY = D.lerp(TABLE - 104, TABLE - 20, a) - arc(a, 70);
+        var restX = D.lerp(LEFT, RIGHT, b), restY = D.lerp(TABLE - 84, TABLE - 104, b) - arc(b, 76);
+        top.style.transform = "translate(" + topX.toFixed(2) + "px," + topY.toFixed(2) + "px)";
+        rest.style.transform = "translate(" + restX.toFixed(2) + "px," + restY.toFixed(2) + "px)";
+
+        var guessed = t >= 3.3, shown = t >= 4.8;
+        ticks.forEach(function (tick, i) {
+          var pick = i === 15 && guessed, real = i === 10 && shown;
+          tick.style.background = pick ? "#F0705C" : real ? "#7BC98A" : i < 10 ? "#EF9D62" : "#7A7262";
+          tick.style.transform = pick || real ? "scaleY(1.7)" : "none";
+        });
+
+        // The hidden card turns over.
+        var flip = D.seg(t, 4.4, 4.9);
+        back.style.transform = "scaleX(" + Math.max(0, 1 - flip * 2).toFixed(3) + ")";
+        face.style.transform = "scaleX(" + Math.max(0, flip * 2 - 1).toFixed(3) + ")";
+
+        [[said, 3.3], [was, 4.9]].forEach(function (line) {
+          var k = D.seg(t, line[1], line[1] + 0.3);
+          line[0].style.opacity = k;
+          line[0].style.transform = "translateX(" + ((1 - D.ease.out(k)) * -16).toFixed(2) + "px)";
+        });
+
+        D.rise(bubble, D.seg(t, 3.0, 3.4));
+        D.stamp(verdict, D.seg(t, 6.0, 6.3));
+      });
+    })();
+  </script>
+</template>

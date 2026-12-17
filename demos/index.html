@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- The demo reel: six 10-second scenes back to back, one per group of
+     tests. scripts/render_demos.py cuts each scene out as its own GIF
+     and MP4, once in English and once with the variable lang set to "zh". -->
+<html
+  lang="en"
+  data-composition-variables='[{"id":"lang","type":"enum","label":"Language","default":"en","options":[{"value":"en","label":"English"},{"value":"zh","label":"中文"}]}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/demo.css" />
+    <script src="assets/demo.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #faf4e8;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1280" data-height="720" data-fps="30">
+      <div id="hw" data-composition-id="hw" data-composition-src="compositions/hw.html" data-start="0" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="ty" data-composition-id="ty" data-composition-src="compositions/ty.html" data-start="10" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="pc" data-composition-id="pc" data-composition-src="compositions/pc.html" data-start="20" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="lip" data-composition-id="lip" data-composition-src="compositions/lip.html" data-start="30" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="px" data-composition-id="px" data-composition-src="compositions/px.html" data-start="40" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+      <div id="cut" data-composition-id="cut" data-composition-src="compositions/cut.html" data-start="50" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720"></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
