@@ -31,6 +31,7 @@
 
 - **Author:** Alex Volkov (ThursdAI) (Dec 16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code](../README.md#model-loop). Ran four open-source lip-reading models and combined their output; 8.2% without tools.
 - **Original link:** [https://www.tokenpost.com/news/technology/76517](https://www.tokenpost.com/news/technology/76517)
 - **Given:** 52s silent clip (184 words) with audio stripped.
 - **Hidden:** Spoken audio.
@@ -43,6 +44,7 @@
 
 - **Author:** 歸藏 (@op7418) (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code](../README.md#model-loop). Used external lip-reading tools.
 - **Original link:** [https://x.com/op7418/status/2132015279509328183](https://x.com/op7418/status/2132015279509328183)
 - **Given:** Muted speaking clip with tool access.
 - **Hidden:** Spoken words.
@@ -54,6 +56,7 @@
 
 - **Author:** Alex (@alexmichael) (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/alexmichael/status/2132910727107080670](https://x.com/alexmichael/status/2132910727107080670)
 - **Given:** Silent viral courtside footage.
 - **Hidden:** Conversation audio.
@@ -65,6 +68,7 @@
 
 - **Author:** Kris Kay (@thekriskay) (Dec 14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/thekriskay/status/2132498722500083835](https://x.com/thekriskay/status/2132498722500083835)
 - **Given:** Famous 2024 silent courtside clip.
 - **Hidden:** Audio.
@@ -77,6 +81,7 @@
 
 - **Author:** Caleb Eom (@calebfoundry) (Dec 13–14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code](../README.md#model-loop). A separate transcription service produced the text; Astra only edited it.
 - **Original link:** [https://x.com/calebfoundry/status/2132211633027961219](https://x.com/calebfoundry/status/2132211633027961219)
 - **Given:** Clip presented as silent lip reading.
 - **Hidden:** Audio.
@@ -89,6 +94,7 @@
 
 - **Author:** 梅干菜烧饼不加肉 (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1zjUuzAE9D/](https://www.bilibili.com/video/BV1zjUuzAE9D/)
 - **Given:** Audio stripped from famous movie clips.
 - **Hidden:** Dialogue audio.
@@ -101,6 +107,7 @@
 
 - **Author:** Lakshya (@Its_lakshya_ai) (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/Its_lakshya_ai/status/2132681247487074457](https://x.com/Its_lakshya_ai/status/2132681247487074457)
 - **Given:** Muted public/courtside video footage with zero audio.
 - **Hidden:** Spoken dialogue audio.
@@ -113,6 +120,7 @@
 
 - **Author:** Peter Gostev (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://pasqualepillitteri.it/news/43220/gpt-6-3-astra-legge-labiale-video-test](https://pasqualepillitteri.it/news/43220/gpt-6-3-astra-legge-labiale-video-test)
 - **Given:** Muted speaking video analyzed with Astra's native video-understanding tool in Codex (no audio, no auxiliary lip-reading models).
 - **Hidden:** Spoken dialogue audio.
@@ -124,6 +132,7 @@
 
 - **Author:** Weibo poster (via ai-privacy-atlas) (Dec 2026)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://m.weibo.cn/2/detail/5376274233033335](https://m.weibo.cn/2/detail/5376274233033335)
 - **Given:** Public interview clip with visible mouth movements and surrounding dialogue; two company names bleeped out.
 - **Hidden:** Bleeped company names.

@@ -32,6 +32,7 @@
 
 - **Author:** thijs (@thijs) (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/thijs/status/2132926162313920640](https://x.com/thijs/status/2132926162313920640)
 - **Given:** Single overhead scan of strips spread flat on glass.
 - **Hidden:** Original document layout (strips are visible).
@@ -44,6 +45,7 @@
 
 - **Author:** 数字生命卡兹克 (Dec 16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://c.m.163.com/news/a/LE9L1P2600097U7T.html](https://c.m.163.com/news/a/LE9L1P2600097U7T.html)
 - **Given:** Photo of strips laid flat and face-up (30m manual prep); web search disabled.
 - **Hidden:** Original resume layout.
@@ -55,6 +57,7 @@
 
 - **Author:** 差生数码 (Dec 15)
 - **Models:** Local seam script
+- **Model in the loop:** [No](../README.md#model-loop). Shown with a local pixel-seam matching script.
 - **Original link:** [https://www.youtube.com/watch?v=Vxv6zkmdtyc](https://www.youtube.com/watch?v=Vxv6zkmdtyc)
 - **Given:** 16 clean strips with known orientation and no overlaps.
 - **Hidden:** Original ticket.
@@ -66,6 +69,7 @@
 
 - **Author:** Space Kangaroo (Dec 2026)
 - **Models:** Gemini 3
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.youtube.com/watch?v=yyZWQ8q6l4M](https://www.youtube.com/watch?v=yyZWQ8q6l4M)
 - **Given:** Torn paper pieces (4 pieces, then 6 pieces).
 - **Hidden:** Reassembled sentence.
@@ -78,6 +82,7 @@
 
 - **Author:** @Asia_Intel (Dec 12)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/Asia_Intel/status/2131853420709793890](https://x.com/Asia_Intel/status/2131853420709793890)
 - **Given:** 19s FPV clip plus Burmese caption.
 - **Hidden:** Village coordinates.
@@ -90,6 +95,7 @@
 
 - **Author:** matiksのあい (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1GTUKzkE3R/](https://www.bilibili.com/video/BV1GTUKzkE3R/)
 - **Given:** Four unpublished travel photos.
 - **Hidden:** Shooting locations.
@@ -101,6 +107,7 @@
 
 - **Author:** 朝阳不吐不快 (Dec 16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1EbmDzGEpE/](https://www.bilibili.com/video/BV1EbmDzGEpE/)
 - **Given:** Personal photo taken on a ferry.
 - **Hidden:** Route and location.
@@ -112,6 +119,7 @@
 
 - **Author:** 并非吉米 / ChanticoC (Dec 15–16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1Z1UgzwERV/](https://www.bilibili.com/video/BV1Z1UgzwERV/)
 - **Given:** Viral Bilibili geolocation and open-ocean flight-ID clips.
 - **Hidden:** Location / flight.
@@ -124,6 +132,7 @@
 
 - **Author:** u/dazzaondmic / u/Dull_Flatworm777 (Dec 14)
 - **Models:** GPT-6.3 Astra, GPT-6.2 Astra
+- **Model in the loop:** [Yes, with code](../README.md#model-loop). Identified the puzzle box by cross-referencing online images.
 - **Original link:** [https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/](https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/)
 - **Given:** Photos of scattered jigsaw puzzle pieces plus web search.
 - **Hidden:** Finished puzzle box image.
@@ -136,6 +145,7 @@
 
 - **Author:** u/CostaTattooz (Dec 16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.reddit.com/r/ArtificialNtelligence/comments/1ymmra1/i_gave_astra_63_a_photo_in_2304_shuffled_pieces/](https://www.reddit.com/r/ArtificialNtelligence/comments/1ymmra1/i_gave_astra_63_a_photo_in_2304_shuffled_pieces/)
 - **Given:** Photo of a dog cut into 2,304 shuffled grid pieces.
 - **Hidden:** Original unshuffled photo.

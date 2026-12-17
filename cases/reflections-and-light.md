@@ -25,6 +25,7 @@
 
 - **Author:** 子时以后 (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code](../README.md#model-loop). Used code, web search and a Douban Top 250 shortlist to match the flicker.
 - **Original link:** [https://www.bilibili.com/video/BV1tcUuz5Emt/](https://www.bilibili.com/video/BV1tcUuz5Emt/)
 - **Given:** 36s muted flicker on paper, web search, code, Douban Top 250 shortlist.
 - **Hidden:** Screen and audio.
@@ -36,6 +37,7 @@
 
 - **Author:** Yev Marusenko (@DoctorYev) (Dec 14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/DoctorYev/status/2132540568379220366](https://x.com/DoctorYev/status/2132540568379220366)
 - **Given:** iPhone macro video of face/eyes facing a laptop.
 - **Hidden:** Laptop screen.
@@ -48,6 +50,7 @@
 
 - **Author:** Hanzhi Liu (@trackoor) (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/trackoor/status/2132669826766414203](https://x.com/trackoor/status/2132669826766414203)
 - **Given:** Webcam covered with a sheet of white paper.
 - **Hidden:** Monitor and playing video.

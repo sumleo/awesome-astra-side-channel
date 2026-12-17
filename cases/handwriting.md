@@ -52,6 +52,7 @@
 
 - **Author:** Saad (@saad_im5) (Dec 12)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/saad_im5/status/2131861614479769869](https://x.com/saad_im5/status/2131861614479769869)
 - **Given:** Video of hand and upper pen shaft with paper scratch sound.
 - **Hidden:** Pen tip, paper, and written English phrase.
@@ -64,6 +65,7 @@
 
 - **Author:** Kai (@hqmank) (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/hqmank/status/2131982229488492833](https://x.com/hqmank/status/2131982229488492833)
 - **Given:** Hand and upper half of pen, with writing sound.
 - **Hidden:** Pen tip, paper, and written text.
@@ -75,6 +77,7 @@
 
 - **Author:** Techguyver (@techguyver) (Dec 12)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/techguyver/status/2131599554143510807](https://x.com/techguyver/status/2131599554143510807)
 - **Given:** Hand and upper pen shaft with audio.
 - **Hidden:** Pen tip and paper.
@@ -87,6 +90,7 @@
 
 - **Author:** Piotr Skalski (@skalskip92) (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/skalskip92/status/2132156440534270400](https://x.com/skalskip92/status/2132156440534270400)
 - **Given:** Video of hand and pen shaft movement.
 - **Hidden:** Pen tip and paper.
@@ -99,6 +103,7 @@
 
 - **Author:** Piotr Skalski (@skalskip92) (Dec 14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/skalskip92/status/2132499277264105716](https://x.com/skalskip92/status/2132499277264105716)
 - **Given:** 2019 video clip of Meghan Markle writing.
 - **Hidden:** Written note on paper.
@@ -110,6 +115,7 @@
 
 - **Author:** Ice Universe (@UniverseIce) (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/UniverseIce/status/2132086979034767730](https://x.com/UniverseIce/status/2132086979034767730)
 - **Given:** Hand and upper pencil barrel.
 - **Hidden:** Pencil tip and sketch.
@@ -121,6 +127,7 @@
 
 - **Author:** NFS360 (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1ScCyzaEKE/](https://www.bilibili.com/video/BV1ScCyzaEKE/)
 - **Given:** Ten handwritten letters split into audio-only, muted video, and both.
 - **Hidden:** Pen tip and paper.
@@ -132,6 +139,7 @@
 
 - **Author:** 毛三说 (Dec 2026)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://zhuanlan.zhihu.com/p/2116216345616504767](https://zhuanlan.zhihu.com/p/2116216345616504767)
 - **Given:** 34-second video with fist covering pen tip; no choices or length hint.
 - **Hidden:** Pen tip and written question 「你能给人拍宣传片吗」.
@@ -143,6 +151,7 @@
 
 - **Author:** 刘晓洁 (Yicai) (Dec 16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.yicai.com/news/103484142.html](https://www.yicai.com/news/103484142.html)
 - **Given:** 10s clip (299 frames) with upper pen shaft and sound; highest reasoning.
 - **Hidden:** Pen tip and paper.
@@ -155,6 +164,7 @@
 
 - **Author:** APPSO / 36Kr (Dec 2026)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.kocpc.com.tw/archives/707409](https://www.kocpc.com.tw/archives/707409)
 - **Given:** Pen shaft + audio; "known to be Chinese" hint for the poem.
 - **Hidden:** Pen tip and written lines.
@@ -166,6 +176,7 @@
 
 - **Author:** dycsrl (Dec 13)
 - **Models:** GPT-6.3 Astra, Gemini, Qwen4 35B
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1r5CyzXEH4/](https://www.bilibili.com/video/BV1r5CyzXEH4/)
 - **Given:** Out-of-frame messy handwriting (「我爱中国」).
 - **Hidden:** Pen tip and characters.
@@ -177,6 +188,7 @@
 
 - **Author:** 蔡蔡TV / TVBS / 七际_Sun (Dec 13–14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://news.tvbs.com.tw/life/4065744](https://news.tvbs.com.tw/life/4065744)
 - **Given:** Out-of-frame Chinese and English handwriting clips.
 - **Hidden:** Written words (e.g., "We are TVBS").
@@ -189,6 +201,7 @@
 
 - **Author:** WangBooth (@_wangbooth) (Dec 12)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/_wangbooth/status/2131750398017012027](https://x.com/_wangbooth/status/2131750398017012027)
 - **Given:** Pen barrel trajectory and scratch audio.
 - **Hidden:** Pen tip and paper.
@@ -200,6 +213,7 @@
 
 - **Author:** 卜寒兮 (Dec 2026)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.zhihu.com/question/2115698343007593278/answer/2115961480625628257](https://www.zhihu.com/question/2115698343007593278/answer/2115961480625628257)
 - **Given:** Partial pen barrel above frame edge with sound.
 - **Hidden:** Pen tip and writing below frame.
@@ -211,6 +225,7 @@
 
 - **Author:** Yuumi (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://c.m.163.com/news/a/LE9L1P2600097U7T.html](https://c.m.163.com/news/a/LE9L1P2600097U7T.html)
 - **Given:** 10.4s vertical Douyin clip with upper pen and scratch audio.
 - **Hidden:** Pen tip and paper.
@@ -223,6 +238,7 @@
 
 - **Author:** 香草豐川祥 (Dec 14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1hQCXz8ENS/](https://www.bilibili.com/video/BV1hQCXz8ENS/)
 - **Given:** 44s pen-scratch audio + hints ("Simplified Chinese", "seven-character quatrain").
 - **Hidden:** All video and text.
@@ -234,6 +250,7 @@
 
 - **Author:** 史大队长 (Dec 14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1gqUFzZEdF/](https://www.bilibili.com/video/BV1gqUFzZEdF/)
 - **Given:** Writing audio alone.
 - **Hidden:** All video and text.
@@ -245,6 +262,7 @@
 
 - **Author:** Sky小羽 (Dec 14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1ftCUz8E6n/](https://www.bilibili.com/video/BV1ftCUz8E6n/)
 - **Given:** 25s video of pen shaft and hand.
 - **Hidden:** Pen tip and paper.
@@ -256,6 +274,7 @@
 
 - **Author:** 傅盛 (Dec 14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1vrCDzbEjd/](https://www.bilibili.com/video/BV1vrCDzbEjd/)
 - **Given:** Pen shaft and writing audio.
 - **Hidden:** Pen tip and paper.
@@ -267,6 +286,7 @@
 
 - **Author:** 超侠NuCris (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV153C1zyEDR/](https://www.bilibili.com/video/BV153C1zyEDR/)
 - **Given:** 19s pen-shaft video.
 - **Hidden:** Pen tip and paper.
@@ -278,6 +298,7 @@
 
 - **Author:** HHR小胡 (Dec 14)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1RZCSzZE4E/](https://www.bilibili.com/video/BV1RZCSzZE4E/)
 - **Given:** Pen shaft + audio + exact character count (13).
 - **Hidden:** Pen tip and paper.
@@ -289,6 +310,7 @@
 
 - **Author:** 一个话剧爱好者 (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1BHCkzgEPy/](https://www.bilibili.com/video/BV1BHCkzgEPy/)
 - **Given:** Pen shaft and audio.
 - **Hidden:** 6 written characters.
@@ -300,6 +322,7 @@
 
 - **Author:** TRIPFZ (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1aqC2z1EbC/](https://www.bilibili.com/video/BV1aqC2z1EbC/)
 - **Given:** Writing audio and pen clip.
 - **Hidden:** Paper and written text.
@@ -311,6 +334,7 @@
 
 - **Author:** 欢乐时光就要来啦 (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1UNC2zqE7H/](https://www.bilibili.com/video/BV1UNC2zqE7H/)
 - **Given:** Pen shaft and audio.
 - **Hidden:** Pen tip and paper.
@@ -322,6 +346,7 @@
 
 - **Author:** 曹一凡同学 (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV15DCCzgEzA/](https://www.bilibili.com/video/BV15DCCzgEzA/)
 - **Given:** 8s clip showing partial pen barrel and scratch sound.
 - **Hidden:** Paper, pen tip, and English sentence.
@@ -333,6 +358,7 @@
 
 - **Author:** 木妈 (Dec 2026)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.xiaohongshu.com/explore/6b2002d6000000000901985d](https://www.xiaohongshu.com/explore/6b2002d6000000000901985d)
 - **Given:** Video of child writing with only pen cap and scratch audio visible.
 - **Hidden:** Pen tip and paper.
@@ -345,6 +371,7 @@
 
 - **Author:** Xiaohongshu creator (Dec 2026)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.xiaohongshu.com/explore/6b215172000000001402385b](https://www.xiaohongshu.com/explore/6b215172000000001402385b)
 - **Given:** Hand covering pen tip, with two black stripes on the barrel visible.
 - **Hidden:** Pen tip and paper.
@@ -357,6 +384,7 @@
 
 - **Author:** idigger (Dec 14)
 - **Models:** Claude Opus 5.5, GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.v2ex.com/t/1264589](https://www.v2ex.com/t/1264589)
 - **Given:** Self-tested pen-tip inference prompt.
 - **Hidden:** Pen tip and written text.
@@ -368,6 +396,7 @@
 
 - **Author:** Floyd Bishop (@floydbishop) (Dec 16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code](../README.md#model-loop). After zero-shot prompting failed, Astra wrote frame-tracking code for this clip.
 - **Original link:** [https://www.youtube.com/watch?v=TuoWDKsftJk](https://www.youtube.com/watch?v=TuoWDKsftJk)
 - **Given:** 6.2s video (186 frames) of hand and pen (pen cap, fingernail, knuckle) plus faint pen taps.
 - **Hidden:** Paper and written ink.
@@ -379,6 +408,7 @@
 
 - **Author:** Studeas (GitHub) (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [No](../README.md#model-loop). Open-source CLI that runs locally with no API key; built with Astra 6.3.
 - **Original link:** [https://github.com/Studeas/Dex-Writing](https://github.com/Studeas/Dex-Writing)
 - **Given:** Phone video of hand and upper pen motion with sound.
 - **Hidden:** Pen tip and ink trajectory.

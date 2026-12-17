@@ -98,6 +98,9 @@ Seen a test that is not here? [Add it](../../issues/new/choose).
 | [Cards and hidden objects](#cards-and-objects) | Card faces and objects inside fists | 3 | Failed a card-cut test; the main Go-stone demo carried an entertainment-skit disclaimer. | [cards-and-objects.md](cases/cards-and-objects.md) |
 | [Same wave, not side channels](#same-wave) | Direct evidence visible (shredded strips or photos) | 8 | Shredded-page assembly works only when strips are spread flat; several geolocation clips are dramatized. | [same-wave.md](cases/same-wave.md) |
 
+<a id="model-loop"></a>
+## Model in the loop
+
 ## Cases
 
 <a id="handwriting"></a>

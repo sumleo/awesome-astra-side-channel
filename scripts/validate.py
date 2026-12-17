@@ -115,6 +115,33 @@ def check_model_loop(data: dict, errors: list[str]) -> None:
             )
 
 
+def loop_line(case: dict, labels: dict) -> str:
+    """The line a case page carries under its **Models:** line."""
+    line = f'- **Model in the loop:** [{labels[case["model_loop"]]["label"]}](../README.md#model-loop).'
+    note = case.get("model_loop_note")
+    return f"{line} {note}" if note else line
+
+
+def check_case_pages(data: dict, errors: list[str]) -> None:
+    """Each case page shows the same label as the data."""
+    labels = {label["id"]: label for label in data.get("model_loop_labels", [])}
+    pages = {c["id"]: c["file"] for c in data["categories"]}
+    texts: dict[str, str] = {}
+    for case in data["cases"]:
+        if case.get("model_loop") not in labels:
+            continue  # already reported by check_model_loop
+        file = pages[case["category"]]
+        if file not in texts:
+            texts[file] = (ROOT / file).read_text(encoding="utf-8")
+        entry = re.search(rf'<a id="{re.escape(case["id"])}"></a>\n(.*?)(?=\n<a id=|\Z)', texts[file], re.S)
+        if not entry:
+            errors.append(f"{file}: no entry for case {case['id']}")
+            continue
+        want = loop_line(case, labels)
+        if want not in entry.group(1).splitlines():
+            errors.append(f"{file}#{case['id']}: add this line under its **Models:** line ({HOW_TO}):\n    {want}")
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -138,6 +165,7 @@ def main() -> int:
             errors.append(f"Unresolved vertexaisearch URL in {cid}")
 
     check_model_loop(data, errors)
+    check_case_pages(data, errors)
     check_showcase(data, errors)
 
     # Check all markdown files

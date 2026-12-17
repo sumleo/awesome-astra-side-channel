@@ -25,6 +25,7 @@
 
 - **Author:** Intelligence (@Intelligence_ai / John Fish) (Dec 16)
 - **Models:** GPT-6.3 Astra, Gemini 4 Neon, Claude Opus 5.5
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/Intelligence_ai/status/2132995321836052915](https://x.com/Intelligence_ai/status/2132995321836052915)
 - **Given:** Webcam clips showing back of phone and hand/thumb motion.
 - **Hidden:** Phone screen and 4-digit PIN.
@@ -37,6 +38,7 @@
 
 - **Author:** u/monsterj21 (Dec 16)
 - **Models:** Claude
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.reddit.com/r/OpenAI/comments/1ymbiu1/astra_63_guessing_a_password_video_own_tests/](https://www.reddit.com/r/OpenAI/comments/1ymbiu1/astra_63_guessing_a_password_video_own_tests/)
 - **Given:** Self-recorded video at roughly the viral angle plus phone model type, with no calibration sequence.
 - **Hidden:** Phone screen and passcode.
@@ -48,6 +50,7 @@
 
 - **Author:** u/mashoh95 (Dec 16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.reddit.com/r/OpenAI/comments/1ym5b01/how_to_do_this/](https://www.reddit.com/r/OpenAI/comments/1ym5b01/how_to_do_this/)
 - **Given:** Attempted replication of the obscured phone-passcode video test.
 - **Hidden:** Phone screen and PIN.

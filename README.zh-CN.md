@@ -98,6 +98,9 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [牌局与遮挡物](#cards-and-objects) | 牌面与握在手里的物体 | 3 | 切牌实测猜错;走红的围棋猜先视频在简介中自注为趣味演绎而非实测。 | [cards-and-objects.md](cases/cards-and-objects.md) |
 | [同一波热度,但不算侧信道](#same-wave) | 证据直接可见(碎纸片或照片定位) | 8 | 碎纸拼图依赖人工摊平无重叠;多条热门定位视频注明经过艺术化演绎。 | [same-wave.md](cases/same-wave.md) |
 
+<a id="model-loop"></a>
+## 模型要一直参与
+
 ## 实测案例
 
 <a id="handwriting"></a>

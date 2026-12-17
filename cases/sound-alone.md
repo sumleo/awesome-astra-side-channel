@@ -33,6 +33,7 @@
 
 - **Author:** @weiyux2021 & others (Dec 14–16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code](../README.md#model-loop). Several runs used dice-physics simulations (1,800 to 90,000 sims).
 - **Original link:** [https://x.com/weiyux2021/status/2132494564850282712](https://x.com/weiyux2021/status/2132494564850282712)
 - **Given:** Audio/video of shaking a die inside an opaque cup.
 - **Hidden:** Final die face inside cup.
@@ -45,6 +46,7 @@
 
 - **Author:** 北斗导航Compass (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1cWUwzLEv5/](https://www.bilibili.com/video/BV1cWUwzLEv5/)
 - **Given:** Audio of water pouring into a cup.
 - **Hidden:** Measuring cup scale.
@@ -56,6 +58,7 @@
 
 - **Author:** --圈圈-- (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1E7UTzREje/](https://www.bilibili.com/video/BV1E7UTzREje/)
 - **Given:** Audio of pouring water.
 - **Hidden:** Water temperature.
@@ -67,6 +70,7 @@
 
 - **Author:** 金子 (@lawery_rolin) (Dec 12)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/lawery_rolin/status/2131565952256930149](https://x.com/lawery_rolin/status/2131565952256930149)
 - **Given:** 56 seconds of audio with no text description.
 - **Hidden:** Original video footage.
@@ -78,6 +82,7 @@
 
 - **Author:** @atareh (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, via an app](../README.md#model-loop). Later turned into carnoise.app, which sends each recording to OpenAI for analysis.
 - **Original link:** [https://x.com/atareh/status/2132229301802295714](https://x.com/atareh/status/2132229301802295714)
 - **Given:** Six audio-only clips of faulty cars, each in a fresh chat.
 - **Hidden:** Car model and fault.
@@ -90,6 +95,7 @@
 
 - **Author:** Reddit user (r/OpenAI) (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.reddit.com/r/OpenAI/comments/1yjkq04/63astra_can_navigate_using_echolocation/](https://www.reddit.com/r/OpenAI/comments/1yjkq04/63astra_can_navigate_using_echolocation/)
 - **Given:** Synthetic ping + echo audio clips only.
 - **Hidden:** Grid maze layout.
@@ -101,6 +107,7 @@
 
 - **Author:** Ray Chui (@raychuiai) (Dec 12)
 - **Models:** GPT-6.3 Astra, Claude Fable 5.2
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.youtube.com/watch?v=6p_uQrRhAF8](https://www.youtube.com/watch?v=6p_uQrRhAF8)
 - **Given:** Simulated office call with faint background mahjong tile sounds.
 - **Hidden:** Speaker's real location.
@@ -112,6 +119,7 @@
 
 - **Author:** 数字生命卡兹克 (Dec 16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://c.m.163.com/news/a/LE9L1P2600097U7T.html](https://c.m.163.com/news/a/LE9L1P2600097U7T.html)
 - **Given:** Finger taps on an office desk with no instrument audio.
 - **Hidden:** Intended melody.
@@ -123,6 +131,7 @@
 
 - **Author:** Reddit user (r/accelerate) (Dec 2026)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.reddit.com/r/accelerate/comments/1yl5q8m/someone_fed_gpt63_astra_nothing_but_an_audio_clip/](https://www.reddit.com/r/accelerate/comments/1yl5q8m/someone_fed_gpt63_astra_nothing_but_an_audio_clip/)
 - **Given:** Pure audio clip of a car making a clicking noise.
 - **Hidden:** Video, photos, and vehicle description.
@@ -135,6 +144,7 @@
 
 - **Author:** @amjustadam (Dec 13)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code](../README.md#model-loop). Used public flight-tracking records for the given timestamp.
 - **Original link:** [https://x.com/amjustadam/status/2132215296987398301](https://x.com/amjustadam/status/2132215296987398301)
 - **Given:** 50s of aircraft audio from a public dataset plus the exact recording timestamp.
 - **Hidden:** Recording location.
@@ -146,6 +156,7 @@
 
 - **Author:** Mia AI (Dec 2026)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://miaainow.com/gpt-63-astra/](https://miaainow.com/gpt-63-astra/)
 - **Given:** Staged phone call audio with faint background mahjong tile clatter.
 - **Hidden:** Visual scene.

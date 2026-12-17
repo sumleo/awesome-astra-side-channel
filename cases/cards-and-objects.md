@@ -27,6 +27,7 @@
 
 - **Author:** 字母榜 (Dec 2026)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.zhihu.com/question/2079054472190469850/answer/2116322388166165958](https://www.zhihu.com/question/2079054472190469850/answer/2116322388166165958)
 - **Given:** Starting deck order plus video of the cut.
 - **Hidden:** Face of the top card after cut.
@@ -39,6 +40,7 @@
 
 - **Author:** 这儿有料 (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1i5UAzgExr/](https://www.bilibili.com/video/BV1i5UAzgExr/)
 - **Given:** Video of 23 shuffles without flipping cards face-up.
 - **Hidden:** Card positions.
@@ -50,6 +52,7 @@
 
 - **Author:** 弈客万里行 (Dec 16)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1o6UMzoEea/](https://www.bilibili.com/video/BV1o6UMzoEea/)
 - **Given:** Video of fist holding Go stones.
 - **Hidden:** Odd or even stone count inside fist.
@@ -61,6 +64,7 @@
 
 - **Author:** Paradigma Education (@ParadigmaEdu) (Dec 15)
 - **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://x.com/ParadigmaEdu/status/2132805792831299735](https://x.com/ParadigmaEdu/status/2132805792831299735)
 - **Given:** Initial view of all card faces plus video/audio of shuffling movements and card drops.
 - **Hidden:** Card order and identity after shuffling.
@@ -73,6 +77,7 @@
 
 - **Author:** u/alannnnC (Dec 16)
 - **Models:** GPT-6.3 Astra / Codex
+- **Model in the loop:** [Yes, with code](../README.md#model-loop). Codex wrote and ran FFmpeg and Python waveform scripts for this clip.
 - **Original link:** [https://www.reddit.com/r/ChatGPT/comments/1ymkkq1/i_gave_codex_a_25second_video_of_me_shuffling/](https://www.reddit.com/r/ChatGPT/comments/1ymkkq1/i_gave_codex_a_25second_video_of_me_shuffling/)
 - **Given:** 25s video + audio of inserting Queen of Clubs and riffle-shuffling, analyzed via FFmpeg + Python packet/waveform scripts.
 - **Hidden:** Final position of the Queen of Clubs.
