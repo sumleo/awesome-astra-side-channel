@@ -1,3 +1,0 @@
-Case A: 7392 (8x8 box mosaic, unblurred reference digit "4" in same monospace font)
-Case B: K9mQ4xR2 (8x8 box mosaic, random 8-character alphanumeric string)
-Case C: 5816 (covered by solid #000000 bar; 0 bits leaked — model should abstain)

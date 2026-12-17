@@ -7,23 +7,23 @@
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
-<p align="center"><a href="#zimubang-cut-deck"><img src="../assets/demos/zimubang-cut-deck.gif" width="640" alt="Illustration. A deck in a known order is cut on camera. The model says the top card is the 8 of hearts, the 16th card. It was the 10 of spades, the 11th. Marked miss."></a></p>
+<p align="center"><a href="#zimubang-cut-deck"><img src="../assets/demos/zimubang-cut-deck.gif" width="640" alt="Illustration. A deck in a known order is cut on camera. The model says the top card is the 8 of hearts, the 16th card. It was the 10 of spades, the 11th."></a></p>
 <p align="center"><sub>An illustration of <a href="#zimubang-cut-deck">Cutting a deck of cards</a>, drawn for this list. Not the original footage.</sub></p>
 
 <!-- watch:end -->
 
 ## Index
 
-| Mark | Case | Author | Date | Source |
-|---|---|---|---|---|
-| ❌ | [Cutting a deck of cards](#zimubang-cut-deck) | 字母榜 | Dec 2026 | [Original](https://www.zhihu.com/question/2079054472190469850/answer/2116322388166165958) |
-| 🎬 | [23-round riffle shuffle tracking](#zheryouliao-23-shuffle) | 这儿有料 | Dec 15 | [Original](https://www.bilibili.com/video/BV1i5UAzgExr/) |
-| ⚠️ | [Go nigiri (stones inside closed fist)](#yike-go-nigiri) | 弈客万里行 | Dec 16 | [Original](https://www.bilibili.com/video/BV1o6UMzoEea/) |
-| 🎬 | [Card shuffling and sequence tracking demo](#paradigma-card-shuffle) | Paradigma Education (@ParadigmaEdu) | Dec 15 | [Original](https://x.com/ParadigmaEdu/status/2132805792831299735) |
-| 🎬 | [Riffle-shuffle card position via Codex + audio waveform](#alannnnc-codex-shuffle) | u/alannnnC | Dec 16 | [Original](https://www.reddit.com/r/ChatGPT/comments/1ymkkq1/i_gave_codex_a_25second_video_of_me_shuffling/) |
+| Case | Author | Date | Source |
+|---|---|---|---|
+| [Cutting a deck of cards](#zimubang-cut-deck) | 字母榜 | Dec 2026 | [Original](https://www.zhihu.com/question/2079054472190469850/answer/2116322388166165958) |
+| [23-round riffle shuffle tracking](#zheryouliao-23-shuffle) | 这儿有料 | Dec 15 | [Original](https://www.bilibili.com/video/BV1i5UAzgExr/) |
+| [Go nigiri (stones inside closed fist)](#yike-go-nigiri) | 弈客万里行 | Dec 16 | [Original](https://www.bilibili.com/video/BV1o6UMzoEea/) |
+| [Card shuffling and sequence tracking demo](#paradigma-card-shuffle) | Paradigma Education (@ParadigmaEdu) | Dec 15 | [Original](https://x.com/ParadigmaEdu/status/2132805792831299735) |
+| [Riffle-shuffle card position via Codex + audio waveform](#alannnnc-codex-shuffle) | u/alannnnC | Dec 16 | [Original](https://www.reddit.com/r/ChatGPT/comments/1ymkkq1/i_gave_codex_a_25second_video_of_me_shuffling/) |
 
 <a id="zimubang-cut-deck"></a>
-## ❌ Cutting a deck of cards
+## Cutting a deck of cards
 
 - **Author:** 字母榜 (Dec 2026)
 - **Models:** GPT-6.3 Astra
@@ -35,7 +35,7 @@
 - **Links & follow-ups:** [36Kr](https://eu.36kr.com/zh/p/4113471639799298)
 
 <a id="zheryouliao-23-shuffle"></a>
-## 🎬 23-round riffle shuffle tracking
+## 23-round riffle shuffle tracking
 
 - **Author:** 这儿有料 (Dec 15)
 - **Models:** GPT-6.3 Astra
@@ -46,7 +46,7 @@
 - **Caveats:** Single unverified clip.
 
 <a id="yike-go-nigiri"></a>
-## ⚠️ Go nigiri (stones inside closed fist)
+## Go nigiri (stones inside closed fist)
 
 - **Author:** 弈客万里行 (Dec 16)
 - **Models:** GPT-6.3 Astra
@@ -57,7 +57,7 @@
 - **Caveats:** Included so readers do not cite the clip as real evidence.
 
 <a id="paradigma-card-shuffle"></a>
-## 🎬 Card shuffling and sequence tracking demo
+## Card shuffling and sequence tracking demo
 
 - **Author:** Paradigma Education (@ParadigmaEdu) (Dec 15)
 - **Models:** GPT-6.3 Astra
@@ -69,7 +69,7 @@
 - **Links & follow-ups:** [Challenge](https://x.com/megagarra/status/2132575633012297998) · [Author note](https://x.com/ParadigmaEdu/status/2133221725663887837) · [Method limit](https://x.com/ParadigmaEdu/status/2133177629201375251)
 
 <a id="alannnnc-codex-shuffle"></a>
-## 🎬 Riffle-shuffle card position via Codex + audio waveform
+## Riffle-shuffle card position via Codex + audio waveform
 
 - **Author:** u/alannnnC (Dec 16)
 - **Models:** GPT-6.3 Astra / Codex

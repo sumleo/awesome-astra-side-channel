@@ -106,10 +106,6 @@
           <span class="d-bubble-label" data-zh="Astra 的回答">Astra’s answer</span>
           <strong>“Hello<br />World”</strong>
         </div>
-        <div class="d-verdict d-ok" id="hw-verdict">
-          <span class="d-badge" data-icon="ok" data-zh="已复现">Replicated</span>
-          <span class="d-why" data-zh="常见短句，字写得又大又慢">A short, familiar phrase, written large and slowly</span>
-        </div>
       </div>
     </div>
   </div>
@@ -123,7 +119,6 @@
       var pens = [].slice.call(scene.querySelectorAll(".pen"));
       var bars = [].slice.call(scene.querySelectorAll("#hw-meter rect"));
       var bubble = document.getElementById("hw-bubble");
-      var verdict = document.getElementById("hw-verdict");
 
       // Plan the strokes once: each takes time in proportion to its
       // length, with a short hop between them, all fitted into WRITE.
@@ -174,7 +169,6 @@
         });
 
         D.rise(bubble, D.seg(t, 5.0, 5.45));
-        D.stamp(verdict, D.seg(t, 6.0, 6.3));
       });
     })();
   </script>

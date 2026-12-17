@@ -10,14 +10,6 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VALID_STATUSES = {"replicated", "measured", "single_clip", "disputed", "miss", "same_wave"}
-STATUS_MARKS = {
-    "replicated": "✅",
-    "measured": "📊",
-    "single_clip": "🎬",
-    "disputed": "⚠️",
-    "miss": "❌",
-}
 
 
 def github_heading_slug(text: str) -> str:
@@ -117,11 +109,6 @@ def main() -> int:
         seen_ids.add(cid)
         if case["category"] not in cat_ids:
             errors.append(f"Unknown category {case['category']} on {cid}")
-        if case["status"] not in VALID_STATUSES:
-            errors.append(f"Invalid status {case['status']} on {cid}")
-        expected_mark = STATUS_MARKS.get(case["status"])
-        if expected_mark and case["mark"] != expected_mark:
-            errors.append(f"Mark mismatch on {cid}: got {case['mark']}, expected {expected_mark}")
         if "vertexaisearch.cloud.google.com" in json.dumps(case):
             errors.append(f"Unresolved vertexaisearch URL in {cid}")
 

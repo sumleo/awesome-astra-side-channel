@@ -40,9 +40,6 @@
 
   var ICONS = {
     ok: '<svg viewBox="0 0 16 16"><path d="M3 8.6l3.1 3.1L13 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    data: '<svg viewBox="0 0 16 16"><path d="M3.5 13V8.5M8 13V3M12.5 13V6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
-    clip: '<svg viewBox="0 0 16 16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.7-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>',
-    warn: '<svg viewBox="0 0 16 16"><path d="M8 2.2l6.3 11.1H1.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6.6v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.5" r="1" fill="currentColor"/></svg>',
     miss: '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   };
 
@@ -64,16 +61,11 @@
     return el;
   }
 
-  // Fade-and-rise for the answer bubble, stamp for the verdict.
+  // Fade-and-rise for the answer bubble.
   function rise(el, k) {
     var e = ease.back(k);
     el.style.opacity = clamp(k * 3);
     el.style.transform = "translateY(" + ((1 - e) * 22).toFixed(2) + "px) scale(" + (0.94 + 0.06 * e).toFixed(4) + ")";
-  }
-  function stamp(el, k) {
-    var e = ease.out(k);
-    el.style.opacity = clamp(k * 4);
-    el.style.transform = "scale(" + (1.28 - 0.28 * e).toFixed(4) + ") rotate(" + ((1 - e) * -4).toFixed(2) + "deg)";
   }
 
   // Run draw(t) from one paused timeline and register it for the renderer.
@@ -86,5 +78,5 @@
     return tl;
   }
 
-  window.DEMO = { isZh: isZh, clamp: clamp, seg: seg, lerp: lerp, ease: ease, rng: rng, setup: setup, rise: rise, stamp: stamp, play: play };
+  window.DEMO = { isZh: isZh, clamp: clamp, seg: seg, lerp: lerp, ease: ease, rng: rng, setup: setup, rise: rise, play: play };
 })();

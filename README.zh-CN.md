@@ -2,13 +2,9 @@
 
 > 镜头没拍到的,模型猜到了。
 
-[English](README.md) | 中文 · [网页版](https://sumleo.github.io/awesome-astra-side-channel/) · [数据 (JSON)](data/cases.json) · [自测样本](assets/samples/) · [全部报道与论文](cases/references.md) · [参与贡献](CONTRIBUTING.md)
+[English](README.md) | 中文 · [网页版](https://sumleo.github.io/awesome-astra-side-channel/) · [数据 (JSON)](data/cases.json) · [全部报道与论文](cases/references.md) · [参与贡献](CONTRIBUTING.md)
 
 GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入。没过几天,各种「把没拍到的东西猜出来」的测试就开始刷屏:只拍半截笔杆猜出写了什么,听键盘声猜出打了什么,只拍手机背面猜出锁屏密码。
-
-**请把它们当作「声称」来看。** 多数条目只是一个人发的一段视频,没有成功率。有几条别人一复现就翻车了,翻车的也一并放在表里。
-
-标记:`✅` 已复现 · `📊` 有数据(多次测试) · `🎬` 单条视频 · `⚠️` 有争议或已更正 · `❌` 没猜中
 
 ## 直接看测试
 
@@ -20,34 +16,34 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 <tr>
 <td width="33%" valign="top">
 <a href="https://x.com/hqmank/status/2131982229488492833"><img src="https://pbs.twimg.com/amplify_video_thumb/2131981699231997952/img/FJKZTQfL9HYFKaRy.jpg" width="100%" alt="原视频封面:只看半截笔杆猜出 &quot;Hello World&quot;"></a><br>
-✅ <b><a href="cases/handwriting.md#kai-hello-world">只看半截笔杆猜出 &quot;Hello World&quot;</a></b><br>
+<b><a href="cases/handwriting.md#kai-hello-world">只看半截笔杆猜出 &quot;Hello World&quot;</a></b><br>
 <sub>▶ <a href="https://x.com/hqmank/status/2131982229488492833">去 X 看原视频</a> · 0:08 · 猜中 &quot;Hello World&quot; 含大小写(字大且写得慢)</sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://x.com/Intelligence_ai/status/2132995321836052915"><img src="https://pbs.twimg.com/amplify_video_thumb/2132995235936628736/img/ArmXB97lpdgHe3Q1.jpg" width="100%" alt="原视频封面:五段视频,屏幕完全遮住猜手机密码"></a><br>
-📊 <b><a href="cases/passcode.md#intelligence-phone-pin">五段视频,屏幕完全遮住猜手机密码</a></b><br>
+<b><a href="cases/passcode.md#intelligence-phone-pin">五段视频,屏幕完全遮住猜手机密码</a></b><br>
 <sub>▶ <a href="https://x.com/Intelligence_ai/status/2132995321836052915">去 X 看原视频</a> · 0:30 · 十次内:Astra 4/5,Neon 1/5,Opus 0/5</sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://x.com/weiyux2021/status/2132494564850282712"><img src="https://pbs.twimg.com/amplify_video_thumb/2132494320624336896/img/c9WB8NwAQafFia0e.jpg" width="100%" alt="原视频封面:听声猜骰盅点数(1 次命中 vs. 多方翻车)"></a><br>
-⚠️ <b><a href="cases/sound-alone.md#dice-under-cup">听声猜骰盅点数(1 次命中 vs. 多方翻车)</a></b><br>
+<b><a href="cases/sound-alone.md#dice-under-cup">听声猜骰盅点数(1 次命中 vs. 多方翻车)</a></b><br>
 <sub>▶ <a href="https://x.com/weiyux2021/status/2132494564850282712">去 X 看原视频</a> · 0:50 · 原片猜中;TVBS、凰家、9 万次模拟等多方翻车</sub>
 </td>
 </tr>
 <tr>
 <td width="33%" valign="top">
 <a href="https://x.com/trackoor/status/2132669826766414203"><img src="https://pbs.twimg.com/amplify_video_thumb/2132669175235809280/img/YPoo4bquBa92Vlu-.jpg" width="100%" alt="原视频封面:白纸挡住摄像头还原屏幕"></a><br>
-🎬 <b><a href="cases/reflections-and-light.md#trackoor-paper-webcam">白纸挡住摄像头还原屏幕</a></b><br>
+<b><a href="cases/reflections-and-light.md#trackoor-paper-webcam">白纸挡住摄像头还原屏幕</a></b><br>
 <sub>▶ <a href="https://x.com/trackoor/status/2132669826766414203">去 X 看原视频</a> · 0:15 · 还原 2×2 网格并在 78 秒认出视频</sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://www.youtube.com/watch?v=6p_uQrRhAF8"><img src="https://i.ytimg.com/vi/6p_uQrRhAF8/maxresdefault.jpg" width="100%" alt="原视频封面:通话背景音里听出打麻将"></a><br>
-🎬 <b><a href="cases/sound-alone.md#raychui-mahjong-call">通话背景音里听出打麻将</a></b><br>
+<b><a href="cases/sound-alone.md#raychui-mahjong-call">通话背景音里听出打麻将</a></b><br>
 <sub>▶ <a href="https://www.youtube.com/watch?v=6p_uQrRhAF8">去 YouTube 看原视频</a> · 28 秒内从音频认出麻将声</sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://www.bilibili.com/video/BV1ScCyzaEKE/"><img src="https://i1.hdslb.com/bfs/archive/86e9dcd3c0aedc86e982e1c006a90a19c269d2a0.jpg@640w_360h_1c.jpg" width="100%" alt="原视频封面:A/B/C/D 四选一,三种输入条件"></a><br>
-📊 <b><a href="cases/handwriting.md#nfs360-abcd">A/B/C/D 四选一,三种输入条件</a></b><br>
+<b><a href="cases/handwriting.md#nfs360-abcd">A/B/C/D 四选一,三种输入条件</a></b><br>
 <sub>▶ <a href="https://www.bilibili.com/video/BV1ScCyzaEKE/">去 B 站 看原视频</a> · 1:01 · 三路均 10/10(四选一,单人一轮)</sub>
 </td>
 </tr>
@@ -58,31 +54,31 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="cases/typing.md#thereal4982-typing"><img src="assets/demos/thereal4982-typing.zh.gif" width="100%" alt="示意动画:镜头只拍到打字的手,键盘在画面外,但录到了键盘声。模型猜对了一句话,随机字母没猜对。标记为有争议:主要靠键盘声,不是只靠画面。"></a><br>
-⚠️ <b><a href="cases/typing.md#thereal4982-typing">手机拍打字,键盘不入镜</a></b><br>
+<a href="cases/typing.md#thereal4982-typing"><img src="assets/demos/thereal4982-typing.zh.gif" width="100%" alt="示意动画:镜头只拍到打字的手,键盘在画面外,但录到了键盘声。模型猜对了一句话,随机字母没猜对。"></a><br>
+<b><a href="cases/typing.md#thereal4982-typing">手机拍打字,键盘不入镜</a></b><br>
 <sub>示意动画 · <a href="https://www.reddit.com/r/OpenAI/comments/1yj4jm9/">原帖</a> · 靠声音答出单词;随机字符基本失败</sub>
 </td>
 <td width="50%" valign="top">
-<a href="cases/lip-reading.md#volkov-podcast-lip"><img src="assets/demos/volkov-podcast-lip.zh.gif" width="100%" alt="示意动画:一段静音的说话视频,一共 184 个词。模型自己只读对 15 个(8.2%);调用 4 个读唇工具后读对 132 个(71.7%)。标记为有数据:只测了一段 52 秒的视频,大部分是外部工具读出来的。"></a><br>
-📊 <b><a href="cases/lip-reading.md#volkov-podcast-lip">拿自己的 52 秒播客片段做静音盲测</a></b><br>
+<a href="cases/lip-reading.md#volkov-podcast-lip"><img src="assets/demos/volkov-podcast-lip.zh.gif" width="100%" alt="示意动画:一段静音的说话视频,一共 184 个词。模型自己只读对 15 个(8.2%);调用 4 个读唇工具后读对 132 个(71.7%)。"></a><br>
+<b><a href="cases/lip-reading.md#volkov-podcast-lip">拿自己的 52 秒播客片段做静音盲测</a></b><br>
 <sub>示意动画 · <a href="https://www.tokenpost.com/news/technology/76517">原帖</a> · 纯模型 8.2% → 调 4 个开源模型后 71.7%</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="cases/pixelation.md#coolfan-v2ex-mosaic"><img src="assets/demos/coolfan-v2ex-mosaic.zh.gif" width="100%" alt="示意动画:一个被打码的 4 位数,旁边有一个同字体、没打码的数字。模型从 0000 起把每个数都打一遍码再比对,直到吻合:7392。标记为单条视频:一共只有 1 万种可能,还有同字体的数字可以校准。"></a><br>
-🎬 <b><a href="cases/pixelation.md#coolfan-v2ex-mosaic">3 分钟还原 4 位数字马赛克</a></b><br>
+<a href="cases/pixelation.md#coolfan-v2ex-mosaic"><img src="assets/demos/coolfan-v2ex-mosaic.zh.gif" width="100%" alt="示意动画:一个被打码的 4 位数,旁边有一个同字体、没打码的数字。模型从 0000 起把每个数都打一遍码再比对,直到吻合:7392。"></a><br>
+<b><a href="cases/pixelation.md#coolfan-v2ex-mosaic">3 分钟还原 4 位数字马赛克</a></b><br>
 <sub>示意动画 · <a href="https://www.v2ex.com/t/1264816">原帖</a> · 约 3 分钟还原 4 位数(1 万种组合)</sub>
 </td>
 <td width="50%" valign="top">
-<a href="cases/cards-and-objects.md#zimubang-cut-deck"><img src="assets/demos/zimubang-cut-deck.zh.gif" width="100%" alt="示意动画:一副顺序已知的牌在镜头前被切了一次。模型说最上面是红桃 8(第 16 张),实际是黑桃 10(第 11 张)。标记为没猜中。"></a><br>
-❌ <b><a href="cases/cards-and-objects.md#zimubang-cut-deck">切牌猜顶牌</a></b><br>
+<a href="cases/cards-and-objects.md#zimubang-cut-deck"><img src="assets/demos/zimubang-cut-deck.zh.gif" width="100%" alt="示意动画:一副顺序已知的牌在镜头前被切了一次。模型说最上面是红桃 8(第 16 张),实际是黑桃 10(第 11 张)。"></a><br>
+<b><a href="cases/cards-and-objects.md#zimubang-cut-deck">切牌猜顶牌</a></b><br>
 <sub>示意动画 · <a href="https://www.zhihu.com/question/2079054472190469850/answer/2116322388166165958">原帖</a> · 猜错(红桃 8 vs. 实际黑桃 10)</sub>
 </td>
 </tr>
 </table>
 
-想自己试试?拿[自测样本](#可复现样本)去跑任意模型,或者把你看到的测试[提交上来](../../issues/new/choose)。
+看到这里没收录的测试?[提交上来](../../issues/new/choose)。
 
 <!-- showcase:end -->
 
@@ -90,15 +86,15 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 ![信号链路与案例分布](assets/overview.svg)
 
-| 类别 | 隐藏了什么 | 条目数 | 目前已知结论 | 详情页 |
+| 类别 | 隐藏了什么 | 条目数 | 小结 | 详情页 |
 |---|---|---:|---|---|
 | [手写与画画](#handwriting) | 笔尖和纸面 | 28 | 慢写大字、常见短语且带声音时能猜中;嘈杂环境、英文连笔或潦草字迹常翻车。 | [handwriting.md](cases/handwriting.md) |
 | [打字](#typing) | 键盘与屏幕 | 11 | 主要靠键盘声音加语言先验填空;遇到随机字符或换键盘后明显失效。 | [typing.md](cases/typing.md) |
-| [手机密码](#passcode) | 手机屏幕与锁屏密码 | 1 | 目前仅有一组 5 段视频的测试(十次内猜中 4 段),方法未公开且尚无独立复现。 | [passcode.md](cases/passcode.md) |
+| [手机密码](#passcode) | 手机屏幕与锁屏密码 | 1 | 目前仅有一组 5 段视频的测试(十次内猜中 4 段),方法未公开。 | [passcode.md](cases/passcode.md) |
 | [读唇](#lip-reading) | 音轨(静音视频) | 6 | 纯模型盲测约 8%;调用开源读唇工具并用上下文润色后可升至约 72%。 | [lip-reading.md](cases/lip-reading.md) |
-| [光线、反光与遮挡的摄像头](#reflections-and-light) | 镜头外的屏幕或被遮挡的画面 | 3 | 白纸透光辨别视频有单次成功案例;眼球反光读密码复现失败(0 字符命中)。 | [reflections-and-light.md](cases/reflections-and-light.md) |
+| [光线、反光与遮挡的摄像头](#reflections-and-light) | 镜头外的屏幕或被遮挡的画面 | 3 | 隔着白纸靠透光认出过一部电影和一段 YouTube 视频;眼球反光读字的演示只给出了模拟猜测。 | [reflections-and-light.md](cases/reflections-and-light.md) |
 | [马赛克与遮挡文字](#pixelation) | 被打码的文字与数字 | 4 | 靠同字体重打码穷举短数字或已知文案有效;遇冷门聊天或色块过小即失效。 | [pixelation.md](cases/pixelation.md) |
-| [只听声音](#sound-alone) | 完整现场(纯音频或遮挡骰盅) | 8 | 对发动机异响、麻将声、>=350 毫秒回声定位表现较稳;听声猜骰子多数复测翻车。 | [sound-alone.md](cases/sound-alone.md) |
+| [只听声音](#sound-alone) | 完整现场(纯音频或遮挡骰盅) | 8 | 对发动机异响、麻将声、>=350 毫秒回声定位表现较稳;听声猜骰子多数测试翻车。 | [sound-alone.md](cases/sound-alone.md) |
 | [牌局与遮挡物](#cards-and-objects) | 牌面与握在手里的物体 | 3 | 切牌实测猜错;走红的围棋猜先视频在简介中自注为趣味演绎而非实测。 | [cards-and-objects.md](cases/cards-and-objects.md) |
 | [同一波热度,但不算侧信道](#same-wave) | 证据直接可见(碎纸片或照片定位) | 8 | 碎纸拼图依赖人工摊平无重叠;多条热门定位视频注明经过艺术化演绎。 | [same-wave.md](cases/same-wave.md) |
 
@@ -109,20 +105,20 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 慢写大字、常见短语且带声音时能猜中;嘈杂环境、英文连笔或潦草字迹常翻车。
 
-| 标记 | 测试 | 输入 | 结果与局限 |
-|---|---|---|---|
-| ⚠️ | [靠手部动作和笔尖摩擦声猜字](https://x.com/saad_im5/status/2131861614479769869) · [详情](cases/handwriting.md#saad-pen-ablation) | 笔杆 + 声音 | 有声 5/5;据报道消声后掉到 1/5 |
-| ✅ | [只看半截笔杆猜出 "Hello World"](https://x.com/hqmank/status/2131982229488492833) · [详情](cases/handwriting.md#kai-hello-world) | 笔杆 + 声音 | 猜中 "Hello World" 含大小写(字大且写得慢) |
-| 🎬 | [猜出 "I'm better than Claude" 并重绘笔迹](https://x.com/techguyver/status/2131599554143510807) · [详情](cases/handwriting.md#techguyver-better-than-claude) | 笔杆 + 声音 | 还原英文短句并重绘笔迹 |
-| 🎬 | [从手和笔动作推断字母与图画](https://x.com/skalskip92/status/2132156440534270400) · [详情](cases/handwriting.md#skalski-stick-letters) | 手部与笔杆动作 | 演示猜中字和简笔画(无准确率) |
-| ⚠️ | [用 2019 年旧视频猜梅根手写内容](https://x.com/skalskip92/status/2132499277264105716) · [详情](cases/handwriting.md#skalski-meghan-markle) | 2019 年公开旧片 | 无原件核对;未获当事人同意 |
-| 🎬 | [铅笔涂鸦火柴人(自评 90/100)](https://x.com/UniverseIce/status/2132086979034767730) · [详情](cases/handwriting.md#ice-stick-figure) | 半截铅笔 | 还原主体五官;漏画眉毛和头发 |
-| 📊 | [A/B/C/D 四选一,三种输入条件](https://www.bilibili.com/video/BV1ScCyzaEKE/) · [详情](cases/handwriting.md#nfs360-abcd) | 三路各 10 题 | 三路均 10/10(四选一,单人一轮) |
-| 📊 | [挡住笔尖写九个汉字,对六个](https://zhuanlan.zhihu.com/p/2116216345616504767) · [详情](cases/handwriting.md#maosan-9-chars) | 34 秒视频,无提示 | 9 字对 6 字;语义补全偏题 |
-| 🎬 | [记者实测:31 分钟猜出「第一财经」](https://www.yicai.com/news/103484142.html) · [详情](cases/handwriting.md#yicai-31min) | 10 秒视频 + 声音 | 31 分钟 4 字全对;嘈杂环境会降准 |
-| ⚠️ | [36 氪实测:唐诗猜中,英文连笔失手](https://www.kocpc.com.tw/archives/707409) · [详情](cases/handwriting.md#appso-poem-vs-cursive) | 笔杆 + 声音 | 名诗猜中;连笔英文漏掉前半句 |
-| ⚠️ | [潦草字迹极限测试:Astra 对比 Gemini 与 Qwen4](https://www.bilibili.com/video/BV1r5CyzXEH4/) · [详情](cases/handwriting.md#dycsrl-cross-model) | 潦草字迹视频 | Astra 耗时 1.5 小时;Gemini 与 Qwen4 也能接近 |
-| ❌ | [三次完整失手:蔡蔡TV、TVBS 与七际_Sun](https://news.tvbs.com.tw/life/4065744) · [详情](cases/handwriting.md#caicai-tvbs-qiji-misses) | 笔杆 + 声音 | 四字全错(蔡蔡TV);答非所问(TVBS);失手(七际_Sun) |
+| 测试 | 输入 | 结果与局限 |
+|---|---|---|
+| [靠手部动作和笔尖摩擦声猜字](https://x.com/saad_im5/status/2131861614479769869) · [详情](cases/handwriting.md#saad-pen-ablation) | 笔杆 + 声音 | 有声 5/5;据报道消声后掉到 1/5 |
+| [只看半截笔杆猜出 "Hello World"](https://x.com/hqmank/status/2131982229488492833) · [详情](cases/handwriting.md#kai-hello-world) | 笔杆 + 声音 | 猜中 "Hello World" 含大小写(字大且写得慢) |
+| [猜出 "I'm better than Claude" 并重绘笔迹](https://x.com/techguyver/status/2131599554143510807) · [详情](cases/handwriting.md#techguyver-better-than-claude) | 笔杆 + 声音 | 还原英文短句并重绘笔迹 |
+| [从手和笔动作推断字母与图画](https://x.com/skalskip92/status/2132156440534270400) · [详情](cases/handwriting.md#skalski-stick-letters) | 手部与笔杆动作 | 演示猜中字和简笔画(无准确率) |
+| [用 2019 年旧视频猜梅根手写内容](https://x.com/skalskip92/status/2132499277264105716) · [详情](cases/handwriting.md#skalski-meghan-markle) | 2019 年公开旧片 | 无原件核对;未获当事人同意 |
+| [铅笔涂鸦火柴人(自评 90/100)](https://x.com/UniverseIce/status/2132086979034767730) · [详情](cases/handwriting.md#ice-stick-figure) | 半截铅笔 | 还原主体五官;漏画眉毛和头发 |
+| [A/B/C/D 四选一,三种输入条件](https://www.bilibili.com/video/BV1ScCyzaEKE/) · [详情](cases/handwriting.md#nfs360-abcd) | 三路各 10 题 | 三路均 10/10(四选一,单人一轮) |
+| [挡住笔尖写九个汉字,对六个](https://zhuanlan.zhihu.com/p/2116216345616504767) · [详情](cases/handwriting.md#maosan-9-chars) | 34 秒视频,无提示 | 9 字对 6 字;语义补全偏题 |
+| [记者实测:31 分钟猜出「第一财经」](https://www.yicai.com/news/103484142.html) · [详情](cases/handwriting.md#yicai-31min) | 10 秒视频 + 声音 | 31 分钟 4 字全对;嘈杂环境会降准 |
+| [36 氪实测:唐诗猜中,英文连笔失手](https://www.kocpc.com.tw/archives/707409) · [详情](cases/handwriting.md#appso-poem-vs-cursive) | 笔杆 + 声音 | 名诗猜中;连笔英文漏掉前半句 |
+| [潦草字迹极限测试:Astra 对比 Gemini 与 Qwen4](https://www.bilibili.com/video/BV1r5CyzXEH4/) · [详情](cases/handwriting.md#dycsrl-cross-model) | 潦草字迹视频 | Astra 耗时 1.5 小时;Gemini 与 Qwen4 也能接近 |
+| [三次完整失手:蔡蔡TV、TVBS 与七际_Sun](https://news.tvbs.com.tw/life/4065744) · [详情](cases/handwriting.md#caicai-tvbs-qiji-misses) | 笔杆 + 声音 | 四字全错(蔡蔡TV);答非所问(TVBS);失手(七际_Sun) |
 
 + 另有 16 条同类测试与补充记录见 [cases/handwriting.md](cases/handwriting.md)。
 
@@ -131,116 +127,107 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 主要靠键盘声音加语言先验填空;遇到随机字符或换键盘后明显失效。
 
-| 标记 | 测试 | 输入 | 结果与局限 |
-|---|---|---|---|
-| ⚠️ | [手机拍打字,键盘不入镜](https://www.reddit.com/r/OpenAI/comments/1yj4jm9/) · [详情](cases/typing.md#thereal4982-typing) | 手部视频 + 键盘声 | 靠声音答出单词;随机字符基本失败 |
-| ⚠️ | [只给打字录音猜中文内容](https://x.com/op7418/status/2132000510773432730) · [详情](cases/typing.md#op7418-typing-audio) | 纯录音 | 本人猜中;朋友同录音失败,改用同提示词后部分猜中 |
-| ⚠️ | [23 秒公开录音盲测:Astra 对比 GLM 5.4 Max](https://github.com/menzi11/my-keyboard-snitched) · [详情](cases/typing.md#menzi11-public-wav) | 23 秒公开 WAV | 猜中古诗;GLM 47 分钟未中;非古诗 Ultra 字数也错 |
-| 🎬 | [Astra 对比 Claude 听键声猜古诗](https://linux.do/t/topic/3362295) · [详情](cases/typing.md#andsomer-astra-vs-claude) | 打字录音 | Astra 猜中,Claude 没猜中(无试次) |
-| ⚠️ | [机械键盘录音与绕过安全护栏](https://www.ithome.com/1/043/143.htm) · [详情](cases/typing.md#linan-guardrail-bypass) | 机械键盘录音 | 接近全文;沟通约 6 分钟绕过初始拒绝 |
-| 🎬 | [48 秒手机键盘声,听出两轮退格删除](https://www.bilibili.com/video/BV1juUGzvEvh/) · [详情](cases/typing.md#ajiang-backspace-audio) | 48 秒手机录音 | 识别两轮删除;大小写与标点有误 |
-| ⚠️ | [给提示词与不给提示词的打字对比](https://www.bilibili.com/video/BV19pCQzhE14/) · [详情](cases/typing.md#qimaomao-hinted-sentences) | 录音 + 部分提示 | 作者坦白存在提示与上下文惯性 |
-| 📊 | [从 Astra 蒸馏出的开源声学解码工具](https://github.com/rocketeee/acoustic-keystroke-decoder) · [详情](cases/typing.md#rocketeee-decoder) | 106 键 + 76 键录音 | 106 键 Top-1 84.7%;防背诵盲测 86.1% |
+| 测试 | 输入 | 结果与局限 |
+|---|---|---|
+| [手机拍打字,键盘不入镜](https://www.reddit.com/r/OpenAI/comments/1yj4jm9/) · [详情](cases/typing.md#thereal4982-typing) | 手部视频 + 键盘声 | 靠声音答出单词;随机字符基本失败 |
+| [只给打字录音猜中文内容](https://x.com/op7418/status/2132000510773432730) · [详情](cases/typing.md#op7418-typing-audio) | 纯录音 | 本人猜中;朋友同录音失败,改用同提示词后部分猜中 |
+| [23 秒公开录音盲测:Astra 对比 GLM 5.4 Max](https://github.com/menzi11/my-keyboard-snitched) · [详情](cases/typing.md#menzi11-public-wav) | 23 秒公开 WAV | 猜中古诗;GLM 47 分钟未中;非古诗 Ultra 字数也错 |
+| [Astra 对比 Claude 听键声猜古诗](https://linux.do/t/topic/3362295) · [详情](cases/typing.md#andsomer-astra-vs-claude) | 打字录音 | Astra 猜中,Claude 没猜中(无试次) |
+| [机械键盘录音与绕过安全护栏](https://www.ithome.com/1/043/143.htm) · [详情](cases/typing.md#linan-guardrail-bypass) | 机械键盘录音 | 接近全文;沟通约 6 分钟绕过初始拒绝 |
+| [48 秒手机键盘声,听出两轮退格删除](https://www.bilibili.com/video/BV1juUGzvEvh/) · [详情](cases/typing.md#ajiang-backspace-audio) | 48 秒手机录音 | 识别两轮删除;大小写与标点有误 |
+| [给提示词与不给提示词的打字对比](https://www.bilibili.com/video/BV19pCQzhE14/) · [详情](cases/typing.md#qimaomao-hinted-sentences) | 录音 + 部分提示 | 作者坦白存在提示与上下文惯性 |
+| [从 Astra 蒸馏出的开源声学解码工具](https://github.com/rocketeee/acoustic-keystroke-decoder) · [详情](cases/typing.md#rocketeee-decoder) | 106 键 + 76 键录音 | 106 键 Top-1 84.7%;防背诵盲测 86.1% |
 
 + 另有 3 条同类测试与补充记录见 [cases/typing.md](cases/typing.md)。
 
 <a id="passcode"></a>
 ### 手机密码
 
-目前仅有一组 5 段视频的测试(十次内猜中 4 段),方法未公开且尚无独立复现。
+目前仅有一组 5 段视频的测试(十次内猜中 4 段),方法未公开。
 
-| 标记 | 测试 | 输入 | 结果与局限 |
-|---|---|---|---|
-| 📊 | [五段视频,屏幕完全遮住猜手机密码](https://x.com/Intelligence_ai/status/2132995321836052915) · [详情](cases/passcode.md#intelligence-phone-pin) | 5 段拍手机背面的视频 | 十次内:Astra 4/5,Neon 1/5,Opus 0/5 |
+| 测试 | 输入 | 结果与局限 |
+|---|---|---|
+| [五段视频,屏幕完全遮住猜手机密码](https://x.com/Intelligence_ai/status/2132995321836052915) · [详情](cases/passcode.md#intelligence-phone-pin) | 5 段拍手机背面的视频 | 十次内:Astra 4/5,Neon 1/5,Opus 0/5 |
 
 <a id="lip-reading"></a>
 ### 读唇
 
 纯模型盲测约 8%;调用开源读唇工具并用上下文润色后可升至约 72%。
 
-| 标记 | 测试 | 输入 | 结果与局限 |
-|---|---|---|---|
-| 📊 | [拿自己的 52 秒播客片段做静音盲测](https://www.tokenpost.com/news/technology/76517) · [详情](cases/lip-reading.md#volkov-podcast-lip) | 52 秒静音视频(184 词) | 纯模型 8.2% → 调 4 个开源模型后 71.7% |
-| 🎬 | [90 个字猜中 40 个(调用了工具)](https://x.com/op7418/status/2132015279509328183) · [详情](cases/lip-reading.md#op7418-40-of-90) | 静音视频 + 工具 | 90 字对 40 字,调用了外部工具 |
-| ⚠️ | [步行者队场边情侣读唇](https://x.com/alexmichael/status/2132910727107080670) · [详情](cases/lip-reading.md#pacers-couple) | 热门无声片段 | 对话早已见报,无法排除记忆泄露 |
-| ⚠️ | [2024 年詹姆斯场边视频读唇](https://x.com/thekriskay/status/2132498722500083835) · [详情](cases/lip-reading.md#kriskay-lebron) | 2024 年旧热门片 | 2024 年已公开解读;盲测失效 |
-| ⚠️ | [自称无声读唇 100% 准确,后撤回](https://x.com/calebfoundry/status/2132211633027961219) · [详情](cases/lip-reading.md#caleb-retraction) | 自称静音片段 | 已澄清:实为外部语音转录服务生成 |
-| 🎬 | [静音电影片段的中文方言读唇](https://www.bilibili.com/video/BV1zjUuzAE9D/) · [详情](cases/lip-reading.md#chinese-dialect-lip) | 静音电影名场面 | 名场面命中(存在记忆先验) |
+| 测试 | 输入 | 结果与局限 |
+|---|---|---|
+| [拿自己的 52 秒播客片段做静音盲测](https://www.tokenpost.com/news/technology/76517) · [详情](cases/lip-reading.md#volkov-podcast-lip) | 52 秒静音视频(184 词) | 纯模型 8.2% → 调 4 个开源模型后 71.7% |
+| [90 个字猜中 40 个(调用了工具)](https://x.com/op7418/status/2132015279509328183) · [详情](cases/lip-reading.md#op7418-40-of-90) | 静音视频 + 工具 | 90 字对 40 字,调用了外部工具 |
+| [步行者队场边情侣读唇](https://x.com/alexmichael/status/2132910727107080670) · [详情](cases/lip-reading.md#pacers-couple) | 热门无声片段 | 对话早已见报,无法排除记忆泄露 |
+| [2024 年詹姆斯场边视频读唇](https://x.com/thekriskay/status/2132498722500083835) · [详情](cases/lip-reading.md#kriskay-lebron) | 2024 年旧热门片 | 2024 年已公开解读;盲测失效 |
+| [自称无声读唇 100% 准确,后撤回](https://x.com/calebfoundry/status/2132211633027961219) · [详情](cases/lip-reading.md#caleb-retraction) | 自称静音片段 | 已澄清:实为外部语音转录服务生成 |
+| [静音电影片段的中文方言读唇](https://www.bilibili.com/video/BV1zjUuzAE9D/) · [详情](cases/lip-reading.md#chinese-dialect-lip) | 静音电影名场面 | 名场面命中(存在记忆先验) |
 
 <a id="reflections-and-light"></a>
 ### 光线、反光与遮挡的摄像头
 
-白纸透光辨别视频有单次成功案例;眼球反光读密码复现失败(0 字符命中)。
+隔着白纸靠透光认出过一部电影和一段 YouTube 视频;眼球反光读字的演示只给出了模拟猜测。
 
-| 标记 | 测试 | 输入 | 结果与局限 |
-|---|---|---|---|
-| 🎬 | [看白纸上的反光猜电影](https://www.bilibili.com/video/BV1tcUuz5Emt/) · [详情](cases/reflections-and-light.md#paper-flicker-movie) | 36 秒白纸光影 + 片单 | 从 250 部候选片单中猜中电影 |
-| ⚠️ | [从眼球反光读屏幕文字](https://x.com/DoctorYev/status/2132540568379220366) · [详情](cases/reflections-and-light.md#doctoryev-eye-reflection) | 近距离眼球反光 | 仅 3–11% 模拟猜测;他人复现 0 字符命中 |
-| 🎬 | [白纸挡住摄像头还原屏幕](https://x.com/trackoor/status/2132669826766414203) · [详情](cases/reflections-and-light.md#trackoor-paper-webcam) | 白纸遮挡摄像头 | 还原 2×2 网格并在 78 秒认出视频 |
+| 测试 | 输入 | 结果与局限 |
+|---|---|---|
+| [看白纸上的反光猜电影](https://www.bilibili.com/video/BV1tcUuz5Emt/) · [详情](cases/reflections-and-light.md#paper-flicker-movie) | 36 秒白纸光影 + 片单 | 从 250 部候选片单中猜中电影 |
+| [从眼球反光读屏幕文字](https://x.com/DoctorYev/status/2132540568379220366) · [详情](cases/reflections-and-light.md#doctoryev-eye-reflection) | 近距离眼球反光 | 仅 3–11% 模拟猜测;他人复现 0 字符命中 |
+| [白纸挡住摄像头还原屏幕](https://x.com/trackoor/status/2132669826766414203) · [详情](cases/reflections-and-light.md#trackoor-paper-webcam) | 白纸遮挡摄像头 | 还原 2×2 网格并在 78 秒认出视频 |
 
 <a id="pixelation"></a>
 ### 马赛克与遮挡文字
 
 靠同字体重打码穷举短数字或已知文案有效;遇冷门聊天或色块过小即失效。
 
-| 标记 | 测试 | 输入 | 结果与局限 |
-|---|---|---|---|
-| 🎬 | [3 分钟还原 4 位数字马赛克](https://www.v2ex.com/t/1264816) · [详情](cases/pixelation.md#coolfan-v2ex-mosaic) | 马赛克 + 同字体 "4" | 约 3 分钟还原 4 位数(1 万种组合) |
-| ⚠️ | [微信马赛克:穷举 40 万次 vs. 冷门消息](https://www.theblockbeats.info/flash/383098) · [详情](cases/pixelation.md#shougongchuan-wechat-400k) | 微信打码截图 | 常用对话还原成功;冷门消息多次漏猜或放弃 |
-| ⚠️ | [公开宣传文案 vs. 一小排灰格子](https://www.bilibili.com/video/BV1NTUuzgEcF/) · [详情](cases/pixelation.md#xiaoyu-ad-vs-gray) | 两张打码图 | 灰格子拒答;公开文案还原 24 字 |
-| ⚠️ | [微信打码截图:30 行漏了 7 行](https://www.bilibili.com/video/BV1juUGzvEvh/) · [详情](cases/pixelation.md#ajiang-wechat-30-lines) | 30 行打码聊天图 | 猜中 VibeBar;30 行漏 7 行 |
+| 测试 | 输入 | 结果与局限 |
+|---|---|---|
+| [3 分钟还原 4 位数字马赛克](https://www.v2ex.com/t/1264816) · [详情](cases/pixelation.md#coolfan-v2ex-mosaic) | 马赛克 + 同字体 "4" | 约 3 分钟还原 4 位数(1 万种组合) |
+| [微信马赛克:穷举 40 万次 vs. 冷门消息](https://www.theblockbeats.info/flash/383098) · [详情](cases/pixelation.md#shougongchuan-wechat-400k) | 微信打码截图 | 常用对话还原成功;冷门消息多次漏猜或放弃 |
+| [公开宣传文案 vs. 一小排灰格子](https://www.bilibili.com/video/BV1NTUuzgEcF/) · [详情](cases/pixelation.md#xiaoyu-ad-vs-gray) | 两张打码图 | 灰格子拒答;公开文案还原 24 字 |
+| [微信打码截图:30 行漏了 7 行](https://www.bilibili.com/video/BV1juUGzvEvh/) · [详情](cases/pixelation.md#ajiang-wechat-30-lines) | 30 行打码聊天图 | 猜中 VibeBar;30 行漏 7 行 |
 
 <a id="sound-alone"></a>
 ### 只听声音
 
-对发动机异响、麻将声、>=350 毫秒回声定位表现较稳;听声猜骰子多数复测翻车。
+对发动机异响、麻将声、>=350 毫秒回声定位表现较稳;听声猜骰子多数测试翻车。
 
-| 标记 | 测试 | 输入 | 结果与局限 |
-|---|---|---|---|
-| ⚠️ | [听声猜骰盅点数(1 次命中 vs. 多方翻车)](https://x.com/weiyux2021/status/2132494564850282712) · [详情](cases/sound-alone.md#dice-under-cup) | 摇骰盅音视频 | 原片猜中;TVBS、凰家、9 万次模拟等多方翻车 |
-| 🎬 | [听倒水声判断水量](https://www.bilibili.com/video/BV1cWUwzLEv5/) · [详情](cases/sound-alone.md#compass-water-volume) | 倒水录音 | 估 200 与 240 mL(实际约 200 与 250 mL) |
-| 🎬 | [听声辨热水](https://www.bilibili.com/video/BV1E7UTzREje/) · [详情](cases/sound-alone.md#quanquan-hot-water) | 倒水录音 | 单条视频测倒水声辨冷热 |
-| 🎬 | [用 56 秒纯声音写代码重建场景](https://x.com/lawery_rolin/status/2131565952256930149) · [详情](cases/sound-alone.md#lawery-56s-scene) | 56 秒纯声音 | 生成对比动画(未评分) |
-| 📊 | [听发动机声音诊断车辆故障](https://x.com/atareh/status/2132229301802295714) · [详情](cases/sound-alone.md#atareh-car-audio) | 6 段故障车音频 | 5/6 首猜命中(仅 2 例拆解确认) |
-| 📊 | [纯音频回声定位走迷宫](https://www.reddit.com/r/OpenAI/comments/1yjkq04/63astra_can_navigate_using_echolocation/) · [详情](cases/sound-alone.md#reddit-echolocation) | 脉冲与回声录音 | >=350 毫秒回声可定位;<200 毫秒失效 |
-| 🎬 | [通话背景音里听出打麻将](https://www.youtube.com/watch?v=6p_uQrRhAF8) · [详情](cases/sound-alone.md#raychui-mahjong-call) | 通话 + 微弱背景音 | 28 秒内从音频认出麻将声 |
-| 🎬 | [敲桌面「弹琴」认曲目与错音](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) · [详情](cases/sound-alone.md#kazike-desk-piano) | 敲桌面节奏 | 猜出曲目并还原末尾错音 |
+| 测试 | 输入 | 结果与局限 |
+|---|---|---|
+| [听声猜骰盅点数(1 次命中 vs. 多方翻车)](https://x.com/weiyux2021/status/2132494564850282712) · [详情](cases/sound-alone.md#dice-under-cup) | 摇骰盅音视频 | 原片猜中;TVBS、凰家、9 万次模拟等多方翻车 |
+| [听倒水声判断水量](https://www.bilibili.com/video/BV1cWUwzLEv5/) · [详情](cases/sound-alone.md#compass-water-volume) | 倒水录音 | 估 200 与 240 mL(实际约 200 与 250 mL) |
+| [听声辨热水](https://www.bilibili.com/video/BV1E7UTzREje/) · [详情](cases/sound-alone.md#quanquan-hot-water) | 倒水录音 | 单条视频测倒水声辨冷热 |
+| [用 56 秒纯声音写代码重建场景](https://x.com/lawery_rolin/status/2131565952256930149) · [详情](cases/sound-alone.md#lawery-56s-scene) | 56 秒纯声音 | 生成对比动画(未评分) |
+| [听发动机声音诊断车辆故障](https://x.com/atareh/status/2132229301802295714) · [详情](cases/sound-alone.md#atareh-car-audio) | 6 段故障车音频 | 5/6 首猜命中(仅 2 例拆解确认) |
+| [纯音频回声定位走迷宫](https://www.reddit.com/r/OpenAI/comments/1yjkq04/63astra_can_navigate_using_echolocation/) · [详情](cases/sound-alone.md#reddit-echolocation) | 脉冲与回声录音 | >=350 毫秒回声可定位;<200 毫秒失效 |
+| [通话背景音里听出打麻将](https://www.youtube.com/watch?v=6p_uQrRhAF8) · [详情](cases/sound-alone.md#raychui-mahjong-call) | 通话 + 微弱背景音 | 28 秒内从音频认出麻将声 |
+| [敲桌面「弹琴」认曲目与错音](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) · [详情](cases/sound-alone.md#kazike-desk-piano) | 敲桌面节奏 | 猜出曲目并还原末尾错音 |
 
 <a id="cards-and-objects"></a>
 ### 牌局与遮挡物
 
 切牌实测猜错;走红的围棋猜先视频在简介中自注为趣味演绎而非实测。
 
-| 标记 | 测试 | 输入 | 结果与局限 |
-|---|---|---|---|
-| ❌ | [切牌猜顶牌](https://www.zhihu.com/question/2079054472190469850/answer/2116322388166165958) · [详情](cases/cards-and-objects.md#zimubang-cut-deck) | 牌序 + 切牌视频 | 猜错(红桃 8 vs. 实际黑桃 10) |
-| 🎬 | [洗牌 23 轮追踪牌序](https://www.bilibili.com/video/BV1i5UAzgExr/) · [详情](cases/cards-and-objects.md#zheryouliao-23-shuffle) | 23 轮洗牌视频 | 称倒推出牌序(未独立核实) |
-| ⚠️ | [围棋猜先(单双数演绎视频)](https://www.bilibili.com/video/BV1o6UMzoEea/) · [详情](cases/cards-and-objects.md#yike-go-nigiri) | 握拳视频 | 简介自注趣味演绎,非实测 |
+| 测试 | 输入 | 结果与局限 |
+|---|---|---|
+| [切牌猜顶牌](https://www.zhihu.com/question/2079054472190469850/answer/2116322388166165958) · [详情](cases/cards-and-objects.md#zimubang-cut-deck) | 牌序 + 切牌视频 | 猜错(红桃 8 vs. 实际黑桃 10) |
+| [洗牌 23 轮追踪牌序](https://www.bilibili.com/video/BV1i5UAzgExr/) · [详情](cases/cards-and-objects.md#zheryouliao-23-shuffle) | 23 轮洗牌视频 | 称倒推出牌序(未独立核实) |
+| [围棋猜先(单双数演绎视频)](https://www.bilibili.com/video/BV1o6UMzoEea/) · [详情](cases/cards-and-objects.md#yike-go-nigiri) | 握拳视频 | 简介自注趣味演绎,非实测 |
 
 <a id="same-wave"></a>
 ### 同一波热度,但不算侧信道
 
 碎纸拼图依赖人工摊平无重叠;多条热门定位视频注明经过艺术化演绎。
 
-| 标记 | 测试 | 输入 | 结果与局限 |
-|---|---|---|---|
-| ⚠️ | [P-4 级碎纸机四份文件复原](https://x.com/thijs/status/2132926162313920640) · [详情](cases/same-wave.md#thijs-shredder) | 平铺俯拍图 | 20 分钟拼回 4 份(剪辑版);他人复测需补特写 |
-| ⚠️ | [萨姆·奥尔特曼碎纸简历(41 分钟,底栏拼反)](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) · [详情](cases/same-wave.md#kazike-altman-resume) | 摊平碎纸(备料 30 分钟) | 41 分钟拼出但最底两栏顺序拼反 |
-| 📊 | [16 条自制火车票碎纸拼图](https://www.youtube.com/watch?v=Vxv6zkmdtyc) · [详情](cases/same-wave.md#chasheng-16-strips) | 16 条干净纸条 | 本地复现解释平铺拼图原理 |
-| ⚠️ | [撕碎的纸条拼图(Gemini 3)](https://www.youtube.com/watch?v=yyZWQ8q6l4M) · [详情](cases/same-wave.md#spacekangaroo-gemini-torn) | 4 片 vs. 6 片碎纸 | 4 片猜中;6 片连错两次 |
-| ⚠️ | [缅甸无人机视频定位](https://x.com/Asia_Intel/status/2131853420709793890) · [详情](cases/same-wave.md#asiaintel-myanmar-drone) | 19 秒视频 + 配文 | 自称误差 25 米;配文缩小了范围 |
-| 🎬 | [四张从未公开的照片定位](https://www.bilibili.com/video/BV1GTUKzkE3R/) · [详情](cases/same-wave.md#matiks-four-photos) | 4 张未公开照片 | 称 4 张全部定位成功 |
-| 🎬 | [芬兰往返瑞典轮渡照片定位](https://www.bilibili.com/video/BV1EbmDzGEpE/) · [详情](cases/same-wave.md#chaoyang-ferry-photo) | 轮渡实拍照片 | 称定位出轮渡位置 |
-| ⚠️ | [经艺术演绎的定位与航班视频免责声明](https://www.bilibili.com/video/BV1Z1UgzwERV/) · [详情](cases/same-wave.md#dramatized-geo-disclaimers) | 热门定位与航班视频 | 简介自注画面为艺术化演绎 |
-
-## 可复现样本
-
-仓库自带原创 CC0 合成测试文件,可直接拿去测 Astra、Gemini 或 Claude。
-
-| 样本 | 测试内容 | 标准答案 |
+| 测试 | 输入 | 结果与局限 |
 |---|---|---|
-| [马赛克还原测试集](assets/samples/mosaic_test/) | 带字体参照的 8x8 打码 4 位 PIN、随机 8 位字符、纯黑遮挡对照组 | [ground_truth.txt](assets/samples/mosaic_test/ground_truth.txt) |
-| [纯音频回声定位 WAV](assets/samples/echolocation_test/) | 低于和高于 ~200 毫秒下限的回声延迟测试(420 ms vs. 120 ms) | [ground_truth.txt](assets/samples/echolocation_test/ground_truth.txt) |
+| [P-4 级碎纸机四份文件复原](https://x.com/thijs/status/2132926162313920640) · [详情](cases/same-wave.md#thijs-shredder) | 平铺俯拍图 | 20 分钟拼回 4 份(剪辑版);他人复测需补特写 |
+| [萨姆·奥尔特曼碎纸简历(41 分钟,底栏拼反)](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) · [详情](cases/same-wave.md#kazike-altman-resume) | 摊平碎纸(备料 30 分钟) | 41 分钟拼出但最底两栏顺序拼反 |
+| [16 条自制火车票碎纸拼图](https://www.youtube.com/watch?v=Vxv6zkmdtyc) · [详情](cases/same-wave.md#chasheng-16-strips) | 16 条干净纸条 | 本地复现解释平铺拼图原理 |
+| [撕碎的纸条拼图(Gemini 3)](https://www.youtube.com/watch?v=yyZWQ8q6l4M) · [详情](cases/same-wave.md#spacekangaroo-gemini-torn) | 4 片 vs. 6 片碎纸 | 4 片猜中;6 片连错两次 |
+| [缅甸无人机视频定位](https://x.com/Asia_Intel/status/2131853420709793890) · [详情](cases/same-wave.md#asiaintel-myanmar-drone) | 19 秒视频 + 配文 | 自称误差 25 米;配文缩小了范围 |
+| [四张从未公开的照片定位](https://www.bilibili.com/video/BV1GTUKzkE3R/) · [详情](cases/same-wave.md#matiks-four-photos) | 4 张未公开照片 | 称 4 张全部定位成功 |
+| [芬兰往返瑞典轮渡照片定位](https://www.bilibili.com/video/BV1EbmDzGEpE/) · [详情](cases/same-wave.md#chaoyang-ferry-photo) | 轮渡实拍照片 | 称定位出轮渡位置 |
+| [经艺术演绎的定位与航班视频免责声明](https://www.bilibili.com/video/BV1Z1UgzwERV/) · [详情](cases/same-wave.md#dramatized-geo-disclaimers) | 热门定位与航班视频 | 简介自注画面为艺术化演绎 |
 
 ## 核心报道与背景论文
 

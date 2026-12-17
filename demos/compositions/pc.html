@@ -66,10 +66,6 @@
           <div class="pc-row" id="pc-r1"><span>Neon</span><em><i></i><i></i><i></i><i></i><i></i></em><b>1/5</b></div>
           <div class="pc-row" id="pc-r2"><span>Opus</span><u data-zh="5 段全部拒绝">refused all 5</u></div>
         </div>
-        <div class="d-verdict d-data" id="pc-verdict">
-          <span class="d-badge" data-icon="data" data-zh="有数据">Measured</span>
-          <span class="d-why" data-zh="只有 5 段视频，方法没公开，还没人复现">Only five clips. Method unpublished, not yet repeated</span>
-        </div>
       </div>
     </div>
   </div>
@@ -99,7 +95,7 @@
 
       var phone = document.getElementById("pc-phone"), thumb = document.getElementById("pc-thumb");
       var dots = [].slice.call(scene.querySelectorAll("#pc-dots i"));
-      var board = document.getElementById("pc-board"), verdict = document.getElementById("pc-verdict");
+      var board = document.getElementById("pc-board");
       var rows = [0, 1, 2].map(function (r) { return document.getElementById("pc-r" + r); });
       var pips = rows.map(function (row) { return [].slice.call(row.querySelectorAll("em i")); });
       var HITS = [4, 1, 0], ROW_AT = [3.5, 4.3, 4.9];
@@ -145,7 +141,6 @@
             pip.style.borderColor = on ? "#EF9D62" : "#7A7262";
           });
         });
-        D.stamp(verdict, D.seg(t, 6.0, 6.3));
       });
     })();
   </script>

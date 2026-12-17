@@ -14,21 +14,21 @@
 
 ## Index
 
-| Mark | Case | Author | Date | Source |
-|---|---|---|---|---|
-| ⚠️ | [P-4 cross-cut shredded documents](#thijs-shredder) | thijs (@thijs) | Dec 15 | [Original](https://x.com/thijs/status/2132926162313920640) |
-| ⚠️ | [Shredded Sam Altman resume (41m, swapped columns)](#kazike-altman-resume) | 数字生命卡兹克 | Dec 16 | [Original](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) |
-| 📊 | [16-strip homemade train ticket](#chasheng-16-strips) | 差生数码 | Dec 15 | [Original](https://www.youtube.com/watch?v=Vxv6zkmdtyc) |
-| ⚠️ | [Torn paper puzzle (Gemini 3)](#spacekangaroo-gemini-torn) | Space Kangaroo | Dec 2026 | [Original](https://www.youtube.com/watch?v=yyZWQ8q6l4M) |
-| ⚠️ | [Geolocating a Myanmar FPV drone clip](#asiaintel-myanmar-drone) | @Asia_Intel | Dec 12 | [Original](https://x.com/Asia_Intel/status/2131853420709793890) |
-| 🎬 | [Four unpublished photos geolocated](#matiks-four-photos) | matiksのあい | Dec 15 | [Original](https://www.bilibili.com/video/BV1GTUKzkE3R/) |
-| 🎬 | [Finland–Sweden ferry photo geolocation](#chaoyang-ferry-photo) | 朝阳不吐不快 | Dec 16 | [Original](https://www.bilibili.com/video/BV1EbmDzGEpE/) |
-| ⚠️ | [Dramatized geolocation & flight-ID clips](#dramatized-geo-disclaimers) | 并非吉米 / ChanticoC | Dec 15–16 | [Original](https://www.bilibili.com/video/BV1Z1UgzwERV/) |
-| ⚠️ | [Scrambled jigsaw puzzle ID and piece placement](#dazzaondmic-scrambled-puzzle) | u/dazzaondmic / u/Dull_Flatworm777 | Dec 14 | [Original](https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/) |
-| ⚠️ | [2,304-piece shuffled dog photo (592 pieces wrong)](#costatattooz-2304-pieces) | u/CostaTattooz | Dec 16 | [Original](https://www.reddit.com/r/ArtificialNtelligence/comments/1ymmra1/i_gave_astra_63_a_photo_in_2304_shuffled_pieces/) |
+| Case | Author | Date | Source |
+|---|---|---|---|
+| [P-4 cross-cut shredded documents](#thijs-shredder) | thijs (@thijs) | Dec 15 | [Original](https://x.com/thijs/status/2132926162313920640) |
+| [Shredded Sam Altman resume (41m, swapped columns)](#kazike-altman-resume) | 数字生命卡兹克 | Dec 16 | [Original](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) |
+| [16-strip homemade train ticket](#chasheng-16-strips) | 差生数码 | Dec 15 | [Original](https://www.youtube.com/watch?v=Vxv6zkmdtyc) |
+| [Torn paper puzzle (Gemini 3)](#spacekangaroo-gemini-torn) | Space Kangaroo | Dec 2026 | [Original](https://www.youtube.com/watch?v=yyZWQ8q6l4M) |
+| [Geolocating a Myanmar FPV drone clip](#asiaintel-myanmar-drone) | @Asia_Intel | Dec 12 | [Original](https://x.com/Asia_Intel/status/2131853420709793890) |
+| [Four unpublished photos geolocated](#matiks-four-photos) | matiksのあい | Dec 15 | [Original](https://www.bilibili.com/video/BV1GTUKzkE3R/) |
+| [Finland–Sweden ferry photo geolocation](#chaoyang-ferry-photo) | 朝阳不吐不快 | Dec 16 | [Original](https://www.bilibili.com/video/BV1EbmDzGEpE/) |
+| [Dramatized geolocation & flight-ID clips](#dramatized-geo-disclaimers) | 并非吉米 / ChanticoC | Dec 15–16 | [Original](https://www.bilibili.com/video/BV1Z1UgzwERV/) |
+| [Scrambled jigsaw puzzle ID and piece placement](#dazzaondmic-scrambled-puzzle) | u/dazzaondmic / u/Dull_Flatworm777 | Dec 14 | [Original](https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/) |
+| [2,304-piece shuffled dog photo (592 pieces wrong)](#costatattooz-2304-pieces) | u/CostaTattooz | Dec 16 | [Original](https://www.reddit.com/r/ArtificialNtelligence/comments/1ymmra1/i_gave_astra_63_a_photo_in_2304_shuffled_pieces/) |
 
 <a id="thijs-shredder"></a>
-## ⚠️ P-4 cross-cut shredded documents
+## P-4 cross-cut shredded documents
 
 - **Author:** thijs (@thijs) (Dec 15)
 - **Models:** GPT-6.3 Astra
@@ -40,7 +40,7 @@
 - **Links & follow-ups:** [Shredder model](https://x.com/thijs/status/2132945718017232942) · [Hardik test](https://x.com/hardiksd/status/2132934369367269654) · [Hardik close-ups](https://x.com/hardiksd/status/2132939367463457262) · [RuntimeWire](https://runtimewire.com/article/gpt-6-3-astra-shredded-documents) · [ITHome](https://www.ithome.com/1/042/665.htm) · [Fstoppers](https://fstoppers.com/artificial-intelligence/stanford-student-says-ai-model-rebuilt-shredded-photo-and-three-documents-20-906019) · [HN critique](https://news.ycombinator.com/item?id=50910824) · [Reddit critique](https://www.reddit.com/r/antiai/comments/1ym6lxs/me_when_i_lie/)
 
 <a id="kazike-altman-resume"></a>
-## ⚠️ Shredded Sam Altman resume (41m, swapped columns)
+## Shredded Sam Altman resume (41m, swapped columns)
 
 - **Author:** 数字生命卡兹克 (Dec 16)
 - **Models:** GPT-6.3 Astra
@@ -51,7 +51,7 @@
 - **Caveats:** Public figure's resume; cannot rule out memorization.
 
 <a id="chasheng-16-strips"></a>
-## 📊 16-strip homemade train ticket
+## 16-strip homemade train ticket
 
 - **Author:** 差生数码 (Dec 15)
 - **Models:** Local seam script
@@ -62,7 +62,7 @@
 - **Caveats:** Educational demo.
 
 <a id="spacekangaroo-gemini-torn"></a>
-## ⚠️ Torn paper puzzle (Gemini 3)
+## Torn paper puzzle (Gemini 3)
 
 - **Author:** Space Kangaroo (Dec 2026)
 - **Models:** Gemini 3
@@ -74,7 +74,7 @@
 - **Links & follow-ups:** [Supercar Blondie](https://tech.supercarblondie.com/man-tests-if-gemini-3-ai-can-successfully-repair-torn-piece-of-paper-as-image-puzzle/)
 
 <a id="asiaintel-myanmar-drone"></a>
-## ⚠️ Geolocating a Myanmar FPV drone clip
+## Geolocating a Myanmar FPV drone clip
 
 - **Author:** @Asia_Intel (Dec 12)
 - **Models:** GPT-6.3 Astra
@@ -86,7 +86,7 @@
 - **Links & follow-ups:** [Clash Report](https://clashreport.com/world/articles/openai-astra-geolocation-myanmar-drone-video-r5vnkpp5y2)
 
 <a id="matiks-four-photos"></a>
-## 🎬 Four unpublished photos geolocated
+## Four unpublished photos geolocated
 
 - **Author:** matiksのあい (Dec 15)
 - **Models:** GPT-6.3 Astra
@@ -97,7 +97,7 @@
 - **Caveats:** Single video.
 
 <a id="chaoyang-ferry-photo"></a>
-## 🎬 Finland–Sweden ferry photo geolocation
+## Finland–Sweden ferry photo geolocation
 
 - **Author:** 朝阳不吐不快 (Dec 16)
 - **Models:** GPT-6.3 Astra
@@ -108,7 +108,7 @@
 - **Caveats:** Single video.
 
 <a id="dramatized-geo-disclaimers"></a>
-## ⚠️ Dramatized geolocation & flight-ID clips
+## Dramatized geolocation & flight-ID clips
 
 - **Author:** 并非吉米 / ChanticoC (Dec 15–16)
 - **Models:** GPT-6.3 Astra
@@ -120,7 +120,7 @@
 - **Links & follow-ups:** [ChanticoC](https://www.bilibili.com/video/BV1pbUKztEFB/)
 
 <a id="dazzaondmic-scrambled-puzzle"></a>
-## ⚠️ Scrambled jigsaw puzzle ID and piece placement
+## Scrambled jigsaw puzzle ID and piece placement
 
 - **Author:** u/dazzaondmic / u/Dull_Flatworm777 (Dec 14)
 - **Models:** GPT-6.3 Astra, GPT-6.2 Astra
@@ -132,7 +132,7 @@
 - **Links & follow-ups:** [r/singularity](https://www.reddit.com/r/singularity/comments/1yktvlq/63_astra_guessing_the_image_from_a_scrambled/)
 
 <a id="costatattooz-2304-pieces"></a>
-## ⚠️ 2,304-piece shuffled dog photo (592 pieces wrong)
+## 2,304-piece shuffled dog photo (592 pieces wrong)
 
 - **Author:** u/CostaTattooz (Dec 16)
 - **Models:** GPT-6.3 Astra

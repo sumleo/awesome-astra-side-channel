@@ -1,7 +1,7 @@
 <!-- Pixelation: brute-forcing a 4-digit mosaic.
      After coolfan's V2EX test (data/cases.json: coolfan-v2ex-mosaic).
-     The digits are this repo's own fixture (assets/samples/mosaic_test,
-     case A: 7392 with a clear "4"), in 44 blocks like the replication.
+     The digits are made up for this drawing (7392 with a clear "4"),
+     in 44 blocks.
      The mosaic and the match score are computed, not drawn. -->
 <template>
   <style>
@@ -62,10 +62,6 @@
           <span class="d-bubble-label" data-zh="Astra 的回答">Astra’s answer</span>
           <strong class="d-mono">7392</strong>
           <span id="px-sub" data-zh="用时约 3 分钟">in about 3 minutes</span>
-        </div>
-        <div class="d-verdict d-clip" id="px-verdict">
-          <span class="d-badge" data-icon="clip" data-zh="单条视频">Single clip</span>
-          <span class="d-why" data-zh="一共只有 1 万种可能，还有同字体的数字可以校准">Only 10,000 possibilities, plus a clear digit in the same font</span>
         </div>
       </div>
     </div>
@@ -153,7 +149,7 @@
       var guessMosaic = blocks(document.getElementById("px-guess-mosaic"), 20);
       var score = document.getElementById("px-score"), count = document.getElementById("px-count");
       var bar = scene.querySelector("#px-bar i"), target = document.getElementById("px-target");
-      var bubble = document.getElementById("px-bubble"), verdict = document.getElementById("px-verdict");
+      var bubble = document.getElementById("px-bubble");
 
       D.play("px", 10, function (t) {
         // Count up fast, then slow into the answer.
@@ -174,7 +170,6 @@
         target.style.opacity = 1 - reveal;
 
         D.rise(bubble, D.seg(t, 4.9, 5.3));
-        D.stamp(verdict, D.seg(t, 6.0, 6.3));
       });
     })();
   </script>

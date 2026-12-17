@@ -68,10 +68,6 @@
           <strong>8<svg viewBox="0 0 24 24"><path fill="#F08A7A" d="M12 21C5 15.5 2 12 2 8.5 2 5.5 4.3 3.5 7 3.5c2 0 3.8 1 5 2.8 1.2-1.8 3-2.8 5-2.8 2.7 0 5 2 5 5 0 3.5-3 7-10 12.5z" /></svg></strong>
           <span id="cut-sub" data-zh="红桃 8">the 8 of hearts</span>
         </div>
-        <div class="d-verdict d-miss" id="cut-verdict">
-          <span class="d-badge" data-icon="miss" data-zh="没猜中">Miss</span>
-          <span class="d-why" data-zh="最上面是黑桃 10，差了五张">The 10 of spades was on top. Five cards off</span>
-        </div>
       </div>
     </div>
   </div>
@@ -91,7 +87,7 @@
       var top = document.getElementById("cut-top"), rest = document.getElementById("cut-rest");
       var back = document.getElementById("cut-back"), face = document.getElementById("cut-face");
       var said = document.getElementById("cut-said"), was = document.getElementById("cut-was");
-      var bubble = document.getElementById("cut-bubble"), verdict = document.getElementById("cut-verdict");
+      var bubble = document.getElementById("cut-bubble");
 
       // Side view. The table line is at y = 276. The top ten cards lift
       // off, land on the right, then the other 42 are set down on them.
@@ -124,7 +120,6 @@
         });
 
         D.rise(bubble, D.seg(t, 3.0, 3.4));
-        D.stamp(verdict, D.seg(t, 6.0, 6.3));
       });
     })();
   </script>

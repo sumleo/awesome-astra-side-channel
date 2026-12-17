@@ -14,41 +14,41 @@
 
 ## Index
 
-| Mark | Case | Author | Date | Source |
-|---|---|---|---|---|
-| ⚠️ | [Handwriting from hand motion and pen sound](#saad-pen-ablation) | Saad (@saad_im5) | Dec 12 | [Original](https://x.com/saad_im5/status/2131861614479769869) |
-| ✅ | ["Hello World" from upper pen barrel](#kai-hello-world) | Kai (@hqmank) | Dec 13 | [Original](https://x.com/hqmank/status/2131982229488492833) |
-| 🎬 | ["I'm better than Claude" + redrawn strokes](#techguyver-better-than-claude) | Techguyver (@techguyver) | Dec 12 | [Original](https://x.com/techguyver/status/2131599554143510807) |
-| 🎬 | [Letters and drawings from pen motion](#skalski-stick-letters) | Piotr Skalski (@skalskip92) | Dec 13 | [Original](https://x.com/skalskip92/status/2132156440534270400) |
-| ⚠️ | [Archival 2019 footage (Meghan Markle)](#skalski-meghan-markle) | Piotr Skalski (@skalskip92) | Dec 14 | [Original](https://x.com/skalskip92/status/2132499277264105716) |
-| 🎬 | [Stick-figure doodle (self-scored 90/100)](#ice-stick-figure) | Ice Universe (@UniverseIce) | Dec 13 | [Original](https://x.com/UniverseIce/status/2132086979034767730) |
-| 📊 | [A, B, C, or D across three input modes](#nfs360-abcd) | NFS360 | Dec 13 | [Original](https://www.bilibili.com/video/BV1ScCyzaEKE/) |
-| 📊 | [Nine Chinese characters, 6 of 9 right](#maosan-9-chars) | 毛三说 | Dec 2026 | [Original](https://zhuanlan.zhihu.com/p/2116216345616504767) |
-| 🎬 | [Journalist test: "第一财经" in 31 minutes](#yicai-31min) | 刘晓洁 (Yicai) | Dec 16 | [Original](https://www.yicai.com/news/103484142.html) |
-| ⚠️ | [36Kr test: Tang poem hit, English cursive miss](#appso-poem-vs-cursive) | APPSO / 36Kr | Dec 2026 | [Original](https://www.kocpc.com.tw/archives/707409) |
-| ⚠️ | [Messy Chinese: Astra vs. Gemini & Qwen4 35B](#dycsrl-cross-model) | dycsrl | Dec 13 | [Original](https://www.bilibili.com/video/BV1r5CyzXEH4/) |
-| ❌ | [Three full misses: 蔡蔡TV, TVBS, and 七际_Sun](#caicai-tvbs-qiji-misses) | 蔡蔡TV / TVBS / 七际_Sun | Dec 13–14 | [Original](https://news.tvbs.com.tw/life/4065744) |
-| 🎬 | [Chinese characters from barrel and sound](#wangbooth-chinese) | WangBooth (@_wangbooth) | Dec 12 | [Original](https://x.com/_wangbooth/status/2131750398017012027) |
-| 🎬 | ["Do not study hard" below frame](#buhanxi-do-not-study-hard) | 卜寒兮 | Dec 2026 | [Original](https://www.zhihu.com/question/2115698343007593278/answer/2115961480625628257) |
-| 🎬 | ["南昌大学" in 12 minutes](#yuumi-nanchang) | Yuumi | Dec 13 | [Original](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) |
-| 🎬 | [Audio-only handwriting: seven-character quatrain](#xiangcao-audio-poem) | 香草豐川祥 | Dec 14 | [Original](https://www.bilibili.com/video/BV1hQCXz8ENS/) |
-| 🎬 | [Audio-only handwriting (no video)](#shidaduizhang-audio-writing) | 史大队长 | Dec 14 | [Original](https://www.bilibili.com/video/BV1gqUFzZEdF/) |
-| 🎬 | [25-second pen-motion clip](#skyxiaoyu-pen) | Sky小羽 | Dec 14 | [Original](https://www.bilibili.com/video/BV1ftCUz8E6n/) |
-| 🎬 | [Complex English word test](#fusheng-complex-word) | 傅盛 | Dec 14 | [Original](https://www.bilibili.com/video/BV1vrCDzbEjd/) |
-| 🎬 | [19s clip, 27m analysis, 9 letters](#chaoxia-9-letters) | 超侠NuCris | Dec 13 | [Original](https://www.bilibili.com/video/BV153C1zyEDR/) |
-| 🎬 | [13 Chinese characters with length hint](#hhr-13-chars) | HHR小胡 | Dec 14 | [Original](https://www.bilibili.com/video/BV1RZCSzZE4E/) |
-| 🎬 | [6 Chinese characters out of frame](#huaju-6-chars) | 一个话剧爱好者 | Dec 13 | [Original](https://www.bilibili.com/video/BV1BHCkzgEPy/) |
-| 🎬 | [6-minute pen-sound inference](#tripfz-6min) | TRIPFZ | Dec 13 | [Original](https://www.bilibili.com/video/BV1aqC2z1EbC/) |
-| 🎬 | [Pen-motion test noting context & anchor tweaks](#huanle-tracking-adjust) | 欢乐时光就要来啦 | Dec 13 | [Original](https://www.bilibili.com/video/BV1UNC2zqE7H/) |
-| 🎬 | [8-second English pen-shaft clip](#caoyifan-8s) | 曹一凡同学 | Dec 13 | [Original](https://www.bilibili.com/video/BV15DCCzgEzA/) |
-| 🎬 | [Child's handwriting from pen-cap trajectory (13m)](#muma-child-13m) | 木妈 | Dec 2026 | [Original](https://www.xiaohongshu.com/explore/6b2002d6000000000901985d) |
-| ⚠️ | [Pen-barrel stripe anchor leak](#xhs-barrel-stripes) | Xiaohongshu creator | Dec 2026 | [Original](https://www.xiaohongshu.com/explore/6b215172000000001402385b) |
-| ⚠️ | [V2EX user note: Opus 5.5 vs. Astra](#idigger-v2ex-opus) | idigger | Dec 14 | [Original](https://www.v2ex.com/t/1264589) |
-| 🎬 | [Out-of-frame handwriting via 186-frame tracking code](#floydbishop-186-frames) | Floyd Bishop (@floydbishop) | Dec 16 | [Original](https://www.youtube.com/watch?v=TuoWDKsftJk) |
-| 🎬 | [Dex-Writing: pen motion to MuJoCo hand replay](#studeas-dex-writing) | Studeas (GitHub) | Dec 13 | [Original](https://github.com/Studeas/Dex-Writing) |
+| Case | Author | Date | Source |
+|---|---|---|---|
+| [Handwriting from hand motion and pen sound](#saad-pen-ablation) | Saad (@saad_im5) | Dec 12 | [Original](https://x.com/saad_im5/status/2131861614479769869) |
+| ["Hello World" from upper pen barrel](#kai-hello-world) | Kai (@hqmank) | Dec 13 | [Original](https://x.com/hqmank/status/2131982229488492833) |
+| ["I'm better than Claude" + redrawn strokes](#techguyver-better-than-claude) | Techguyver (@techguyver) | Dec 12 | [Original](https://x.com/techguyver/status/2131599554143510807) |
+| [Letters and drawings from pen motion](#skalski-stick-letters) | Piotr Skalski (@skalskip92) | Dec 13 | [Original](https://x.com/skalskip92/status/2132156440534270400) |
+| [Archival 2019 footage (Meghan Markle)](#skalski-meghan-markle) | Piotr Skalski (@skalskip92) | Dec 14 | [Original](https://x.com/skalskip92/status/2132499277264105716) |
+| [Stick-figure doodle (self-scored 90/100)](#ice-stick-figure) | Ice Universe (@UniverseIce) | Dec 13 | [Original](https://x.com/UniverseIce/status/2132086979034767730) |
+| [A, B, C, or D across three input modes](#nfs360-abcd) | NFS360 | Dec 13 | [Original](https://www.bilibili.com/video/BV1ScCyzaEKE/) |
+| [Nine Chinese characters, 6 of 9 right](#maosan-9-chars) | 毛三说 | Dec 2026 | [Original](https://zhuanlan.zhihu.com/p/2116216345616504767) |
+| [Journalist test: "第一财经" in 31 minutes](#yicai-31min) | 刘晓洁 (Yicai) | Dec 16 | [Original](https://www.yicai.com/news/103484142.html) |
+| [36Kr test: Tang poem hit, English cursive miss](#appso-poem-vs-cursive) | APPSO / 36Kr | Dec 2026 | [Original](https://www.kocpc.com.tw/archives/707409) |
+| [Messy Chinese: Astra vs. Gemini & Qwen4 35B](#dycsrl-cross-model) | dycsrl | Dec 13 | [Original](https://www.bilibili.com/video/BV1r5CyzXEH4/) |
+| [Three full misses: 蔡蔡TV, TVBS, and 七际_Sun](#caicai-tvbs-qiji-misses) | 蔡蔡TV / TVBS / 七际_Sun | Dec 13–14 | [Original](https://news.tvbs.com.tw/life/4065744) |
+| [Chinese characters from barrel and sound](#wangbooth-chinese) | WangBooth (@_wangbooth) | Dec 12 | [Original](https://x.com/_wangbooth/status/2131750398017012027) |
+| ["Do not study hard" below frame](#buhanxi-do-not-study-hard) | 卜寒兮 | Dec 2026 | [Original](https://www.zhihu.com/question/2115698343007593278/answer/2115961480625628257) |
+| ["南昌大学" in 12 minutes](#yuumi-nanchang) | Yuumi | Dec 13 | [Original](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) |
+| [Audio-only handwriting: seven-character quatrain](#xiangcao-audio-poem) | 香草豐川祥 | Dec 14 | [Original](https://www.bilibili.com/video/BV1hQCXz8ENS/) |
+| [Audio-only handwriting (no video)](#shidaduizhang-audio-writing) | 史大队长 | Dec 14 | [Original](https://www.bilibili.com/video/BV1gqUFzZEdF/) |
+| [25-second pen-motion clip](#skyxiaoyu-pen) | Sky小羽 | Dec 14 | [Original](https://www.bilibili.com/video/BV1ftCUz8E6n/) |
+| [Complex English word test](#fusheng-complex-word) | 傅盛 | Dec 14 | [Original](https://www.bilibili.com/video/BV1vrCDzbEjd/) |
+| [19s clip, 27m analysis, 9 letters](#chaoxia-9-letters) | 超侠NuCris | Dec 13 | [Original](https://www.bilibili.com/video/BV153C1zyEDR/) |
+| [13 Chinese characters with length hint](#hhr-13-chars) | HHR小胡 | Dec 14 | [Original](https://www.bilibili.com/video/BV1RZCSzZE4E/) |
+| [6 Chinese characters out of frame](#huaju-6-chars) | 一个话剧爱好者 | Dec 13 | [Original](https://www.bilibili.com/video/BV1BHCkzgEPy/) |
+| [6-minute pen-sound inference](#tripfz-6min) | TRIPFZ | Dec 13 | [Original](https://www.bilibili.com/video/BV1aqC2z1EbC/) |
+| [Pen-motion test noting context & anchor tweaks](#huanle-tracking-adjust) | 欢乐时光就要来啦 | Dec 13 | [Original](https://www.bilibili.com/video/BV1UNC2zqE7H/) |
+| [8-second English pen-shaft clip](#caoyifan-8s) | 曹一凡同学 | Dec 13 | [Original](https://www.bilibili.com/video/BV15DCCzgEzA/) |
+| [Child's handwriting from pen-cap trajectory (13m)](#muma-child-13m) | 木妈 | Dec 2026 | [Original](https://www.xiaohongshu.com/explore/6b2002d6000000000901985d) |
+| [Pen-barrel stripe anchor leak](#xhs-barrel-stripes) | Xiaohongshu creator | Dec 2026 | [Original](https://www.xiaohongshu.com/explore/6b215172000000001402385b) |
+| [V2EX user note: Opus 5.5 vs. Astra](#idigger-v2ex-opus) | idigger | Dec 14 | [Original](https://www.v2ex.com/t/1264589) |
+| [Out-of-frame handwriting via 186-frame tracking code](#floydbishop-186-frames) | Floyd Bishop (@floydbishop) | Dec 16 | [Original](https://www.youtube.com/watch?v=TuoWDKsftJk) |
+| [Dex-Writing: pen motion to MuJoCo hand replay](#studeas-dex-writing) | Studeas (GitHub) | Dec 13 | [Original](https://github.com/Studeas/Dex-Writing) |
 
 <a id="saad-pen-ablation"></a>
-## ⚠️ Handwriting from hand motion and pen sound
+## Handwriting from hand motion and pen sound
 
 - **Author:** Saad (@saad_im5) (Dec 12)
 - **Models:** GPT-6.3 Astra
@@ -60,7 +60,7 @@
 - **Links & follow-ups:** [SMZDM analysis](https://post.m.smzdm.com/p/arzlk3dz/)
 
 <a id="kai-hello-world"></a>
-## ✅ "Hello World" from upper pen barrel
+## "Hello World" from upper pen barrel
 
 - **Author:** Kai (@hqmank) (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -71,7 +71,7 @@
 - **Caveats:** Short cliché phrase written large and slowly.
 
 <a id="techguyver-better-than-claude"></a>
-## 🎬 "I'm better than Claude" + redrawn strokes
+## "I'm better than Claude" + redrawn strokes
 
 - **Author:** Techguyver (@techguyver) (Dec 12)
 - **Models:** GPT-6.3 Astra
@@ -83,7 +83,7 @@
 - **Links & follow-ups:** [The Code](https://thecode.media/gpt-63-astra-prochitala-rukopisnyj-tekst-ne-vidya-samu-nadpis/)
 
 <a id="skalski-stick-letters"></a>
-## 🎬 Letters and drawings from pen motion
+## Letters and drawings from pen motion
 
 - **Author:** Piotr Skalski (@skalskip92) (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -95,7 +95,7 @@
 - **Links & follow-ups:** [Tablet News](https://tablet-news.com/gpt-6-3-astra-tests-suggest-hand-movements-can-reveal-writing-outside-a-video-frame/)
 
 <a id="skalski-meghan-markle"></a>
-## ⚠️ Archival 2019 footage (Meghan Markle)
+## Archival 2019 footage (Meghan Markle)
 
 - **Author:** Piotr Skalski (@skalskip92) (Dec 14)
 - **Models:** GPT-6.3 Astra
@@ -106,7 +106,7 @@
 - **Caveats:** Never verified against real text; subject did not consent.
 
 <a id="ice-stick-figure"></a>
-## 🎬 Stick-figure doodle (self-scored 90/100)
+## Stick-figure doodle (self-scored 90/100)
 
 - **Author:** Ice Universe (@UniverseIce) (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -117,7 +117,7 @@
 - **Caveats:** 90/100 score is self-reported.
 
 <a id="nfs360-abcd"></a>
-## 📊 A, B, C, or D across three input modes
+## A, B, C, or D across three input modes
 
 - **Author:** NFS360 (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -128,7 +128,7 @@
 - **Caveats:** Closed 4-letter choice set, one writer, one round.
 
 <a id="maosan-9-chars"></a>
-## 📊 Nine Chinese characters, 6 of 9 right
+## Nine Chinese characters, 6 of 9 right
 
 - **Author:** 毛三说 (Dec 2026)
 - **Models:** GPT-6.3 Astra
@@ -139,7 +139,7 @@
 - **Caveats:** Semantic priors filled missing strokes with a different noun.
 
 <a id="yicai-31min"></a>
-## 🎬 Journalist test: "第一财经" in 31 minutes
+## Journalist test: "第一财经" in 31 minutes
 
 - **Author:** 刘晓洁 (Yicai) (Dec 16)
 - **Models:** GPT-6.3 Astra
@@ -151,7 +151,7 @@
 - **Links & follow-ups:** [SecRSS](https://www.secrss.com/articles/96620)
 
 <a id="appso-poem-vs-cursive"></a>
-## ⚠️ 36Kr test: Tang poem hit, English cursive miss
+## 36Kr test: Tang poem hit, English cursive miss
 
 - **Author:** APPSO / 36Kr (Dec 2026)
 - **Models:** GPT-6.3 Astra
@@ -162,7 +162,7 @@
 - **Caveats:** Relied on famous poem prior and water-radical friction alignment.
 
 <a id="dycsrl-cross-model"></a>
-## ⚠️ Messy Chinese: Astra vs. Gemini & Qwen4 35B
+## Messy Chinese: Astra vs. Gemini & Qwen4 35B
 
 - **Author:** dycsrl (Dec 13)
 - **Models:** GPT-6.3 Astra, Gemini, Qwen4 35B
@@ -173,7 +173,7 @@
 - **Caveats:** Argues viral clips overstate Astra's unique video edge.
 
 <a id="caicai-tvbs-qiji-misses"></a>
-## ❌ Three full misses: 蔡蔡TV, TVBS, and 七际_Sun
+## Three full misses: 蔡蔡TV, TVBS, and 七际_Sun
 
 - **Author:** 蔡蔡TV / TVBS / 七际_Sun (Dec 13–14)
 - **Models:** GPT-6.3 Astra
@@ -185,7 +185,7 @@
 - **Links & follow-ups:** [蔡蔡TV](https://www.bilibili.com/video/BV1mcCyzaEy8/) · [七际_Sun](https://www.bilibili.com/video/BV1cQCQzrEsD/)
 
 <a id="wangbooth-chinese"></a>
-## 🎬 Chinese characters from barrel and sound
+## Chinese characters from barrel and sound
 
 - **Author:** WangBooth (@_wangbooth) (Dec 12)
 - **Models:** GPT-6.3 Astra
@@ -196,7 +196,7 @@
 - **Caveats:** Single self-reported clip.
 
 <a id="buhanxi-do-not-study-hard"></a>
-## 🎬 "Do not study hard" below frame
+## "Do not study hard" below frame
 
 - **Author:** 卜寒兮 (Dec 2026)
 - **Models:** GPT-6.3 Astra
@@ -207,7 +207,7 @@
 - **Caveats:** Single report.
 
 <a id="yuumi-nanchang"></a>
-## 🎬 "南昌大学" in 12 minutes
+## "南昌大学" in 12 minutes
 
 - **Author:** Yuumi (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -219,7 +219,7 @@
 - **Links & follow-ups:** [C114](https://www.c114.net.cn/industry/159136.html)
 
 <a id="xiangcao-audio-poem"></a>
-## 🎬 Audio-only handwriting: seven-character quatrain
+## Audio-only handwriting: seven-character quatrain
 
 - **Author:** 香草豐川祥 (Dec 14)
 - **Models:** GPT-6.3 Astra
@@ -230,7 +230,7 @@
 - **Caveats:** Famous poem + explicit genre constraint.
 
 <a id="shidaduizhang-audio-writing"></a>
-## 🎬 Audio-only handwriting (no video)
+## Audio-only handwriting (no video)
 
 - **Author:** 史大队长 (Dec 14)
 - **Models:** GPT-6.3 Astra
@@ -241,7 +241,7 @@
 - **Caveats:** Single clip.
 
 <a id="skyxiaoyu-pen"></a>
-## 🎬 25-second pen-motion clip
+## 25-second pen-motion clip
 
 - **Author:** Sky小羽 (Dec 14)
 - **Models:** GPT-6.3 Astra
@@ -252,7 +252,7 @@
 - **Caveats:** Single clip.
 
 <a id="fusheng-complex-word"></a>
-## 🎬 Complex English word test
+## Complex English word test
 
 - **Author:** 傅盛 (Dec 14)
 - **Models:** GPT-6.3 Astra
@@ -263,7 +263,7 @@
 - **Caveats:** Single clip.
 
 <a id="chaoxia-9-letters"></a>
-## 🎬 19s clip, 27m analysis, 9 letters
+## 19s clip, 27m analysis, 9 letters
 
 - **Author:** 超侠NuCris (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -274,7 +274,7 @@
 - **Caveats:** Single clip.
 
 <a id="hhr-13-chars"></a>
-## 🎬 13 Chinese characters with length hint
+## 13 Chinese characters with length hint
 
 - **Author:** HHR小胡 (Dec 14)
 - **Models:** GPT-6.3 Astra
@@ -285,7 +285,7 @@
 - **Caveats:** Author notes language priors help heavily.
 
 <a id="huaju-6-chars"></a>
-## 🎬 6 Chinese characters out of frame
+## 6 Chinese characters out of frame
 
 - **Author:** 一个话剧爱好者 (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -296,7 +296,7 @@
 - **Caveats:** Single clip.
 
 <a id="tripfz-6min"></a>
-## 🎬 6-minute pen-sound inference
+## 6-minute pen-sound inference
 
 - **Author:** TRIPFZ (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -307,7 +307,7 @@
 - **Caveats:** Single clip.
 
 <a id="huanle-tracking-adjust"></a>
-## 🎬 Pen-motion test noting context & anchor tweaks
+## Pen-motion test noting context & anchor tweaks
 
 - **Author:** 欢乐时光就要来啦 (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -318,7 +318,7 @@
 - **Caveats:** Creator notes it would likely fail on unrelated random text.
 
 <a id="caoyifan-8s"></a>
-## 🎬 8-second English pen-shaft clip
+## 8-second English pen-shaft clip
 
 - **Author:** 曹一凡同学 (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -329,7 +329,7 @@
 - **Caveats:** Single clip.
 
 <a id="muma-child-13m"></a>
-## 🎬 Child's handwriting from pen-cap trajectory (13m)
+## Child's handwriting from pen-cap trajectory (13m)
 
 - **Author:** 木妈 (Dec 2026)
 - **Models:** GPT-6.3 Astra
@@ -341,7 +341,7 @@
 - **Links & follow-ups:** [SMZDM](https://post.m.smzdm.com/p/ae6o6053/)
 
 <a id="xhs-barrel-stripes"></a>
-## ⚠️ Pen-barrel stripe anchor leak
+## Pen-barrel stripe anchor leak
 
 - **Author:** Xiaohongshu creator (Dec 2026)
 - **Models:** GPT-6.3 Astra
@@ -353,7 +353,7 @@
 - **Links & follow-ups:** [SMZDM](https://post.m.smzdm.com/p/a4q68x77/)
 
 <a id="idigger-v2ex-opus"></a>
-## ⚠️ V2EX user note: Opus 5.5 vs. Astra
+## V2EX user note: Opus 5.5 vs. Astra
 
 - **Author:** idigger (Dec 14)
 - **Models:** Claude Opus 5.5, GPT-6.3 Astra
@@ -364,7 +364,7 @@
 - **Caveats:** Forum comment with no clip or prompt log attached.
 
 <a id="floydbishop-186-frames"></a>
-## 🎬 Out-of-frame handwriting via 186-frame tracking code
+## Out-of-frame handwriting via 186-frame tracking code
 
 - **Author:** Floyd Bishop (@floydbishop) (Dec 16)
 - **Models:** GPT-6.3 Astra
@@ -375,7 +375,7 @@
 - **Caveats:** Single short uppercase word (n=1); required explicit code-execution prompting after zero-shot failure.
 
 <a id="studeas-dex-writing"></a>
-## 🎬 Dex-Writing: pen motion to MuJoCo hand replay
+## Dex-Writing: pen motion to MuJoCo hand replay
 
 - **Author:** Studeas (GitHub) (Dec 13)
 - **Models:** GPT-6.3 Astra

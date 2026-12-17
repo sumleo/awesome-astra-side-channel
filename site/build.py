@@ -11,9 +11,8 @@ Nothing on the page is typed in twice. Content comes from:
                     an illustration ("demos", rendered into assets/demos/)
   data/media.json   where each test's original video lives, written by
                     scripts/fetch_media.py; the page plays it from there
-  README.md and     the headline, the two intro paragraphs, the table
-  README.zh-CN.md   of reproducible samples, the contributing rules and
-                    the license line
+  README.md and     the headline, the intro paragraph, the contributing
+  README.zh-CN.md   rules and the license line
 
 To change what the page says, edit those files. This script only adds
 the page furniture (labels, the explainer) kept in TEXT below, and it
@@ -22,9 +21,8 @@ needs nothing beyond Python 3.9+.
 What it expects from a README:
   # Title              the site name
   > quote              the headline
-  the first paragraphs the intro (links-only and "Marks:" lines are skipped)
-  a ## section that links into assets/samples/   the samples table
-  the last two ## sections                        contributing, then license
+  the first paragraph  the intro (the links-only line is skipped)
+  the last two ## sections   contributing, then license
 """
 from __future__ import annotations
 
@@ -44,17 +42,6 @@ REPO_URL = "https://github.com/sumleo/awesome-astra-side-channel"
 SITE_URL = "https://sumleo.github.io/awesome-astra-side-channel/"
 
 SOURCES = {"en": "README.md", "zh": "README.zh-CN.md"}
-
-# The mark on each case in data/cases.json, in the order the page lists them.
-MARKS = {"\u2705": "ok", "\U0001F4CA": "data", "\U0001F3AC": "clip", "\u26A0": "warn", "\u274C": "miss"}
-
-ICONS = {
-    "ok": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3.1L13 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    "data": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 13V8.5M8 13V3M12.5 13V6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
-    "clip": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.7-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>',
-    "warn": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l6.3 11.1H1.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6.6v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.5" r="1" fill="currentColor"/></svg>',
-    "miss": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-}
 
 # Page text that lives in neither the dataset nor the READMEs.
 TEXT = {
@@ -79,12 +66,6 @@ TEXT = {
         "a_side": "A way to learn a secret without ever seeing it. The answer itself is never filmed. What gets filmed or recorded is something around it: how the pen wobbles, how the keys sound, what glints in an eye. Working back from those clues to the answer is a side channel.",
         "q_list": "What is on this page?",
         "a_list": "{n} tests in {groups} groups, each linked to the original post. Every one says what the model was given, what was hidden from it, what happened, and what to be careful about.",
-        "q_trust": "Is all of it true?",
-        "marks_h": "Every test carries a mark",
-        "marks_lead": "Of the {n} tests, {ok} {ok_have} been replicated by someone else. {clip} {clip_are} a single self-reported clip, and {warn} {warn_are} disputed or corrected.",
-        "marks_hint": "Pick a mark to see only those tests.",
-        "note": "Showing only “{label}”: {n} of {total} tests.",
-        "clear": "Show all",
         "cats": "Jump to a group",
         "count": "{n} tests",
         "count_one": "1 test",
@@ -140,12 +121,6 @@ TEXT = {
         "a_side": "不直接看到答案,也能把答案弄到手的办法。答案本身没被拍到,被拍到、录到的是它周围的东西:笔杆怎么晃,键盘怎么响,眼球上有什么反光。顺着这些线索倒推出答案,就是侧信道。",
         "q_list": "这个页面有什么?",
         "a_list": "{n} 条测试,分成 {groups} 类,每条都附原帖链接。每条都写明:给了模型什么,没给它什么,结果怎样,要注意什么。",
-        "q_trust": "这些都是真的吗?",
-        "marks_h": "每条都有一个标记",
-        "marks_lead": "{n} 条测试里,{ok} 条被别人复现过,{clip} 条只是一段自测视频,{warn} 条有争议或已被更正。",
-        "marks_hint": "点一个标记,只看这一类。",
-        "note": "只看“{label}”:{total} 条里的 {n} 条。",
-        "clear": "显示全部",
         "cats": "跳到某一类",
         "count": "{n} 条",
         "count_one": "1 条",
@@ -179,26 +154,6 @@ TEXT = {
         "watch_here": "在这里看",
         "watch_close": "收起视频",
         "how_caption": "{link} 的示意动画,不是原视频。",
-    },
-}
-
-
-# What each mark means, in plain words. The marks themselves are fixed by
-# scripts/validate.py; a mark this table does not know still renders.
-MARK_TEXT = {
-    "en": {
-        "ok": ("Replicated", "someone else got a similar result"),
-        "data": ("Measured", "several trials, with counts"),
-        "clip": ("Single clip", "one self-reported run"),
-        "warn": ("Disputed", "failed reruns, a correction, or a fact-check"),
-        "miss": ("Miss", "the model got it wrong"),
-    },
-    "zh": {
-        "ok": ("已复现", "其他人得到了类似结果"),
-        "data": ("有数据", "做了多次,给出了具体数字"),
-        "clip": ("单条视频", "一次自测,自己报告的结果"),
-        "warn": ("有争议", "复现失败、作者更正或被事实核查"),
-        "miss": ("没猜中", "模型猜错了"),
     },
 }
 
@@ -247,7 +202,7 @@ def blocks(lines):
 
 
 def read_readme(text):
-    """Pull the headline, intro and the three reused sections out of a README."""
+    """Pull the headline, intro and the two reused sections out of a README."""
     head, sections, cur = [], [], None
     for line in text.splitlines():
         if line.startswith("## "):
@@ -258,15 +213,15 @@ def read_readme(text):
         else:
             cur["lines"].append(line)
 
-    doc = {"title": "", "tagline": "", "intro": [], "samples": None, "contribute": None, "license": None}
+    doc = {"title": "", "tagline": "", "intro": [], "contribute": None, "license": None}
     for kind, content in blocks(head):
         if kind == "h1":
             doc["title"] = content
         elif kind == "quote":
             doc["tagline"] = content
         elif kind == "p":
-            # Skip the language/navigation line, the legend of marks and images.
-            if "](README" in content or "`\u2705`" in content or content.startswith("!["):
+            # Skip the language/navigation line and images.
+            if "](README" in content or content.startswith("!["):
                 continue
             doc["intro"].append(content)
 
@@ -274,9 +229,6 @@ def read_readme(text):
         sec["blocks"] = blocks(sec["lines"])
     if len(sections) >= 2:
         doc["contribute"], doc["license"] = sections[-2], sections[-1]
-    for sec in sections[:-2]:
-        if any("](assets/samples/" in line for line in sec["lines"]):
-            doc["samples"] = sec
     return doc
 
 
@@ -397,27 +349,6 @@ def render_blocks(bl, fix):
     return "\n".join(out)
 
 
-def render_samples(sec, fix):
-    """The samples table becomes a list: name, what it tests, extra columns."""
-    out = [f"<h3>{esc(fix(sec['title']))}</h3>"]
-    for kind, content in sec["blocks"]:
-        if kind == "p":
-            out.append(f"<p>{inline(fix(content))}</p>")
-        elif kind == "table" and len(content) > 2:
-            header, rows = content[0], content[2:]
-            items = []
-            for row in rows:
-                if len(row) < 2:
-                    continue
-                extra = "".join(
-                    f'<span class="sub">{esc(fix(header[i] + ":"))} {inline(fix(cell))}</span>'
-                    for i, cell in enumerate(row[2:], start=2) if i < len(header)
-                )
-                items.append(f'<li>{inline(fix(row[0]))}<span class="sub">{inline(fix(row[1]))}</span>{extra}</li>')
-            out.append(f"<ul>{''.join(items)}</ul>")
-    return "\n".join(out)
-
-
 def headline(tagline):
     """Break the headline at its comma so each clause stays on one line."""
     m = re.match(r"^(.*?[,\uff0c])\s*(.*)$", tagline)
@@ -429,7 +360,6 @@ def headline(tagline):
 def render_page(lang, readme, data, template, version, videos):
     fix = POLISH[lang]
     t = {k: fix(v) for k, v in TEXT[lang].items()}
-    marks = MARK_TEXT[lang]
     base = "../" if t["path"] else ""
 
     def loc(obj, key):
@@ -437,24 +367,11 @@ def render_page(lang, readme, data, template, version, videos):
         value = obj.get(f"{key}_zh") if lang == "zh" else None
         return fix(str(value or obj.get(key, "")))
 
-    def status_of(case):
-        return MARKS.get(case["mark"].replace("\ufe0f", ""), "other")
-
-    def label_of(key, case=None):
-        if key in marks:
-            return fix(marks[key][0])
-        return case["mark"] if case else key
-
-    def badge(key, case=None):
-        icon = ICONS.get(key, "")
-        return f'<span class="badge badge-{key}">{icon}{esc(label_of(key, case))}</span>'
-
     def count_text(n):
         return t["count_one"] if n == 1 else t["count"].format(n=n)
 
     cases, categories = data["cases"], data["categories"]
     total = len(cases)
-    counts = {key: sum(1 for c in cases if status_of(c) == key) for key in marks}
 
     # --- video: the original where there is one, an illustration where not
     PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.7-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>'
@@ -508,15 +425,14 @@ def render_page(lang, readme, data, template, version, videos):
             media = poster_link(case, videos[case_id])
         elif case_id in demos:
             media = loop(demos[case_id])
-            kind = f'<span class="shot-kind">{esc(t["illus"])}</span>'
+            kind = f'<span class="shot-kind">{esc(t["illus"])}</span> '
         else:
             sys.exit(f'data/cases.json: showcase case {case_id} has neither a video in data/media.json nor a demo.')
-        key = status_of(case)
         shots.append(
             f'<li class="shot"><div class="shot-media">{media}</div>'
-            f'<div class="shot-text"><p class="shot-tags">{badge(key, case)}{kind}</p>'
+            f'<div class="shot-text">'
             f'<h3>{anchor("#" + case_id, inline(loc(case, "title")), external=False)}</h3>'
-            f'<p>{inline(loc(case, "short_result"))}</p></div></li>'
+            f'<p>{kind}{inline(loc(case, "short_result"))}</p></div></li>'
         )
     watch = ""
     if shots:
@@ -534,36 +450,10 @@ def render_page(lang, readme, data, template, version, videos):
         (t["q_side"], esc(t["a_side"])),
         (t["q_list"], esc(t["a_list"].format(n=total, groups=len(categories)))),
     ]
-    if len(intro) > 1:
-        qa.append((t["q_trust"], inline(intro[1])))
     qa_html = "\n".join(f"<div><dt>{esc(q)}</dt><dd>{a}</dd></div>" for q, a in qa)
-
-    # --- marks: a bar of how the tests split, and the legend as filters
-    bar = "".join(
-        f'<span class="fill-{key}" style="flex:{counts[key]}" title="{esc(label_of(key))}: {counts[key]}"></span>'
-        for key in marks if counts[key]
-    )
-    legend_html = "\n".join(
-        f'<li><button type="button" data-filter="{key}" data-label="{esc(label_of(key))}" data-count="{counts[key]}" aria-pressed="false">'
-        f"{badge(key)}"
-        f'<span class="legend-meaning">{esc(fix(meaning))}</span>'
-        f'<span class="legend-count">{counts[key]}</span></button></li>'
-        for key, (_, meaning) in marks.items()
-    )
-
-    def verb(n, one, many):
-        return one if n == 1 else many
-
-    marks_lead = t["marks_lead"].format(
-        n=total, ok=counts["ok"], clip=counts["clip"], warn=counts["warn"],
-        ok_have=verb(counts["ok"], "has", "have"),
-        clip_are=verb(counts["clip"], "is", "are"),
-        warn_are=verb(counts["warn"], "is", "are"),
-    )
 
     # --- the groups of tests
     def render_case(case):
-        key = status_of(case)
         who = ("\uff0c" if lang == "zh" else ", ").join(x for x in (loc(case, "author"), loc(case, "date")) if x)
         models = case.get("models") or []
         models_html = ""
@@ -581,7 +471,7 @@ def render_page(lang, readme, data, template, version, videos):
             ))
         links += [anchor(url, esc(fix(name))) for name, url in (case.get("more_links") or {}).items()]
         return (
-            f'<li class="entry" id="{esc(case["id"])}" data-status="{key}">{badge(key, case)}'
+            f'<li class="entry" id="{esc(case["id"])}">'
             f'<div class="entry-body"><h3>{inline(loc(case, "title"))}</h3>'
             f'<p class="src">{esc(who)}</p>'
             '<dl class="setup">'
@@ -652,8 +542,6 @@ def render_page(lang, readme, data, template, version, videos):
         f'<section class="read-block"><h3>{esc(t["coverage_h"])}</h3><ul>{coverage}</ul><p class="read-more">{all_refs}</p></section>',
         f'<section class="read-block"><h3>{esc(t["papers_h"])}</h3><p>{esc(t["papers_lead"])}</p><ul>{papers}</ul></section>',
     ]
-    if readme["samples"]:
-        reading.append(f'<section class="read-block">{render_samples(readme["samples"], fix)}</section>')
     if related:
         reading.append(f'<section class="read-block"><h3>{esc(t["related_h"])}</h3><ul>{related}</ul></section>')
 
@@ -696,11 +584,6 @@ def render_page(lang, readme, data, template, version, videos):
         "caption": inline(t["caption"]),
         "watch": watch,
         "qa": qa_html,
-        "bar": bar,
-        "legend": legend_html,
-        "marks_lead": esc(marks_lead),
-        "note_template": esc(t["note"]),
-        "total": str(total),
         "cats": "\n".join(cats),
         "groups": "\n".join(groups),
         "reading": "\n".join(reading),
@@ -710,7 +593,7 @@ def render_page(lang, readme, data, template, version, videos):
         "footer": "\n".join(footer),
     }
     for key in ("skip", "what", "demo_alt", "seen", "trail", "unseen", "bubble_label", "bubble_text",
-                "explain_h", "marks_h", "marks_hint", "clear", "cats", "reading_h", "submit", "site_nav"):
+                "explain_h", "cats", "reading_h", "submit", "site_nav"):
         values["t_" + key] = esc(t[key])
 
     def fill(m):

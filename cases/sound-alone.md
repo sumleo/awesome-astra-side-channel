@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Entire scene (no video or occluded cup)  
-> **Summary:** Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing fails most reruns.
+> **Summary:** Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing missed in most tests.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -14,22 +14,22 @@
 
 ## Index
 
-| Mark | Case | Author | Date | Source |
-|---|---|---|---|---|
-| ⚠️ | [A die under a cup (1 hit vs. 5 misses)](#dice-under-cup) | @weiyux2021 & others | Dec 14–16 | [Original](https://x.com/weiyux2021/status/2132494564850282712) |
-| 🎬 | [Water volume from pouring sound](#compass-water-volume) | 北斗导航Compass | Dec 15 | [Original](https://www.bilibili.com/video/BV1cWUwzLEv5/) |
-| 🎬 | [Hot water pouring sound test](#quanquan-hot-water) | --圈圈-- | Dec 15 | [Original](https://www.bilibili.com/video/BV1E7UTzREje/) |
-| 🎬 | [Scene rebuilt in code from 56s of sound](#lawery-56s-scene) | 金子 (@lawery_rolin) | Dec 12 | [Original](https://x.com/lawery_rolin/status/2131565952256930149) |
-| 📊 | [Car faults from engine audio](#atareh-car-audio) | @atareh | Dec 13 | [Original](https://x.com/atareh/status/2132229301802295714) |
-| 📊 | [Blind acoustic echolocation maze](#reddit-echolocation) | Reddit user (r/OpenAI) | Dec 13 | [Original](https://www.reddit.com/r/OpenAI/comments/1yjkq04/63astra_can_navigate_using_echolocation/) |
-| 🎬 | [Mahjong clacking detected during a call](#raychui-mahjong-call) | Ray Chui (@raychuiai) | Dec 12 | [Original](https://www.youtube.com/watch?v=6p_uQrRhAF8) |
-| 🎬 | [Desk-tapping "piano" song and wrong note](#kazike-desk-piano) | 数字生命卡兹克 | Dec 16 | [Original](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) |
-| 🎬 | [Car CV-joint fault + synced 3D animation from audio](#reddit-cv-joint-3d) | Reddit user (r/accelerate) | Dec 2026 | [Original](https://www.reddit.com/r/accelerate/comments/1yl5q8m/someone_fed_gpt63_astra_nothing_but_an_audio_clip/) |
-| ⚠️ | [Aircraft sound geolocation with exact timestamp](#amjustadam-aircraft-audio) | @amjustadam | Dec 13 | [Original](https://x.com/amjustadam/status/2132215296987398301) |
-| 🎬 | [Mahjong clatter in staged phone call audio](#miaainow-mahjong-call) | Mia AI | Dec 2026 | [Original](https://miaainow.com/gpt-63-astra/) |
+| Case | Author | Date | Source |
+|---|---|---|---|
+| [A die under a cup (1 hit vs. 5 misses)](#dice-under-cup) | @weiyux2021 & others | Dec 14–16 | [Original](https://x.com/weiyux2021/status/2132494564850282712) |
+| [Water volume from pouring sound](#compass-water-volume) | 北斗导航Compass | Dec 15 | [Original](https://www.bilibili.com/video/BV1cWUwzLEv5/) |
+| [Hot water pouring sound test](#quanquan-hot-water) | --圈圈-- | Dec 15 | [Original](https://www.bilibili.com/video/BV1E7UTzREje/) |
+| [Scene rebuilt in code from 56s of sound](#lawery-56s-scene) | 金子 (@lawery_rolin) | Dec 12 | [Original](https://x.com/lawery_rolin/status/2131565952256930149) |
+| [Car faults from engine audio](#atareh-car-audio) | @atareh | Dec 13 | [Original](https://x.com/atareh/status/2132229301802295714) |
+| [Blind acoustic echolocation maze](#reddit-echolocation) | Reddit user (r/OpenAI) | Dec 13 | [Original](https://www.reddit.com/r/OpenAI/comments/1yjkq04/63astra_can_navigate_using_echolocation/) |
+| [Mahjong clacking detected during a call](#raychui-mahjong-call) | Ray Chui (@raychuiai) | Dec 12 | [Original](https://www.youtube.com/watch?v=6p_uQrRhAF8) |
+| [Desk-tapping "piano" song and wrong note](#kazike-desk-piano) | 数字生命卡兹克 | Dec 16 | [Original](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) |
+| [Car CV-joint fault + synced 3D animation from audio](#reddit-cv-joint-3d) | Reddit user (r/accelerate) | Dec 2026 | [Original](https://www.reddit.com/r/accelerate/comments/1yl5q8m/someone_fed_gpt63_astra_nothing_but_an_audio_clip/) |
+| [Aircraft sound geolocation with exact timestamp](#amjustadam-aircraft-audio) | @amjustadam | Dec 13 | [Original](https://x.com/amjustadam/status/2132215296987398301) |
+| [Mahjong clatter in staged phone call audio](#miaainow-mahjong-call) | Mia AI | Dec 2026 | [Original](https://miaainow.com/gpt-63-astra/) |
 
 <a id="dice-under-cup"></a>
-## ⚠️ A die under a cup (1 hit vs. 5 misses)
+## A die under a cup (1 hit vs. 5 misses)
 
 - **Author:** @weiyux2021 & others (Dec 14–16)
 - **Models:** GPT-6.3 Astra
@@ -41,7 +41,7 @@
 - **Links & follow-ups:** [TVBS miss](https://news.tvbs.com.tw/life/4065744) · [Phoenix Tech miss](https://pingce.ifeng.com/c/8yu5mxaD3tH) · [翼枫 Zhihu](https://www.zhihu.com/question/2115698343007593278/answer/2116109643785180154#comment-11636807334) · [超侠 90k miss](https://www.bilibili.com/video/BV167UuzaEER/) · [Bili miss](https://www.bilibili.com/video/BV1L8U3zAEkQ/) · [北荒孤鳩](https://www.bilibili.com/video/BV1eEUAzqEMJ/) · [Whoops SEO](https://seo.whoops.com.tw/gpt-6-3-astra-multimodal-physics-verification/) · [李莫游](https://www.bilibili.com/video/BV1WVUFz5Ey7/) · [dotey critique](https://x.com/dotey/status/2132919690213441783) · [Reddit r/singularity](https://www.reddit.com/r/singularity/comments/1ylu620/chatgpt_63_astra_successfully_tracks_a_die_roll/)
 
 <a id="compass-water-volume"></a>
-## 🎬 Water volume from pouring sound
+## Water volume from pouring sound
 
 - **Author:** 北斗导航Compass (Dec 15)
 - **Models:** GPT-6.3 Astra
@@ -52,7 +52,7 @@
 - **Caveats:** Single clip.
 
 <a id="quanquan-hot-water"></a>
-## 🎬 Hot water pouring sound test
+## Hot water pouring sound test
 
 - **Author:** --圈圈-- (Dec 15)
 - **Models:** GPT-6.3 Astra
@@ -63,7 +63,7 @@
 - **Caveats:** Single clip.
 
 <a id="lawery-56s-scene"></a>
-## 🎬 Scene rebuilt in code from 56s of sound
+## Scene rebuilt in code from 56s of sound
 
 - **Author:** 金子 (@lawery_rolin) (Dec 12)
 - **Models:** GPT-6.3 Astra
@@ -74,7 +74,7 @@
 - **Caveats:** No quantitative evaluation.
 
 <a id="atareh-car-audio"></a>
-## 📊 Car faults from engine audio
+## Car faults from engine audio
 
 - **Author:** @atareh (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -86,7 +86,7 @@
 - **Links & follow-ups:** [Write-up](https://www.makenomistakes.com/guides/astra-car-mechanic-test) · [Clash Report](https://clashreport.com/world/articles/gpt-6-3-astra-diagnoses-cars-audio-68ny5yvityk) · [carnoise.app](https://carnoise.app)
 
 <a id="reddit-echolocation"></a>
-## 📊 Blind acoustic echolocation maze
+## Blind acoustic echolocation maze
 
 - **Author:** Reddit user (r/OpenAI) (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -97,7 +97,7 @@
 - **Caveats:** Also showed mono hearing and ~1 kHz pitch clustering.
 
 <a id="raychui-mahjong-call"></a>
-## 🎬 Mahjong clacking detected during a call
+## Mahjong clacking detected during a call
 
 - **Author:** Ray Chui (@raychuiai) (Dec 12)
 - **Models:** GPT-6.3 Astra, Claude Fable 5.2
@@ -108,7 +108,7 @@
 - **Caveats:** Single staged test.
 
 <a id="kazike-desk-piano"></a>
-## 🎬 Desk-tapping "piano" song and wrong note
+## Desk-tapping "piano" song and wrong note
 
 - **Author:** 数字生命卡兹克 (Dec 16)
 - **Models:** GPT-6.3 Astra
@@ -119,7 +119,7 @@
 - **Caveats:** Single demo reported via NetEase Tech.
 
 <a id="reddit-cv-joint-3d"></a>
-## 🎬 Car CV-joint fault + synced 3D animation from audio
+## Car CV-joint fault + synced 3D animation from audio
 
 - **Author:** Reddit user (r/accelerate) (Dec 2026)
 - **Models:** GPT-6.3 Astra
@@ -131,7 +131,7 @@
 - **Links & follow-ups:** [r/singularity](https://www.reddit.com/r/singularity/comments/1ykjayb/someone_fed_gpt63_astra_nothing_but_an_audio_clip/)
 
 <a id="amjustadam-aircraft-audio"></a>
-## ⚠️ Aircraft sound geolocation with exact timestamp
+## Aircraft sound geolocation with exact timestamp
 
 - **Author:** @amjustadam (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -142,7 +142,7 @@
 - **Caveats:** Required exact timestamp and public flight-tracking records; two candidates 3,070 km apart matched nearly equally.
 
 <a id="miaainow-mahjong-call"></a>
-## 🎬 Mahjong clatter in staged phone call audio
+## Mahjong clatter in staged phone call audio
 
 - **Author:** Mia AI (Dec 2026)
 - **Models:** GPT-6.3 Astra

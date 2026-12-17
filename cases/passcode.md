@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Phone screen and PIN  
-> **Summary:** One small 5-clip test (4/5 in 10 guesses); method unpublished and no independent replication.
+> **Summary:** One small 5-clip test (4/5 in 10 guesses); method unpublished.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -14,14 +14,14 @@
 
 ## Index
 
-| Mark | Case | Author | Date | Source |
-|---|---|---|---|---|
-| 📊 | [Five clips, screen fully covered](#intelligence-phone-pin) | Intelligence (@Intelligence_ai / John Fish) | Dec 16 | [Original](https://x.com/Intelligence_ai/status/2132995321836052915) |
-| ❌ | [Obscured phone passcode replication attempt (Claude)](#monsterj21-passcode-claude-miss) | u/monsterj21 | Dec 16 | [Original](https://www.reddit.com/r/OpenAI/comments/1ymbiu1/astra_63_guessing_a_password_video_own_tests/) |
-| ❌ | [Phone passcode replication blocked by Astra safety guard](#mashoh95-passcode-guardrail-miss) | u/mashoh95 | Dec 16 | [Original](https://www.reddit.com/r/OpenAI/comments/1ym5b01/how_to_do_this/) |
+| Case | Author | Date | Source |
+|---|---|---|---|
+| [Five clips, screen fully covered](#intelligence-phone-pin) | Intelligence (@Intelligence_ai / John Fish) | Dec 16 | [Original](https://x.com/Intelligence_ai/status/2132995321836052915) |
+| [Obscured phone passcode replication attempt (Claude)](#monsterj21-passcode-claude-miss) | u/monsterj21 | Dec 16 | [Original](https://www.reddit.com/r/OpenAI/comments/1ymbiu1/astra_63_guessing_a_password_video_own_tests/) |
+| [Phone passcode replication blocked by Astra safety guard](#mashoh95-passcode-guardrail-miss) | u/mashoh95 | Dec 16 | [Original](https://www.reddit.com/r/OpenAI/comments/1ym5b01/how_to_do_this/) |
 
 <a id="intelligence-phone-pin"></a>
-## 📊 Five clips, screen fully covered
+## Five clips, screen fully covered
 
 - **Author:** Intelligence (@Intelligence_ai / John Fish) (Dec 16)
 - **Models:** GPT-6.3 Astra, Gemini 4 Neon, Claude Opus 5.5
@@ -33,7 +33,7 @@
 - **Links & follow-ups:** [John Fish](https://x.com/thejohnfish/status/2133030532489646195) · [Android Authority](https://www.androidauthority.com/viral-gpt-6-3-astra-type-guess-phone-password-3747103/) · [TokenPost](https://www.tokenpost.com/news/technology/76281) · [MLQ.ai](https://mlq.ai/news/openais-gpt-63-astra-guesses-4-of-5-obscured-phone-pins-from-video-in-small-test/) · [CyberSecurityNews](https://cybersecuritynews.com/gpt-6-3-astra-guess-your-phone-pin/) · [Clash Report](https://clashreport.com/world/articles/viral-tests-claim-openai-s-gpt-6-3-astra-can-guess-phone-pins-from-video-oydr88nkjd)
 
 <a id="monsterj21-passcode-claude-miss"></a>
-## ❌ Obscured phone passcode replication attempt (Claude)
+## Obscured phone passcode replication attempt (Claude)
 
 - **Author:** u/monsterj21 (Dec 16)
 - **Models:** Claude
@@ -44,7 +44,7 @@
 - **Caveats:** Tested on Claude rather than Astra 6.3 and without calibration; commenter (u/thethirstgame) also noted ChatGPT safety refusals block PIN extraction.
 
 <a id="mashoh95-passcode-guardrail-miss"></a>
-## ❌ Phone passcode replication blocked by Astra safety guard
+## Phone passcode replication blocked by Astra safety guard
 
 - **Author:** u/mashoh95 (Dec 16)
 - **Models:** GPT-6.3 Astra

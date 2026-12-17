@@ -31,11 +31,6 @@
   --frame: #16140E;
   --frame-2: #2A261B;
   --rec: #E5533D;
-  --ok: #1F6B3A;   --ok-bg: #DCE8D2;   --ok-fill: #4E9A5B;
-  --data: #3D4C93; --data-bg: #DFE1EE; --data-fill: #5B6FB5;
-  --clip: #5F574C; --clip-bg: #EAE3D6; --clip-fill: #A09A94;
-  --warn: #855600; --warn-bg: #F6E5BE; --warn-fill: #E6A91F;
-  --miss: #962424; --miss-bg: #F3D9D0; --miss-fill: #A92F2F;
   --font: "Bricolage", "Demo CJK", sans-serif;
 }
 
@@ -128,26 +123,5 @@ html[lang^="zh"] .d-tag { letter-spacing: 0.02em; font-size: 27px; }
 .d-bubble-label { display: block; margin-bottom: 4px; font-size: 27px; font-weight: 600; color: #A49C88; }
 .d-bubble strong { display: block; font-size: 64px; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; }
 html[lang^="zh"] .d-bubble strong { letter-spacing: 0; }
-
-/* ---- whether it held up */
-.d-verdict { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.d-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 20px 8px 14px;
-  border-radius: 12px;
-  font-size: 38px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.d-badge svg { width: 34px; height: 34px; flex: none; }
-.d-why { font-size: 29px; font-weight: 600; line-height: 1.22; color: var(--ink); text-wrap: balance; }
-html[lang^="zh"] .d-why { line-height: 1.32; }
-.d-ok .d-badge { background: var(--ok-bg); color: var(--ok); }
-.d-data .d-badge { background: var(--data-bg); color: var(--data); }
-.d-clip .d-badge { background: var(--clip-bg); color: var(--clip); }
-.d-warn .d-badge { background: var(--warn-bg); color: var(--warn); }
-.d-miss .d-badge { background: var(--miss-bg); color: var(--miss); }
 
 .d-mono { font-family: "JetBrains Mono", "Demo CJK", monospace; }

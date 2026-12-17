@@ -33,7 +33,7 @@ TEXT = {
         "file": "README.md",
         "videos": "**Original videos.** Each cover opens the video where it was first posted. On the [website]({site}), {n} of the {total} tests play in place.",
         "drawn": "**No video, so illustrated.** These tests were published as posts or articles without a clip. The animations were drawn for this list from the reported setup and result. They are not footage.",
-        "join": "Want to try one yourself? Run the [CC0 samples](#reproducible-samples) against any model, or [add a test](../../issues/new/choose) you have seen.",
+        "join": "Seen a test that is not here? [Add it](../../issues/new/choose).",
         "cover_alt": "Cover of the original video: {title}",
         "watch": "Watch on {where}",
         "illus": "Illustration",
@@ -44,7 +44,7 @@ TEXT = {
         "file": "README.zh-CN.md",
         "videos": "**原视频。** 点封面跳到原帖看视频。在[网页版]({site})里,{total} 条测试中有 {n} 条可以直接播放。",
         "drawn": "**没有视频的,用动画示意。** 这些测试只发了帖子或文章,没有视频。动画是按原帖写的做法和结果为本列表画的,不是实拍。",
-        "join": "想自己试试?拿[自测样本](#可复现样本)去跑任意模型,或者把你看到的测试[提交上来](../../issues/new/choose)。",
+        "join": "看到这里没收录的测试?[提交上来](../../issues/new/choose)。",
         "cover_alt": "原视频封面:{title}",
         "watch": "去 {where} 看原视频",
         "illus": "示意动画",
@@ -85,7 +85,7 @@ def readme_block(lang: str, data: dict, videos: dict) -> str:
         case = cases[case_id]
         notes = f'{pages[case["category"]]}#{case_id}'
         title, source = esc(loc(case, "title")), esc(case["source_url"])
-        head = f'{case["mark"]} <b><a href="{notes}">{title}</a></b><br>'
+        head = f'<b><a href="{notes}">{title}</a></b><br>'
         result = esc(loc(case, "short_result"))
         video = videos.get(case_id)
         if video and video.get("poster"):

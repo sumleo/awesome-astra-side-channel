@@ -40,10 +40,10 @@ body:
     validations:
       required: true
   - type: textarea
-    id: replication
+    id: related
     attributes:
-      label: Replication and caveats / 复现情况与存疑点
-      description: Reruns, misses, corrections, fact-checks. Leave empty if none are known. 别人重跑的结果、没猜中的、更正、事实核查,不清楚可留空。
+      label: Related links / 相关链接
+      description: Follow-up posts, corrections from the author, press coverage. Leave empty if none are known. 后续帖子、作者更正、相关报道,不清楚可留空。
   - type: checkboxes
     id: rules
     attributes:

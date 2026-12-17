@@ -82,10 +82,6 @@
           <div class="ty-row ty-hit" id="ty-row1" data-icon="ok">“meet me at noon”</div>
           <div class="ty-row ty-miss" id="ty-row2" data-icon="miss" data-zh="随机字母">random letters</div>
         </div>
-        <div class="d-verdict d-warn" id="ty-verdict">
-          <span class="d-badge" data-icon="warn" data-zh="有争议">Disputed</span>
-          <span class="d-why" data-zh="主要靠键盘声，不是只靠画面">It leaned on the key sound, not on video alone</span>
-        </div>
       </div>
     </div>
   </div>
@@ -139,7 +135,7 @@
         return hands[f < 4 ? 0 : 1].map(function (hand) { return hand.querySelectorAll(".ty-finger")[f % 4]; });
       });
       var typed = scene.querySelector("#ty-typed span");
-      var bubble = document.getElementById("ty-bubble"), row2 = document.getElementById("ty-row2"), verdict = document.getElementById("ty-verdict");
+      var bubble = document.getElementById("ty-bubble"), row2 = document.getElementById("ty-row2");
 
       function pulse(u) { return Math.max(0, 1 - Math.abs(u - 0.03) / 0.11); }
 
@@ -174,7 +170,6 @@
         D.rise(bubble, D.seg(t, 2.8, 3.2));
         row2.style.opacity = D.seg(t, 4.85, 5.1);
         row2.style.transform = "translateX(" + ((1 - D.ease.out(D.seg(t, 4.85, 5.2))) * -14).toFixed(2) + "px)";
-        D.stamp(verdict, D.seg(t, 6.0, 6.3));
       });
     })();
   </script>

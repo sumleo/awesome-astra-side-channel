@@ -49,14 +49,6 @@
   --on-frame-2: #A49C88;
   --amber: #EF9D62;
 
-  /* Marks. The fills stay apart for colour-blind readers; the red is
-     a brick red so it is not mistaken for the terracotta pen. */
-  --ok: #1F6B3A;   --ok-bg: #DCE8D2;   --ok-fill: #4E9A5B;
-  --data: #3D4C93; --data-bg: #DFE1EE; --data-fill: #5B6FB5;
-  --clip: #5F574C; --clip-bg: #EAE3D6; --clip-fill: #A09A94;
-  --warn: #855600; --warn-bg: #F6E5BE; --warn-fill: #E6A91F;
-  --miss: #962424; --miss-bg: #F3D9D0; --miss-fill: #A92F2F;
-
   --font: "Bricolage", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 html:lang(zh) {
@@ -286,66 +278,6 @@ html:lang(zh) h1 {
 html:lang(zh) .qa dt { letter-spacing: 0; }
 .qa dd { margin: 0; max-width: 36em; }
 
-/* -------------------------------------------------------------- marks */
-
-.marks { background: var(--wash); padding-block: clamp(3.5rem, 7vw, 6rem); }
-.marks-grid { display: grid; gap: 2rem; }
-.marks-lead { margin: 0; font-size: 1.1875rem; max-width: 26em; }
-.marks-hint { display: none; margin: 1rem 0 0; color: var(--ink-2); }
-.js .marks-hint { display: block; }
-
-.bar { display: flex; gap: 3px; height: 1.125rem; margin-bottom: 1rem; }
-.bar span { min-width: 0.5rem; border-radius: 4px; }
-.fill-ok { background: var(--ok-fill); }
-.fill-data { background: var(--data-fill); }
-.fill-clip { background: var(--clip-fill); }
-.fill-warn { background: var(--warn-fill); }
-.fill-miss { background: var(--miss-fill); }
-.fill-other { background: var(--line); }
-
-.legend { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.legend button {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.35rem 1rem;
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1.5px solid transparent;
-  border-radius: 12px;
-  background: var(--card);
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: default;
-}
-.js .legend button { cursor: pointer; }
-.js .legend button:hover { border-color: var(--ink); }
-.legend button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-.legend-meaning { grid-column: 1 / -1; grid-row: 2; color: var(--ink-2); font-size: 0.9375rem; }
-.legend-count { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  justify-self: start;
-  align-self: start;
-  padding: 0.2rem 0.6rem 0.2rem 0.45rem;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-.badge svg { width: 0.95rem; height: 0.95rem; flex: none; }
-.badge-ok { background: var(--ok-bg); color: var(--ok); }
-.badge-data { background: var(--data-bg); color: var(--data); }
-.badge-clip { background: var(--clip-bg); color: var(--clip); }
-.badge-warn { background: var(--warn-bg); color: var(--warn); }
-.badge-miss { background: var(--miss-bg); color: var(--miss); }
-.badge-other { background: var(--clip-bg); color: var(--ink); }
-
 /* -------------------------------------------------------------- tests */
 
 .cats {
@@ -380,30 +312,6 @@ html:lang(zh) .qa dt { letter-spacing: 0; }
 .cats a:hover { background: var(--wash); }
 .cats a span { margin-inline-start: 0.2rem; color: var(--ink-2); font-weight: 500; }
 
-.note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin: 2rem 0 -1rem;
-  padding: 0.75rem 1rem;
-  background: var(--blush);
-  border: 1.5px dashed var(--ink);
-  border-radius: 10px;
-  font-weight: 600;
-}
-.note button {
-  padding: 0.3rem 0.9rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--card);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .group { padding-block: clamp(2.75rem, 5vw, 4rem) 0; scroll-margin-top: 3.5rem; }
 .entry { scroll-margin-top: 4rem; }
 .group:last-child { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
@@ -416,10 +324,8 @@ html:lang(zh) .qa dt { letter-spacing: 0; }
 }
 .group-head h2 { margin: 0; }
 .group-count { flex: none; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
-/* While a filter is on, the per-group totals would be wrong, so drop them. */
-.is-filtered .group-count, .is-filtered .cats a span { display: none; }
 
-/* What holds up for the whole group, then what these tests hide. */
+/* A summary of the whole group, then what these tests hide. */
 .group-verdict { max-width: 38em; margin: 0 0 0.75rem; font-size: 1.1875rem; line-height: 1.5; }
 html:lang(zh) .group-verdict { line-height: 1.65; }
 .group-hidden {
@@ -451,8 +357,8 @@ html:lang(zh) .group-verdict { line-height: 1.65; }
 html:lang(zh) .setup dd { line-height: 1.65; }
 
 .entries { margin: 0; padding: 0; list-style: none; }
-.entry { display: grid; gap: 0.6rem 1.5rem; padding-block: 1.4rem; }
-.entry:not([hidden]) ~ .entry:not([hidden]) { border-top: 1px solid var(--line); }
+.entry { padding-block: 1.4rem; }
+.entry + .entry { border-top: 1px solid var(--line); }
 .entry h3 {
   margin: 0;
   font-size: 1.1875rem;
@@ -487,7 +393,6 @@ html:lang(zh) .entry h3 { letter-spacing: 0; }
 .more summary::after { content: "+"; font-size: 1.15em; line-height: 1; }
 .more[open] summary::after { content: "\2212"; }
 .more summary:hover { background: var(--wash); }
-.is-filtered .more summary { display: none; }
 
 /* ---------------------------------------------------- further reading */
 
@@ -526,21 +431,14 @@ html:lang(zh) .read-block h3 { letter-spacing: 0; }
 /* -------------------------------------------------------- wider screens */
 
 @media (min-width: 44rem) {
-  .qa { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .qa { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
   .setup { grid-template-columns: fit-content(56%) minmax(0, 1fr); gap: 0.6rem 3rem; }
-  .entry { grid-template-columns: 7.5rem minmax(0, 1fr); }
-  .legend button { grid-template-columns: 7.5rem minmax(0, 1fr) auto; }
-  .legend-meaning { grid-column: auto; grid-row: auto; }
-}
-@media (max-width: 43.99rem) {
-  .legend-meaning:empty { display: none; }
 }
 @media (min-width: 60rem) {
   .cats-row { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .group { scroll-margin-top: 6.5rem; }
   .entry { scroll-margin-top: 7rem; }
   .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 3.5rem; }
-  .marks-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: start; }
   .read-grid { grid-template-columns: 1fr 1fr; gap: 3rem 4rem; }
   .contribute-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
 }

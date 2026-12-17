@@ -28,8 +28,8 @@
       "file": "cases/passcode.md",
       "what_is_hidden": "Phone screen and PIN",
       "what_is_hidden_zh": "手机屏幕与锁屏密码",
-      "verdict": "One small 5-clip test (4/5 in 10 guesses); method unpublished and no independent replication.",
-      "verdict_zh": "目前仅有一组 5 段视频的测试(十次内猜中 4 段),方法未公开且尚无独立复现。"
+      "verdict": "One small 5-clip test (4/5 in 10 guesses); method unpublished.",
+      "verdict_zh": "目前仅有一组 5 段视频的测试(十次内猜中 4 段),方法未公开。"
     },
     {
       "id": "lip-reading",
@@ -48,8 +48,8 @@
       "file": "cases/reflections-and-light.md",
       "what_is_hidden": "Screen behind lens or off-camera",
       "what_is_hidden_zh": "镜头外的屏幕或被遮挡的画面",
-      "verdict": "Coarse screen light through paper worked once; eye-reflection password reading failed replication.",
-      "verdict_zh": "白纸透光辨别视频有单次成功案例;眼球反光读密码复现失败(0 字符命中)。"
+      "verdict": "Coarse screen light through paper named a film and a YouTube video; eye-reflection reading was shown only as simulated guesses.",
+      "verdict_zh": "隔着白纸靠透光认出过一部电影和一段 YouTube 视频;眼球反光读字的演示只给出了模拟猜测。"
     },
     {
       "id": "pixelation",
@@ -68,8 +68,8 @@
       "file": "cases/sound-alone.md",
       "what_is_hidden": "Entire scene (no video or occluded cup)",
       "what_is_hidden_zh": "完整现场(纯音频或遮挡骰盅)",
-      "verdict": "Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing fails most reruns.",
-      "verdict_zh": "对发动机异响、麻将声、>=350 毫秒回声定位表现较稳;听声猜骰子多数复测翻车。"
+      "verdict": "Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing missed in most tests.",
+      "verdict_zh": "对发动机异响、麻将声、>=350 毫秒回声定位表现较稳;听声猜骰子多数测试翻车。"
     },
     {
       "id": "cards-and-objects",
@@ -96,8 +96,6 @@
     {
       "id": "saad-pen-ablation",
       "category": "handwriting",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Handwriting from hand motion and pen sound",
       "title_zh": "靠手部动作和笔尖摩擦声猜字",
@@ -125,8 +123,6 @@
     {
       "id": "kai-hello-world",
       "category": "handwriting",
-      "status": "replicated",
-      "mark": "✅",
       "featured": true,
       "title": "\"Hello World\" from upper pen barrel",
       "title_zh": "只看半截笔杆猜出 \"Hello World\"",
@@ -152,8 +148,6 @@
     {
       "id": "techguyver-better-than-claude",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "\"I'm better than Claude\" + redrawn strokes",
       "title_zh": "猜出 \"I'm better than Claude\" 并重绘笔迹",
@@ -181,8 +175,6 @@
     {
       "id": "skalski-stick-letters",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Letters and drawings from pen motion",
       "title_zh": "从手和笔动作推断字母与图画",
@@ -210,8 +202,6 @@
     {
       "id": "skalski-meghan-markle",
       "category": "handwriting",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Archival 2019 footage (Meghan Markle)",
       "title_zh": "用 2019 年旧视频猜梅根手写内容",
@@ -237,8 +227,6 @@
     {
       "id": "ice-stick-figure",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Stick-figure doodle (self-scored 90/100)",
       "title_zh": "铅笔涂鸦火柴人(自评 90/100)",
@@ -264,8 +252,6 @@
     {
       "id": "nfs360-abcd",
       "category": "handwriting",
-      "status": "measured",
-      "mark": "📊",
       "featured": true,
       "title": "A, B, C, or D across three input modes",
       "title_zh": "A/B/C/D 四选一,三种输入条件",
@@ -291,8 +277,6 @@
     {
       "id": "maosan-9-chars",
       "category": "handwriting",
-      "status": "measured",
-      "mark": "📊",
       "featured": true,
       "title": "Nine Chinese characters, 6 of 9 right",
       "title_zh": "挡住笔尖写九个汉字,对六个",
@@ -318,8 +302,6 @@
     {
       "id": "yicai-31min",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Journalist test: \"第一财经\" in 31 minutes",
       "title_zh": "记者实测:31 分钟猜出「第一财经」",
@@ -347,8 +329,6 @@
     {
       "id": "appso-poem-vs-cursive",
       "category": "handwriting",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "36Kr test: Tang poem hit, English cursive miss",
       "title_zh": "36 氪实测:唐诗猜中,英文连笔失手",
@@ -374,8 +354,6 @@
     {
       "id": "dycsrl-cross-model",
       "category": "handwriting",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Messy Chinese: Astra vs. Gemini & Qwen4 35B",
       "title_zh": "潦草字迹极限测试:Astra 对比 Gemini 与 Qwen4",
@@ -401,8 +379,6 @@
     {
       "id": "caicai-tvbs-qiji-misses",
       "category": "handwriting",
-      "status": "miss",
-      "mark": "❌",
       "featured": true,
       "title": "Three full misses: 蔡蔡TV, TVBS, and 七际_Sun",
       "title_zh": "三次完整失手:蔡蔡TV、TVBS 与七际_Sun",
@@ -431,8 +407,6 @@
     {
       "id": "wangbooth-chinese",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Chinese characters from barrel and sound",
       "title_zh": "中文手写复现",
@@ -458,8 +432,6 @@
     {
       "id": "buhanxi-do-not-study-hard",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "\"Do not study hard\" below frame",
       "title_zh": "画面外写下 \"Do not study hard\"",
@@ -485,8 +457,6 @@
     {
       "id": "yuumi-nanchang",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "\"南昌大学\" in 12 minutes",
       "title_zh": "12 分钟猜出「南昌大学」",
@@ -514,8 +484,6 @@
     {
       "id": "xiangcao-audio-poem",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Audio-only handwriting: seven-character quatrain",
       "title_zh": "纯写字录音(无视频):猜出七言绝句",
@@ -541,8 +509,6 @@
     {
       "id": "shidaduizhang-audio-writing",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Audio-only handwriting (no video)",
       "title_zh": "只听写字声猜字(无画面)",
@@ -568,8 +534,6 @@
     {
       "id": "skyxiaoyu-pen",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "25-second pen-motion clip",
       "title_zh": "25 秒看笔杆猜字",
@@ -595,8 +559,6 @@
     {
       "id": "fusheng-complex-word",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Complex English word test",
       "title_zh": "复杂英文单词防瞎蒙实测",
@@ -622,8 +584,6 @@
     {
       "id": "chaoxia-9-letters",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "19s clip, 27m analysis, 9 letters",
       "title_zh": "19 秒视频分析 27 分钟还原 9 个字母",
@@ -649,8 +609,6 @@
     {
       "id": "hhr-13-chars",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "13 Chinese characters with length hint",
       "title_zh": "给出字数提示猜中 13 个字",
@@ -676,8 +634,6 @@
     {
       "id": "huaju-6-chars",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "6 Chinese characters out of frame",
       "title_zh": "镜头外写 6 个字全猜对",
@@ -703,8 +659,6 @@
     {
       "id": "tripfz-6min",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "6-minute pen-sound inference",
       "title_zh": "耗时 6 分钟听写字声猜字",
@@ -730,8 +684,6 @@
     {
       "id": "huanle-tracking-adjust",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Pen-motion test noting context & anchor tweaks",
       "title_zh": "指出依赖上下文和中途修正追踪点",
@@ -757,8 +709,6 @@
     {
       "id": "caoyifan-8s",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "8-second English pen-shaft clip",
       "title_zh": "8 秒英文写字视频",
@@ -784,8 +734,6 @@
     {
       "id": "muma-child-13m",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Child's handwriting from pen-cap trajectory (13m)",
       "title_zh": "看笔帽轨迹猜孩子手写字(13 分钟)",
@@ -813,8 +761,6 @@
     {
       "id": "xhs-barrel-stripes",
       "category": "handwriting",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": false,
       "title": "Pen-barrel stripe anchor leak",
       "title_zh": "笔杆黑线充当追踪锚点",
@@ -842,8 +788,6 @@
     {
       "id": "idigger-v2ex-opus",
       "category": "handwriting",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": false,
       "title": "V2EX user note: Opus 5.5 vs. Astra",
       "title_zh": "V2EX 网友跨模型实测备注",
@@ -869,8 +813,6 @@
     {
       "id": "floydbishop-186-frames",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Out-of-frame handwriting via 186-frame tracking code",
       "title_zh": "186 帧自编追踪代码还原镜头外手写",
@@ -896,8 +838,6 @@
     {
       "id": "studeas-dex-writing",
       "category": "handwriting",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Dex-Writing: pen motion to MuJoCo hand replay",
       "title_zh": "Dex-Writing:笔杆动作转 MuJoCo 灵巧手复现",
@@ -923,8 +863,6 @@
     {
       "id": "thereal4982-typing",
       "category": "typing",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Phone video of typing, keyboard out of frame",
       "title_zh": "手机拍打字,键盘不入镜",
@@ -955,8 +893,6 @@
     {
       "id": "op7418-typing-audio",
       "category": "typing",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Typing audio only, Chinese text",
       "title_zh": "只给打字录音猜中文内容",
@@ -986,8 +922,6 @@
     {
       "id": "menzi11-public-wav",
       "category": "typing",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "23s public WAV: Astra vs. GLM 5.4 Max",
       "title_zh": "23 秒公开录音盲测:Astra 对比 GLM 5.4 Max",
@@ -1017,8 +951,6 @@
     {
       "id": "andsomer-astra-vs-claude",
       "category": "typing",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Astra vs. Claude on a typed poem",
       "title_zh": "Astra 对比 Claude 听键声猜古诗",
@@ -1046,8 +978,6 @@
     {
       "id": "linan-guardrail-bypass",
       "category": "typing",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Mechanical keyboard audio & guardrail bypass",
       "title_zh": "机械键盘录音与绕过安全护栏",
@@ -1075,8 +1005,6 @@
     {
       "id": "ajiang-backspace-audio",
       "category": "typing",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "48s phone keyboard audio with Backspace edits",
       "title_zh": "48 秒手机键盘声,听出两轮退格删除",
@@ -1102,8 +1030,6 @@
     {
       "id": "qimaomao-hinted-sentences",
       "category": "typing",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Hinted vs. unhinted typing sentences",
       "title_zh": "给提示词与不给提示词的打字对比",
@@ -1129,8 +1055,6 @@
     {
       "id": "rocketeee-decoder",
       "category": "typing",
-      "status": "measured",
-      "mark": "📊",
       "featured": true,
       "title": "Open-source acoustic decoder distilled from Astra",
       "title_zh": "从 Astra 蒸馏出的开源声学解码工具",
@@ -1156,8 +1080,6 @@
     {
       "id": "zhang-baoqing-persistent",
       "category": "typing",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Typing video in Persistent mode",
       "title_zh": "打字视频(Persistent 模式)",
@@ -1183,8 +1105,6 @@
     {
       "id": "pobi-classical-poem",
       "category": "typing",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Classical poem from key sounds",
       "title_zh": "听键盘声猜古诗",
@@ -1210,8 +1130,6 @@
     {
       "id": "majuan-poetry-swap",
       "category": "typing",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": false,
       "title": "Typed Chinese poetry across poems",
       "title_zh": "换首诗听键声",
@@ -1239,8 +1157,6 @@
     {
       "id": "reddit-azerty-hint-audio",
       "category": "typing",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Pure-audio typing with alphabet layout hint",
       "title_zh": "纯音频加键盘字母参考音猜打字",
@@ -1266,8 +1182,6 @@
     {
       "id": "coolish-typing-video",
       "category": "typing",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Typing inferred from keyboard video clip",
       "title_zh": "从敲键盘视频片段猜出输入内容",
@@ -1295,8 +1209,6 @@
     {
       "id": "thunderbeanage-invisible-phone",
       "category": "typing",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Air-typing on an \"invisible phone\" (53 thumb taps)",
       "title_zh": "无实体手机的悬空拇指打字识别",
@@ -1322,8 +1234,6 @@
     {
       "id": "localghost-air-typing",
       "category": "typing",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Finger typing on bare surface without keyboard",
       "title_zh": "无键盘桌面的盲打手指动作识别",
@@ -1351,8 +1261,6 @@
     {
       "id": "intelligence-phone-pin",
       "category": "passcode",
-      "status": "measured",
-      "mark": "📊",
       "featured": true,
       "title": "Five clips, screen fully covered",
       "title_zh": "五段视频,屏幕完全遮住猜手机密码",
@@ -1385,8 +1293,6 @@
     {
       "id": "monsterj21-passcode-claude-miss",
       "category": "passcode",
-      "status": "miss",
-      "mark": "❌",
       "featured": false,
       "title": "Obscured phone passcode replication attempt (Claude)",
       "title_zh": "遮挡手机密码视频复现尝试(Claude 失败)",
@@ -1412,8 +1318,6 @@
     {
       "id": "mashoh95-passcode-guardrail-miss",
       "category": "passcode",
-      "status": "miss",
-      "mark": "❌",
       "featured": false,
       "title": "Phone passcode replication blocked by Astra safety guard",
       "title_zh": "手机密码视频复现被 Astra 安全护栏拦截",
@@ -1439,8 +1343,6 @@
     {
       "id": "volkov-podcast-lip",
       "category": "lip-reading",
-      "status": "measured",
-      "mark": "📊",
       "featured": true,
       "title": "Blind test on own 52s podcast clip",
       "title_zh": "拿自己的 52 秒播客片段做静音盲测",
@@ -1469,8 +1371,6 @@
     {
       "id": "op7418-40-of-90",
       "category": "lip-reading",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "40 of 90 Chinese characters (with tools)",
       "title_zh": "90 个字猜中 40 个(调用了工具)",
@@ -1496,8 +1396,6 @@
     {
       "id": "pacers-couple",
       "category": "lip-reading",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Pacers courtside couple",
       "title_zh": "步行者队场边情侣读唇",
@@ -1523,8 +1421,6 @@
     {
       "id": "kriskay-lebron",
       "category": "lip-reading",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "LeBron 2024 courtside clip",
       "title_zh": "2024 年詹姆斯场边视频读唇",
@@ -1553,8 +1449,6 @@
     {
       "id": "caleb-retraction",
       "category": "lip-reading",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "100% silent lip-reading claim, retracted",
       "title_zh": "自称无声读唇 100% 准确,后撤回",
@@ -1583,8 +1477,6 @@
     {
       "id": "chinese-dialect-lip",
       "category": "lip-reading",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Chinese dialect movie scenes (muted)",
       "title_zh": "静音电影片段的中文方言读唇",
@@ -1613,8 +1505,6 @@
     {
       "id": "lakshya-zero-audio-lip",
       "category": "lip-reading",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": false,
       "title": "Purported zero-audio courtside lip-reading demo",
       "title_zh": "宣称无声场边视频读唇演示(真实性存疑)",
@@ -1642,8 +1532,6 @@
     {
       "id": "gostev-muted-lip-miss",
       "category": "lip-reading",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": false,
       "title": "Independent muted lip-reading test (~1/3 words, hallucinations)",
       "title_zh": "独立无声读唇盲测(仅对约 1/3 词且出现幻觉改写)",
@@ -1669,8 +1557,6 @@
     {
       "id": "weibo-bleeped-company-lip",
       "category": "lip-reading",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": false,
       "title": "Bleeped company names in public interview",
       "title_zh": "访谈视频中被消音的公司名称读唇",
@@ -1698,8 +1584,6 @@
     {
       "id": "paper-flicker-movie",
       "category": "reflections-and-light",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Film identified from light on white paper",
       "title_zh": "看白纸上的反光猜电影",
@@ -1725,8 +1609,6 @@
     {
       "id": "doctoryev-eye-reflection",
       "category": "reflections-and-light",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Text from an eye reflection",
       "title_zh": "从眼球反光读屏幕文字",
@@ -1759,8 +1641,6 @@
     {
       "id": "trackoor-paper-webcam",
       "category": "reflections-and-light",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Webcam covered with white paper",
       "title_zh": "白纸挡住摄像头还原屏幕",
@@ -1788,8 +1668,6 @@
     {
       "id": "coolfan-v2ex-mosaic",
       "category": "pixelation",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "4-digit mosaic reversed in 3 minutes",
       "title_zh": "3 分钟还原 4 位数字马赛克",
@@ -1815,8 +1693,6 @@
     {
       "id": "shougongchuan-wechat-400k",
       "category": "pixelation",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "WeChat mosaic: 400k brute-force vs. cold chats",
       "title_zh": "微信马赛克:穷举 40 万次 vs. 冷门消息",
@@ -1844,8 +1720,6 @@
     {
       "id": "xiaoyu-ad-vs-gray",
       "category": "pixelation",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Public ad copy vs. tiny gray blocks",
       "title_zh": "公开宣传文案 vs. 一小排灰格子",
@@ -1871,8 +1745,6 @@
     {
       "id": "ajiang-wechat-30-lines",
       "category": "pixelation",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Pixelated WeChat chat: missed 7 of 30 lines",
       "title_zh": "微信打码截图:30 行漏了 7 行",
@@ -1898,8 +1770,6 @@
     {
       "id": "dice-under-cup",
       "category": "sound-alone",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "A die under a cup (1 hit vs. 5 misses)",
       "title_zh": "听声猜骰盅点数(1 次命中 vs. 多方翻车)",
@@ -1936,8 +1806,6 @@
     {
       "id": "compass-water-volume",
       "category": "sound-alone",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Water volume from pouring sound",
       "title_zh": "听倒水声判断水量",
@@ -1963,8 +1831,6 @@
     {
       "id": "quanquan-hot-water",
       "category": "sound-alone",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Hot water pouring sound test",
       "title_zh": "听声辨热水",
@@ -1990,8 +1856,6 @@
     {
       "id": "lawery-56s-scene",
       "category": "sound-alone",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Scene rebuilt in code from 56s of sound",
       "title_zh": "用 56 秒纯声音写代码重建场景",
@@ -2017,8 +1881,6 @@
     {
       "id": "atareh-car-audio",
       "category": "sound-alone",
-      "status": "measured",
-      "mark": "📊",
       "featured": true,
       "title": "Car faults from engine audio",
       "title_zh": "听发动机声音诊断车辆故障",
@@ -2048,8 +1910,6 @@
     {
       "id": "reddit-echolocation",
       "category": "sound-alone",
-      "status": "measured",
-      "mark": "📊",
       "featured": true,
       "title": "Blind acoustic echolocation maze",
       "title_zh": "纯音频回声定位走迷宫",
@@ -2075,8 +1935,6 @@
     {
       "id": "raychui-mahjong-call",
       "category": "sound-alone",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Mahjong clacking detected during a call",
       "title_zh": "通话背景音里听出打麻将",
@@ -2102,8 +1960,6 @@
     {
       "id": "kazike-desk-piano",
       "category": "sound-alone",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "Desk-tapping \"piano\" song and wrong note",
       "title_zh": "敲桌面「弹琴」认曲目与错音",
@@ -2129,8 +1985,6 @@
     {
       "id": "reddit-cv-joint-3d",
       "category": "sound-alone",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Car CV-joint fault + synced 3D animation from audio",
       "title_zh": "仅凭异响录音诊断球笼故障并生成同步 3D 动画",
@@ -2158,8 +2012,6 @@
     {
       "id": "amjustadam-aircraft-audio",
       "category": "sound-alone",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": false,
       "title": "Aircraft sound geolocation with exact timestamp",
       "title_zh": "飞机录音加精确时间戳反推拍摄地点",
@@ -2185,8 +2037,6 @@
     {
       "id": "miaainow-mahjong-call",
       "category": "sound-alone",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Mahjong clatter in staged phone call audio",
       "title_zh": "模拟通话背景麻将声识别(Mia AI)",
@@ -2212,8 +2062,6 @@
     {
       "id": "zimubang-cut-deck",
       "category": "cards-and-objects",
-      "status": "miss",
-      "mark": "❌",
       "featured": true,
       "title": "Cutting a deck of cards",
       "title_zh": "切牌猜顶牌",
@@ -2241,8 +2089,6 @@
     {
       "id": "zheryouliao-23-shuffle",
       "category": "cards-and-objects",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": true,
       "title": "23-round riffle shuffle tracking",
       "title_zh": "洗牌 23 轮追踪牌序",
@@ -2268,8 +2114,6 @@
     {
       "id": "yike-go-nigiri",
       "category": "cards-and-objects",
-      "status": "disputed",
-      "mark": "⚠️",
       "featured": true,
       "title": "Go nigiri (stones inside closed fist)",
       "title_zh": "围棋猜先(单双数演绎视频)",
@@ -2295,8 +2139,6 @@
     {
       "id": "paradigma-card-shuffle",
       "category": "cards-and-objects",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Card shuffling and sequence tracking demo",
       "title_zh": "洗牌动作与牌序追踪演示",
@@ -2326,8 +2168,6 @@
     {
       "id": "alannnnc-codex-shuffle",
       "category": "cards-and-objects",
-      "status": "single_clip",
-      "mark": "🎬",
       "featured": false,
       "title": "Riffle-shuffle card position via Codex + audio waveform",
       "title_zh": "用 Codex 结合音频波形追踪单次洗牌牌位",
@@ -2353,8 +2193,6 @@
     {
       "id": "thijs-shredder",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "⚠️",
       "featured": true,
       "title": "P-4 cross-cut shredded documents",
       "title_zh": "P-4 级碎纸机四份文件复原",
@@ -2389,8 +2227,6 @@
     {
       "id": "kazike-altman-resume",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "⚠️",
       "featured": true,
       "title": "Shredded Sam Altman resume (41m, swapped columns)",
       "title_zh": "萨姆·奥尔特曼碎纸简历(41 分钟,底栏拼反)",
@@ -2416,8 +2252,6 @@
     {
       "id": "chasheng-16-strips",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "📊",
       "featured": true,
       "title": "16-strip homemade train ticket",
       "title_zh": "16 条自制火车票碎纸拼图",
@@ -2443,8 +2277,6 @@
     {
       "id": "spacekangaroo-gemini-torn",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "⚠️",
       "featured": true,
       "title": "Torn paper puzzle (Gemini 3)",
       "title_zh": "撕碎的纸条拼图(Gemini 3)",
@@ -2472,8 +2304,6 @@
     {
       "id": "asiaintel-myanmar-drone",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "⚠️",
       "featured": true,
       "title": "Geolocating a Myanmar FPV drone clip",
       "title_zh": "缅甸无人机视频定位",
@@ -2501,8 +2331,6 @@
     {
       "id": "matiks-four-photos",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "🎬",
       "featured": true,
       "title": "Four unpublished photos geolocated",
       "title_zh": "四张从未公开的照片定位",
@@ -2528,8 +2356,6 @@
     {
       "id": "chaoyang-ferry-photo",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "🎬",
       "featured": true,
       "title": "Finland–Sweden ferry photo geolocation",
       "title_zh": "芬兰往返瑞典轮渡照片定位",
@@ -2555,8 +2381,6 @@
     {
       "id": "dramatized-geo-disclaimers",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "⚠️",
       "featured": true,
       "title": "Dramatized geolocation & flight-ID clips",
       "title_zh": "经艺术演绎的定位与航班视频免责声明",
@@ -2584,8 +2408,6 @@
     {
       "id": "dazzaondmic-scrambled-puzzle",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "⚠️",
       "featured": false,
       "title": "Scrambled jigsaw puzzle ID and piece placement",
       "title_zh": "散落拼图识别原图与定位拼块",
@@ -2613,8 +2435,6 @@
     {
       "id": "costatattooz-2304-pieces",
       "category": "same-wave",
-      "status": "same_wave",
-      "mark": "⚠️",
       "featured": false,
       "title": "2,304-piece shuffled dog photo (592 pieces wrong)",
       "title_zh": "2304 块打乱狗照片拼图(错 592 块)",
@@ -3112,38 +2932,38 @@
     {
       "scene": "hw",
       "case": "kai-hello-world",
-      "alt": "Illustration. A camera frame shows only the top half of a pen. Below the frame the pen writes Hello World, and the model answers Hello World. Marked replicated: a short, familiar phrase written large and slowly.",
-      "alt_zh": "示意动画:取景框里只拍到笔杆的上半截,框外的笔写下 Hello World,模型答出 Hello World。标记为已复现:常见短句,字写得又大又慢。"
+      "alt": "Illustration. A camera frame shows only the top half of a pen. Below the frame the pen writes Hello World, and the model answers Hello World.",
+      "alt_zh": "示意动画:取景框里只拍到笔杆的上半截,框外的笔写下 Hello World,模型答出 Hello World。"
     },
     {
       "scene": "ty",
       "case": "thereal4982-typing",
-      "alt": "Illustration. Hands type with the keyboard out of frame while the key sound is recorded. The model gets a sentence right and random letters wrong. Marked disputed: it leaned on the key sound, not on video alone.",
-      "alt_zh": "示意动画:镜头只拍到打字的手,键盘在画面外,但录到了键盘声。模型猜对了一句话,随机字母没猜对。标记为有争议:主要靠键盘声,不是只靠画面。"
+      "alt": "Illustration. Hands type with the keyboard out of frame while the key sound is recorded. The model gets a sentence right and random letters wrong.",
+      "alt_zh": "示意动画:镜头只拍到打字的手,键盘在画面外,但录到了键盘声。模型猜对了一句话,随机字母没猜对。"
     },
     {
       "scene": "pc",
       "case": "intelligence-phone-pin",
-      "alt": "Illustration. A camera sees the back of a phone while a thumb taps a passcode on the hidden screen. Scoreboard: Astra 4 of 5, Neon 1 of 5, Opus refused all 5. Marked measured: only five clips, method unpublished, not yet repeated.",
-      "alt_zh": "示意动画:镜头只拍到手机背面,拇指在看不到的屏幕上输密码。结果:Astra 5 中 4,Neon 5 中 1,Opus 全部拒绝。标记为有数据:只有 5 段视频,方法没公开,还没人复现。"
+      "alt": "Illustration. A camera sees the back of a phone while a thumb taps a passcode on the hidden screen. Scoreboard: Astra 4 of 5, Neon 1 of 5, Opus refused all 5.",
+      "alt_zh": "示意动画:镜头只拍到手机背面,拇指在看不到的屏幕上输密码。结果:Astra 5 中 4,Neon 5 中 1,Opus 全部拒绝。"
     },
     {
       "scene": "lip",
       "case": "volkov-podcast-lip",
-      "alt": "Illustration. A muted video of a person talking; 184 words were spoken. On its own the model reads 15 of them, 8.2 percent. After calling four lip-reading tools, 132 of them, 71.7 percent. Marked measured: one 52-second clip, and the tools did most of the reading.",
-      "alt_zh": "示意动画:一段静音的说话视频,一共 184 个词。模型自己只读对 15 个(8.2%);调用 4 个读唇工具后读对 132 个(71.7%)。标记为有数据:只测了一段 52 秒的视频,大部分是外部工具读出来的。"
+      "alt": "Illustration. A muted video of a person talking; 184 words were spoken. On its own the model reads 15 of them, 8.2 percent. After calling four lip-reading tools, 132 of them, 71.7 percent.",
+      "alt_zh": "示意动画:一段静音的说话视频,一共 184 个词。模型自己只读对 15 个(8.2%);调用 4 个读唇工具后读对 132 个(71.7%)。"
     },
     {
       "scene": "px",
       "case": "coolfan-v2ex-mosaic",
-      "alt": "Illustration. A four-digit number hidden under a mosaic, next to one clear digit in the same font. The model pixelates every number from 0000 up and compares until one matches: 7392. Marked single clip: only 10,000 possibilities, plus a clear digit in the same font.",
-      "alt_zh": "示意动画:一个被打码的 4 位数,旁边有一个同字体、没打码的数字。模型从 0000 起把每个数都打一遍码再比对,直到吻合:7392。标记为单条视频:一共只有 1 万种可能,还有同字体的数字可以校准。"
+      "alt": "Illustration. A four-digit number hidden under a mosaic, next to one clear digit in the same font. The model pixelates every number from 0000 up and compares until one matches: 7392.",
+      "alt_zh": "示意动画:一个被打码的 4 位数,旁边有一个同字体、没打码的数字。模型从 0000 起把每个数都打一遍码再比对,直到吻合:7392。"
     },
     {
       "scene": "cut",
       "case": "zimubang-cut-deck",
-      "alt": "Illustration. A deck in a known order is cut on camera. The model says the top card is the 8 of hearts, the 16th card. It was the 10 of spades, the 11th. Marked miss.",
-      "alt_zh": "示意动画:一副顺序已知的牌在镜头前被切了一次。模型说最上面是红桃 8(第 16 张),实际是黑桃 10(第 11 张)。标记为没猜中。"
+      "alt": "Illustration. A deck in a known order is cut on camera. The model says the top card is the 8 of hearts, the 16th card. It was the 10 of spades, the 11th.",
+      "alt_zh": "示意动画:一副顺序已知的牌在镜头前被切了一次。模型说最上面是红桃 8(第 16 张),实际是黑桃 10(第 11 张)。"
     }
   ]
 }

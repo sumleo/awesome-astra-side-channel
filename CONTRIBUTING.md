@@ -8,7 +8,7 @@ Seen a test that isn't here? You can [open an issue](../../issues/new/choose) or
 - Who ran it and when.
 - What the model was given and what was hidden from it.
 - The reported result (plus trial counts if there were multiple runs).
-- Any known follow-ups: replications, misses, or corrections from the author.
+- Related links, if any: follow-up posts, corrections from the author, press coverage.
 
 Failed runs, misses, and corrections are as welcome as hits. Tests on other models (Gemini, Claude, Qwen, GLM) are welcome too.
 

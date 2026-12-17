@@ -57,10 +57,6 @@
           <strong id="lip-num">0.0%</strong>
           <span id="lip-sub"></span>
         </div>
-        <div class="d-verdict d-data" id="lip-verdict">
-          <span class="d-badge" data-icon="data" data-zh="有数据">Measured</span>
-          <span class="d-why" data-zh="只测了一段 52 秒的视频；大部分是外部工具读出来的">One 52-second clip. The tools did most of the reading</span>
-        </div>
       </div>
     </div>
   </div>
@@ -99,7 +95,6 @@
       var eyes = [document.getElementById("lip-eye-l"), document.getElementById("lip-eye-r")];
       var bubble = document.getElementById("lip-bubble"), who = document.getElementById("lip-who");
       var num = document.getElementById("lip-num"), sub = document.getElementById("lip-sub");
-      var verdict = document.getElementById("lip-verdict");
 
       function talk(t) { return Math.abs(Math.sin(t * 7.9)) * (0.5 + 0.5 * Math.pow(Math.sin(t * 2.3 + 1), 2)); }
 
@@ -131,7 +126,6 @@
         sub.textContent = TEXT.of(count);
 
         D.rise(bubble, D.seg(t, 0.5, 0.9));
-        D.stamp(verdict, D.seg(t, 6.0, 6.3));
       });
     })();
   </script>

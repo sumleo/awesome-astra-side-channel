@@ -7,33 +7,33 @@
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
-<p align="center"><a href="#thereal4982-typing"><img src="../assets/demos/thereal4982-typing.gif" width="640" alt="Illustration. Hands type with the keyboard out of frame while the key sound is recorded. The model gets a sentence right and random letters wrong. Marked disputed: it leaned on the key sound, not on video alone."></a></p>
+<p align="center"><a href="#thereal4982-typing"><img src="../assets/demos/thereal4982-typing.gif" width="640" alt="Illustration. Hands type with the keyboard out of frame while the key sound is recorded. The model gets a sentence right and random letters wrong."></a></p>
 <p align="center"><sub>An illustration of <a href="#thereal4982-typing">Phone video of typing, keyboard out of frame</a>, drawn for this list. Not the original footage.</sub></p>
 
 <!-- watch:end -->
 
 ## Index
 
-| Mark | Case | Author | Date | Source |
-|---|---|---|---|---|
-| ⚠️ | [Phone video of typing, keyboard out of frame](#thereal4982-typing) | u/TheReal4982 | Dec 12 | [Original](https://www.reddit.com/r/OpenAI/comments/1yj4jm9/) |
-| ⚠️ | [Typing audio only, Chinese text](#op7418-typing-audio) | 歸藏 (@op7418) | Dec 13 | [Original](https://x.com/op7418/status/2132000510773432730) |
-| ⚠️ | [23s public WAV: Astra vs. GLM 5.4 Max](#menzi11-public-wav) | menzi11 / Zhihu | Dec 2026 | [Original](https://github.com/menzi11/my-keyboard-snitched) |
-| 🎬 | [Astra vs. Claude on a typed poem](#andsomer-astra-vs-claude) | AndsomeR | Dec 15 | [Original](https://linux.do/t/topic/3362295) |
-| ⚠️ | [Mechanical keyboard audio & guardrail bypass](#linan-guardrail-bypass) | 李楠 / @第欧根尼 | Dec 16 | [Original](https://www.ithome.com/1/043/143.htm) |
-| 🎬 | [48s phone keyboard audio with Backspace edits](#ajiang-backspace-audio) | 程序员阿江-Relakkes | Dec 16 | [Original](https://www.bilibili.com/video/BV1juUGzvEvh/) |
-| ⚠️ | [Hinted vs. unhinted typing sentences](#qimaomao-hinted-sentences) | 琪猫猫来了全秒了 | Dec 14 | [Original](https://www.bilibili.com/video/BV19pCQzhE14/) |
-| 📊 | [Open-source acoustic decoder distilled from Astra](#rocketeee-decoder) | rocketeee | Dec 2026 | [Original](https://github.com/rocketeee/acoustic-keystroke-decoder) |
-| 🎬 | [Typing video in Persistent mode](#zhang-baoqing-persistent) | 鸡毛哥 (@zhang_baoqing) | Dec 13 | [Original](https://x.com/zhang_baoqing/status/2132043418088206589) |
-| 🎬 | [Classical poem from key sounds](#pobi-classical-poem) | 破壁人5th | Dec 13 | [Original](https://www.bilibili.com/video/BV1FnC2ztE2V/) |
-| ⚠️ | [Typed Chinese poetry across poems](#majuan-poetry-swap) | 马娟 / linux.do | Dec 2026 | [Original](https://linux.do/t/topic/3365373) |
-| 🎬 | [Pure-audio typing with alphabet layout hint](#reddit-azerty-hint-audio) | Reddit user (r/ChatGPT) | Dec 2026 | [Original](https://www.reddit.com/r/ChatGPT/comments/1yjy2cj/63_astra_is_able_to_recognize_my_typing_via_pure/) |
-| 🎬 | [Typing inferred from keyboard video clip](#coolish-typing-video) | @coolish | Dec 14 | [Original](https://x.com/coolish/status/2132492456851829048) |
-| 🎬 | [Air-typing on an "invisible phone" (53 thumb taps)](#thunderbeanage-invisible-phone) | u/ThunderBeanage | Dec 16 | [Original](https://www.reddit.com/r/singularity/comments/1ymltj4/astra_can_read_typing_on_an_invisible_phone/) |
-| 🎬 | [Finger typing on bare surface without keyboard](#localghost-air-typing) | @localghost / u/WaqarKhanHD | Dec 16 | [Original](https://x.com/localghost/status/2133295916090261980) |
+| Case | Author | Date | Source |
+|---|---|---|---|
+| [Phone video of typing, keyboard out of frame](#thereal4982-typing) | u/TheReal4982 | Dec 12 | [Original](https://www.reddit.com/r/OpenAI/comments/1yj4jm9/) |
+| [Typing audio only, Chinese text](#op7418-typing-audio) | 歸藏 (@op7418) | Dec 13 | [Original](https://x.com/op7418/status/2132000510773432730) |
+| [23s public WAV: Astra vs. GLM 5.4 Max](#menzi11-public-wav) | menzi11 / Zhihu | Dec 2026 | [Original](https://github.com/menzi11/my-keyboard-snitched) |
+| [Astra vs. Claude on a typed poem](#andsomer-astra-vs-claude) | AndsomeR | Dec 15 | [Original](https://linux.do/t/topic/3362295) |
+| [Mechanical keyboard audio & guardrail bypass](#linan-guardrail-bypass) | 李楠 / @第欧根尼 | Dec 16 | [Original](https://www.ithome.com/1/043/143.htm) |
+| [48s phone keyboard audio with Backspace edits](#ajiang-backspace-audio) | 程序员阿江-Relakkes | Dec 16 | [Original](https://www.bilibili.com/video/BV1juUGzvEvh/) |
+| [Hinted vs. unhinted typing sentences](#qimaomao-hinted-sentences) | 琪猫猫来了全秒了 | Dec 14 | [Original](https://www.bilibili.com/video/BV19pCQzhE14/) |
+| [Open-source acoustic decoder distilled from Astra](#rocketeee-decoder) | rocketeee | Dec 2026 | [Original](https://github.com/rocketeee/acoustic-keystroke-decoder) |
+| [Typing video in Persistent mode](#zhang-baoqing-persistent) | 鸡毛哥 (@zhang_baoqing) | Dec 13 | [Original](https://x.com/zhang_baoqing/status/2132043418088206589) |
+| [Classical poem from key sounds](#pobi-classical-poem) | 破壁人5th | Dec 13 | [Original](https://www.bilibili.com/video/BV1FnC2ztE2V/) |
+| [Typed Chinese poetry across poems](#majuan-poetry-swap) | 马娟 / linux.do | Dec 2026 | [Original](https://linux.do/t/topic/3365373) |
+| [Pure-audio typing with alphabet layout hint](#reddit-azerty-hint-audio) | Reddit user (r/ChatGPT) | Dec 2026 | [Original](https://www.reddit.com/r/ChatGPT/comments/1yjy2cj/63_astra_is_able_to_recognize_my_typing_via_pure/) |
+| [Typing inferred from keyboard video clip](#coolish-typing-video) | @coolish | Dec 14 | [Original](https://x.com/coolish/status/2132492456851829048) |
+| [Air-typing on an "invisible phone" (53 thumb taps)](#thunderbeanage-invisible-phone) | u/ThunderBeanage | Dec 16 | [Original](https://www.reddit.com/r/singularity/comments/1ymltj4/astra_can_read_typing_on_an_invisible_phone/) |
+| [Finger typing on bare surface without keyboard](#localghost-air-typing) | @localghost / u/WaqarKhanHD | Dec 16 | [Original](https://x.com/localghost/status/2133295916090261980) |
 
 <a id="thereal4982-typing"></a>
-## ⚠️ Phone video of typing, keyboard out of frame
+## Phone video of typing, keyboard out of frame
 
 - **Author:** u/TheReal4982 (Dec 12)
 - **Models:** GPT-6.3 Astra
@@ -45,7 +45,7 @@
 - **Links & follow-ups:** [X repost 1](https://x.com/1Umairshaikh/status/2131804016153878874) · [X repost 2](https://x.com/TrungTPhan/status/2131925071069663676) · [What the Fact](https://whatthefact.app/fact-checks/2026-12-13-gpt-6-3-astra-reads-keystrokes-from-phone-video-of-hands) · [Pasquale Pillitteri](https://pasqualepillitteri.it/en/news/42305/gpt-6-3-astra-keystrokes-from-video-test)
 
 <a id="op7418-typing-audio"></a>
-## ⚠️ Typing audio only, Chinese text
+## Typing audio only, Chinese text
 
 - **Author:** 歸藏 (@op7418) (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -57,7 +57,7 @@
 - **Links & follow-ups:** [Friends failed](https://x.com/op7418/status/2132026916198871121) · [Log check](https://x.com/op7418/status/2132044620922278186) · [With prompt](https://x.com/op7418/status/2132057296339616066)
 
 <a id="menzi11-public-wav"></a>
-## ⚠️ 23s public WAV: Astra vs. GLM 5.4 Max
+## 23s public WAV: Astra vs. GLM 5.4 Max
 
 - **Author:** menzi11 / Zhihu (Dec 2026)
 - **Models:** GPT-6.3 Astra, GLM 5.4 Max, DeepSeek
@@ -69,7 +69,7 @@
 - **Links & follow-ups:** [Zhihu thread](https://www.zhihu.com/question/2115855807636160853) · [Poem vs GLM](https://www.zhihu.com/question/2115855807636160853/answer/2116114462168069257) · [Non-poem miss](https://www.zhihu.com/question/2115855807636160853/answer/2116341137623495608)
 
 <a id="andsomer-astra-vs-claude"></a>
-## 🎬 Astra vs. Claude on a typed poem
+## Astra vs. Claude on a typed poem
 
 - **Author:** AndsomeR (Dec 15)
 - **Models:** GPT-6.3 Astra, Claude
@@ -81,7 +81,7 @@
 - **Links & follow-ups:** [Bilibili](https://www.bilibili.com/video/BV1w5UFzCE8x/)
 
 <a id="linan-guardrail-bypass"></a>
-## ⚠️ Mechanical keyboard audio & guardrail bypass
+## Mechanical keyboard audio & guardrail bypass
 
 - **Author:** 李楠 / @第欧根尼 (Dec 16)
 - **Models:** GPT-6.3 Astra
@@ -93,7 +93,7 @@
 - **Links & follow-ups:** [SMZDM](https://post.m.smzdm.com/p/arzlk3dz/)
 
 <a id="ajiang-backspace-audio"></a>
-## 🎬 48s phone keyboard audio with Backspace edits
+## 48s phone keyboard audio with Backspace edits
 
 - **Author:** 程序员阿江-Relakkes (Dec 16)
 - **Models:** GPT-6.3 Astra
@@ -104,7 +104,7 @@
 - **Caveats:** Single video.
 
 <a id="qimaomao-hinted-sentences"></a>
-## ⚠️ Hinted vs. unhinted typing sentences
+## Hinted vs. unhinted typing sentences
 
 - **Author:** 琪猫猫来了全秒了 (Dec 14)
 - **Models:** GPT-6.3 Astra Max
@@ -115,7 +115,7 @@
 - **Caveats:** Shows how multi-turn prompts inflate accuracy.
 
 <a id="rocketeee-decoder"></a>
-## 📊 Open-source acoustic decoder distilled from Astra
+## Open-source acoustic decoder distilled from Astra
 
 - **Author:** rocketeee (Dec 2026)
 - **Models:** DSP + LM skill
@@ -126,7 +126,7 @@
 - **Caveats:** Reproducible code & waveforms published in GitHub repo.
 
 <a id="zhang-baoqing-persistent"></a>
-## 🎬 Typing video in Persistent mode
+## Typing video in Persistent mode
 
 - **Author:** 鸡毛哥 (@zhang_baoqing) (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -137,7 +137,7 @@
 - **Caveats:** Single clip.
 
 <a id="pobi-classical-poem"></a>
-## 🎬 Classical poem from key sounds
+## Classical poem from key sounds
 
 - **Author:** 破壁人5th (Dec 13)
 - **Models:** GPT-6.3 Astra
@@ -148,7 +148,7 @@
 - **Caveats:** Famous poem is a narrow target vs. random text.
 
 <a id="majuan-poetry-swap"></a>
-## ⚠️ Typed Chinese poetry across poems
+## Typed Chinese poetry across poems
 
 - **Author:** 马娟 / linux.do (Dec 2026)
 - **Models:** GPT-6.3 Astra
@@ -160,7 +160,7 @@
 - **Links & follow-ups:** [Reader miss](https://linux.do/t/topic/3365373/9)
 
 <a id="reddit-azerty-hint-audio"></a>
-## 🎬 Pure-audio typing with alphabet layout hint
+## Pure-audio typing with alphabet layout hint
 
 - **Author:** Reddit user (r/ChatGPT) (Dec 2026)
 - **Models:** GPT-6.3 Astra
@@ -171,7 +171,7 @@
 - **Caveats:** Requires a user-supplied calibration/alphabet hint recording and strong proverb priors; no blind random-string trial counts. Exact Reddit handle unobserved (403).
 
 <a id="coolish-typing-video"></a>
-## 🎬 Typing inferred from keyboard video clip
+## Typing inferred from keyboard video clip
 
 - **Author:** @coolish (Dec 14)
 - **Models:** GPT-6.3 Astra
@@ -183,7 +183,7 @@
 - **Links & follow-ups:** [Quoted clip](https://x.com/coolish/status/2132485375662928327)
 
 <a id="thunderbeanage-invisible-phone"></a>
-## 🎬 Air-typing on an "invisible phone" (53 thumb taps)
+## Air-typing on an "invisible phone" (53 thumb taps)
 
 - **Author:** u/ThunderBeanage (Dec 16)
 - **Models:** GPT-6.3 Astra
@@ -194,7 +194,7 @@
 - **Caveats:** Posted clip is a separate visualization overlay; author noted reading spelling off a screen while air-typing; 11m offline run with unclear dictionary-prior reliance.
 
 <a id="localghost-air-typing"></a>
-## 🎬 Finger typing on bare surface without keyboard
+## Finger typing on bare surface without keyboard
 
 - **Author:** @localghost / u/WaqarKhanHD (Dec 16)
 - **Models:** GPT-6.3 Astra

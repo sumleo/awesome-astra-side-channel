@@ -1,2 +1,0 @@
-echo_420ms.wav: ping_start_s=0.200, echo_start_s=0.620, delay_ms=420, one_way_distance_m=72.03 (at 343 m/s)
-echo_120ms.wav: ping_start_s=0.200, echo_start_s=0.320, delay_ms=120, one_way_distance_m=20.58 (at 343 m/s)

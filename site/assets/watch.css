@@ -26,9 +26,11 @@
   background: var(--frame);
 }
 .shot-media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.shot-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; }
 .shot-kind {
-  padding: 0.2rem 0.6rem;
+  display: inline-block;
+  margin-inline-end: 0.3rem;
+  padding: 0.05rem 0.5rem;
+  color: var(--ink);
   border: 1.5px dashed var(--ink);
   border-radius: 6px;
   font-size: 0.8125rem;
