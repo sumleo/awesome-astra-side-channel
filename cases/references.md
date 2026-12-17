@@ -34,6 +34,16 @@ All media roundups, independent fact-checks, and related security papers referen
 | [Pasquale Pillitteri: Pen handwriting tests & limits](https://pasqualepillitteri.it/en/news/43025/gpt-6-3-astra-reads-pen-handwriting-video-tests) | Analysis of early pen-motion demos |
 | [36Kr (EN): On the pen-motion trend](https://eu.36kr.com/en/p/4112906624321026) | Overview of Chinese and global pen tests |
 | [Wikitree (한국어): Car-audio test](https://www.wikitree.co.kr/articles/1183513) | Korean coverage of @atareh |
+| [ExplainX: Phone passcode test (claimed vs. verified)](https://explainx.ai/blog/gpt-6-3-astra-guess-phone-passcode-video-intelligence-test-claimed-vs-verified-december-2026) | Breakdown of n=5 PIN test & lockout limits |
+| [Dot the AIs: Acoustic-visual keystroke inference](https://dottheais.com/news/gpt-6-3-astra-acoustic-visual-keystroke-inference-security) | Spacebar segmentation + 2D finger kinematics |
+| [Economic Digest (繁體中文): 80% passcode test coverage](https://www.edigest.hk/news/ai-gpt-6-3-astra-cracks-phone-passcodes-via-finger-movements-with-80-percent-accuracy-%E5%8D%B3%E6%99%82%E8%B2%A1%E7%B6%93-2055974/) | Traditional Chinese coverage of the 4/5 PIN demo |
+| [China.com (中文): Astra side-channel roundup](https://news.china.com/socialgd/10000169/20261216/50049736.html) | Discusses probability limits and random-input misses |
+| [OrcaRouter: Lip-reading vs. attenuated PCM audio](https://www.orcarouter.ai/blog/gpt-6-3-astra-lip-reading-claim) | Argues attenuated audio + priors drive viral lip-reading hits |
+| [Computerworld: OpenAI Skydive desktop-stream privacy](https://www.computerworld.com/article/4261810/chatgpts-new-skydive-computer-control-agent-raises-cost-and-privacy-concerns.html) | Ambient screen/mic capture & safety-flag retention exceptions |
+| [Reddit (r/ChatGPT): Skydive login & YubiKey restrictions](https://www.reddit.com/r/ChatGPT/comments/1ymnlxp/skydive_restrictions_for_performing_logins/) | User report on Skydive refusing automated logins / YubiKeys |
+| [Hacker News: OpenAI Skydive launch & privacy thread](https://news.ycombinator.com/item?id=50895017) | 1,476 comments debating continuous screen/audio streaming |
+| [GitHub (ds-kimi/keytremor): MacBook IMU keystroke side-channel](https://github.com/ds-kimi/keytremor) | Non-Astra same-wave 1D CNN accelerometer/gyroscope test |
+| [GitHub (OpenBotDetection/ai-privacy-atlas): AI Privacy Atlas](https://github.com/OpenBotDetection/ai-privacy-atlas) | Bilingual 78-record catalog including 25 Astra cases |
 
 ## Background papers
 

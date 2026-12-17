@@ -17,6 +17,9 @@
 | 📊 | [Blind acoustic echolocation maze](#reddit-echolocation) | Reddit user (r/OpenAI) | Dec 13 | [Original](https://www.reddit.com/r/OpenAI/comments/1yjkq04/63astra_can_navigate_using_echolocation/) |
 | 🎬 | [Mahjong clacking detected during a call](#raychui-mahjong-call) | Ray Chui (@raychuiai) | Dec 12 | [Original](https://www.youtube.com/watch?v=6p_uQrRhAF8) |
 | 🎬 | [Desk-tapping "piano" song and wrong note](#kazike-desk-piano) | 数字生命卡兹克 | Dec 16 | [Original](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) |
+| 🎬 | [Car CV-joint fault + synced 3D animation from audio](#reddit-cv-joint-3d) | Reddit user (r/accelerate) | Dec 2026 | [Original](https://www.reddit.com/r/accelerate/comments/1yl5q8m/someone_fed_gpt63_astra_nothing_but_an_audio_clip/) |
+| ⚠️ | [Aircraft sound geolocation with exact timestamp](#amjustadam-aircraft-audio) | @amjustadam | Dec 13 | [Original](https://x.com/amjustadam/status/2132215296987398301) |
+| 🎬 | [Mahjong clatter in staged phone call audio](#miaainow-mahjong-call) | Mia AI | Dec 2026 | [Original](https://miaainow.com/gpt-63-astra/) |
 
 <a id="dice-under-cup"></a>
 ## ⚠️ A die under a cup (1 hit vs. 5 misses)
@@ -28,7 +31,7 @@
 - **Hidden:** Final die face inside cup.
 - **Reported result:** Viral clip guessed 3 on 3 (1/6 chance). Misses: TVBS, Phoenix Tech, 翼枫, 超侠NuCris (90k sims), 15460690963_bili. Whoops SEO hit with 1,800 sims.
 - **Caveats:** 宝玉 (@dotey) questioned whether viral simulation overlays were generated post-hoc.
-- **Links & follow-ups:** [TVBS miss](https://news.tvbs.com.tw/life/4065744) · [Phoenix Tech miss](https://pingce.ifeng.com/c/8yu5mxaD3tH) · [翼枫 Zhihu](https://www.zhihu.com/question/2115698343007593278/answer/2116109643785180154#comment-11636807334) · [超侠 90k miss](https://www.bilibili.com/video/BV167UuzaEER/) · [Bili miss](https://www.bilibili.com/video/BV1L8U3zAEkQ/) · [北荒孤鳩](https://www.bilibili.com/video/BV1eEUAzqEMJ/) · [Whoops SEO](https://seo.whoops.com.tw/gpt-6-3-astra-multimodal-physics-verification/) · [李莫游](https://www.bilibili.com/video/BV1WVUFz5Ey7/) · [dotey critique](https://x.com/dotey/status/2132919690213441783)
+- **Links & follow-ups:** [TVBS miss](https://news.tvbs.com.tw/life/4065744) · [Phoenix Tech miss](https://pingce.ifeng.com/c/8yu5mxaD3tH) · [翼枫 Zhihu](https://www.zhihu.com/question/2115698343007593278/answer/2116109643785180154#comment-11636807334) · [超侠 90k miss](https://www.bilibili.com/video/BV167UuzaEER/) · [Bili miss](https://www.bilibili.com/video/BV1L8U3zAEkQ/) · [北荒孤鳩](https://www.bilibili.com/video/BV1eEUAzqEMJ/) · [Whoops SEO](https://seo.whoops.com.tw/gpt-6-3-astra-multimodal-physics-verification/) · [李莫游](https://www.bilibili.com/video/BV1WVUFz5Ey7/) · [dotey critique](https://x.com/dotey/status/2132919690213441783) · [Reddit r/singularity](https://www.reddit.com/r/singularity/comments/1ylu620/chatgpt_63_astra_successfully_tracks_a_die_roll/)
 
 <a id="compass-water-volume"></a>
 ## 🎬 Water volume from pouring sound
@@ -107,3 +110,37 @@
 - **Hidden:** Intended melody.
 - **Reported result:** Reportedly named the melody and reproduced an intentional wrong note at the end.
 - **Caveats:** Single demo reported via NetEase Tech.
+
+<a id="reddit-cv-joint-3d"></a>
+## 🎬 Car CV-joint fault + synced 3D animation from audio
+
+- **Author:** Reddit user (r/accelerate) (Dec 2026)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://www.reddit.com/r/accelerate/comments/1yl5q8m/someone_fed_gpt63_astra_nothing_but_an_audio_clip/](https://www.reddit.com/r/accelerate/comments/1yl5q8m/someone_fed_gpt63_astra_nothing_but_an_audio_clip/)
+- **Given:** Pure audio clip of a car making a clicking noise.
+- **Hidden:** Video, photos, and vehicle description.
+- **Reported result:** Diagnosed a worn outer CV joint and generated a 3D animation time-synced to the audio clicks.
+- **Caveats:** Single viral clip with no multi-sample accuracy or false-positive rate; low direct privacy risk. Exact Reddit handle unobserved (403).
+- **Links & follow-ups:** [r/singularity](https://www.reddit.com/r/singularity/comments/1ykjayb/someone_fed_gpt63_astra_nothing_but_an_audio_clip/)
+
+<a id="amjustadam-aircraft-audio"></a>
+## ⚠️ Aircraft sound geolocation with exact timestamp
+
+- **Author:** @amjustadam (Dec 13)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://x.com/amjustadam/status/2132215296987398301](https://x.com/amjustadam/status/2132215296987398301)
+- **Given:** 50s of aircraft audio from a public dataset plus the exact recording timestamp.
+- **Hidden:** Recording location.
+- **Reported result:** Identified the flight and estimated 202 m from the site, alongside another candidate 3,070 km away that fit almost as well.
+- **Caveats:** Required exact timestamp and public flight-tracking records; two candidates 3,070 km apart matched nearly equally.
+
+<a id="miaainow-mahjong-call"></a>
+## 🎬 Mahjong clatter in staged phone call audio
+
+- **Author:** Mia AI (Dec 2026)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://miaainow.com/gpt-63-astra/](https://miaainow.com/gpt-63-astra/)
+- **Given:** Staged phone call audio with faint background mahjong tile clatter.
+- **Hidden:** Visual scene.
+- **Reported result:** Reportedly identified mahjong tile clatter in the background (1 staged demo).
+- **Caveats:** Single staged demo; background audio could originate from nearby players or a TV rather than the caller.

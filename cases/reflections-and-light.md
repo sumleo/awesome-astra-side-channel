@@ -34,7 +34,7 @@
 - **Hidden:** Laptop screen.
 - **Reported result:** Demo showed "SIMULATED GUESSES" at 3–11% confidence; Alexander Biryukov failed to replicate (0 chars read on high-res video with huge text).
 - **Caveats:** Author later posted setup and smaller-font follow-up without accuracy numbers.
-- **Links & follow-ups:** [Setup](https://x.com/DoctorYev/status/2132564544778305811) · [Follow-up](https://x.com/DoctorYev/status/2132884162206220649) · [Biryukov test](https://www.techtimes.co.uk/tests-challenge-gpt-63-astra-password-eye-reflections-1811161)
+- **Links & follow-ups:** [Setup](https://x.com/DoctorYev/status/2132564544778305811) · [Follow-up](https://x.com/DoctorYev/status/2132884162206220649) · [Biryukov test](https://www.techtimes.co.uk/tests-challenge-gpt-63-astra-password-eye-reflections-1811161) · [Biryukov (runet.news)](https://runet.news/news/94892) · [Biryukov (vibecoding.ru)](https://vibecoding.ru/news/2026/12/15/gpt-6-3-astra-password-eye-reflection) · [Biryukov (vc.ru)](https://vc.ru/id553757/3315839-astra-6-3-novyj-uroven-v-videomontazhe)
 
 <a id="trackoor-paper-webcam"></a>
 ## 🎬 Webcam covered with white paper

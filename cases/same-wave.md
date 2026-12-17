@@ -17,6 +17,8 @@
 | 🎬 | [Four unpublished photos geolocated](#matiks-four-photos) | matiksのあい | Dec 15 | [Original](https://www.bilibili.com/video/BV1GTUKzkE3R/) |
 | 🎬 | [Finland–Sweden ferry photo geolocation](#chaoyang-ferry-photo) | 朝阳不吐不快 | Dec 16 | [Original](https://www.bilibili.com/video/BV1EbmDzGEpE/) |
 | ⚠️ | [Dramatized geolocation & flight-ID clips](#dramatized-geo-disclaimers) | 并非吉米 / ChanticoC | Dec 15–16 | [Original](https://www.bilibili.com/video/BV1Z1UgzwERV/) |
+| ⚠️ | [Scrambled jigsaw puzzle ID and piece placement](#dazzaondmic-scrambled-puzzle) | u/dazzaondmic / u/Dull_Flatworm777 | Dec 14 | [Original](https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/) |
+| ⚠️ | [2,304-piece shuffled dog photo (592 pieces wrong)](#costatattooz-2304-pieces) | u/CostaTattooz | Dec 16 | [Original](https://www.reddit.com/r/ArtificialNtelligence/comments/1ymmra1/i_gave_astra_63_a_photo_in_2304_shuffled_pieces/) |
 
 <a id="thijs-shredder"></a>
 ## ⚠️ P-4 cross-cut shredded documents
@@ -28,7 +30,7 @@
 - **Hidden:** Original document layout (strips are visible).
 - **Reported result:** Reassembled 4 docs in ~20m (edited video, not raw log). Hardik Desai failed on a single photo; close-ups got closer.
 - **Caveats:** Requires non-overlapping flat layout; edited presentation.
-- **Links & follow-ups:** [Shredder model](https://x.com/thijs/status/2132945718017232942) · [Hardik test](https://x.com/hardiksd/status/2132934369367269654) · [Hardik close-ups](https://x.com/hardiksd/status/2132939367463457262) · [RuntimeWire](https://runtimewire.com/article/gpt-6-3-astra-shredded-documents) · [ITHome](https://www.ithome.com/1/042/665.htm) · [Fstoppers](https://fstoppers.com/artificial-intelligence/stanford-student-says-ai-model-rebuilt-shredded-photo-and-three-documents-20-906019)
+- **Links & follow-ups:** [Shredder model](https://x.com/thijs/status/2132945718017232942) · [Hardik test](https://x.com/hardiksd/status/2132934369367269654) · [Hardik close-ups](https://x.com/hardiksd/status/2132939367463457262) · [RuntimeWire](https://runtimewire.com/article/gpt-6-3-astra-shredded-documents) · [ITHome](https://www.ithome.com/1/042/665.htm) · [Fstoppers](https://fstoppers.com/artificial-intelligence/stanford-student-says-ai-model-rebuilt-shredded-photo-and-three-documents-20-906019) · [HN critique](https://news.ycombinator.com/item?id=50910824) · [Reddit critique](https://www.reddit.com/r/antiai/comments/1ym6lxs/me_when_i_lie/)
 
 <a id="kazike-altman-resume"></a>
 ## ⚠️ Shredded Sam Altman resume (41m, swapped columns)
@@ -109,3 +111,26 @@
 - **Reported result:** Both video descriptions disclose the reasoning visuals are artistically dramatized or model-generated.
 - **Caveats:** Important filter against viral hype.
 - **Links & follow-ups:** [ChanticoC](https://www.bilibili.com/video/BV1pbUKztEFB/)
+
+<a id="dazzaondmic-scrambled-puzzle"></a>
+## ⚠️ Scrambled jigsaw puzzle ID and piece placement
+
+- **Author:** u/dazzaondmic / u/Dull_Flatworm777 (Dec 14)
+- **Models:** GPT-6.3 Astra, GPT-6.2 Astra
+- **Original link:** [https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/](https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/)
+- **Given:** Photos of scattered jigsaw puzzle pieces plus web search.
+- **Hidden:** Finished puzzle box image.
+- **Reported result:** 6.3 Astra (5m) cross-referenced online images to identify the exact Clementoni box; u/Dull_Flatworm777 replicated and mapped 156 piece placements (80 stronger matches).
+- **Caveats:** Disputed as blind visual reconstruction ("cheated" via online image lookup); model noted full reconstruction is impossible where pieces overlap or hide.
+- **Links & follow-ups:** [r/singularity](https://www.reddit.com/r/singularity/comments/1yktvlq/63_astra_guessing_the_image_from_a_scrambled/)
+
+<a id="costatattooz-2304-pieces"></a>
+## ⚠️ 2,304-piece shuffled dog photo (592 pieces wrong)
+
+- **Author:** u/CostaTattooz (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://www.reddit.com/r/ArtificialNtelligence/comments/1ymmra1/i_gave_astra_63_a_photo_in_2304_shuffled_pieces/](https://www.reddit.com/r/ArtificialNtelligence/comments/1ymmra1/i_gave_astra_63_a_photo_in_2304_shuffled_pieces/)
+- **Given:** Photo of a dog cut into 2,304 shuffled grid pieces.
+- **Hidden:** Original unshuffled photo.
+- **Reported result:** Placed 1,712/2,304 pieces correctly and got 592 wrong (~74.3%); author noted "I could barely tell on a picture of my dog."
+- **Caveats:** Single stress test without prompt or runtime details.

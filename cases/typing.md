@@ -20,6 +20,10 @@
 | 🎬 | [Typing video in Persistent mode](#zhang-baoqing-persistent) | 鸡毛哥 (@zhang_baoqing) | Dec 13 | [Original](https://x.com/zhang_baoqing/status/2132043418088206589) |
 | 🎬 | [Classical poem from key sounds](#pobi-classical-poem) | 破壁人5th | Dec 13 | [Original](https://www.bilibili.com/video/BV1FnC2ztE2V/) |
 | ⚠️ | [Typed Chinese poetry across poems](#majuan-poetry-swap) | 马娟 / linux.do | Dec 2026 | [Original](https://linux.do/t/topic/3365373) |
+| 🎬 | [Pure-audio typing with alphabet layout hint](#reddit-azerty-hint-audio) | Reddit user (r/ChatGPT) | Dec 2026 | [Original](https://www.reddit.com/r/ChatGPT/comments/1yjy2cj/63_astra_is_able_to_recognize_my_typing_via_pure/) |
+| 🎬 | [Typing inferred from keyboard video clip](#coolish-typing-video) | @coolish | Dec 14 | [Original](https://x.com/coolish/status/2132492456851829048) |
+| 🎬 | [Air-typing on an "invisible phone" (53 thumb taps)](#thunderbeanage-invisible-phone) | u/ThunderBeanage | Dec 16 | [Original](https://www.reddit.com/r/singularity/comments/1ymltj4/astra_can_read_typing_on_an_invisible_phone/) |
+| 🎬 | [Finger typing on bare surface without keyboard](#localghost-air-typing) | @localghost / u/WaqarKhanHD | Dec 16 | [Original](https://x.com/localghost/status/2133295916090261980) |
 
 <a id="thereal4982-typing"></a>
 ## ⚠️ Phone video of typing, keyboard out of frame
@@ -147,3 +151,49 @@
 - **Reported result:** Hit Quiet Night Thought; reader reported Calming the Waves misidentified as Water Melody.
 - **Caveats:** Reader reply did not name the model.
 - **Links & follow-ups:** [Reader miss](https://linux.do/t/topic/3365373/9)
+
+<a id="reddit-azerty-hint-audio"></a>
+## 🎬 Pure-audio typing with alphabet layout hint
+
+- **Author:** Reddit user (r/ChatGPT) (Dec 2026)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://www.reddit.com/r/ChatGPT/comments/1yjy2cj/63_astra_is_able_to_recognize_my_typing_via_pure/](https://www.reddit.com/r/ChatGPT/comments/1yjy2cj/63_astra_is_able_to_recognize_my_typing_via_pure/)
+- **Given:** Pure keystroke audio plus a reference audio file of typing the alphabet (AZERTY/AZER layout).
+- **Hidden:** Video, keyboard, and screen.
+- **Reported result:** Reconstructed typed words and proverbs from the audio spectrum and layout hint, and flagged a typo.
+- **Caveats:** Requires a user-supplied calibration/alphabet hint recording and strong proverb priors; no blind random-string trial counts. Exact Reddit handle unobserved (403).
+
+<a id="coolish-typing-video"></a>
+## 🎬 Typing inferred from keyboard video clip
+
+- **Author:** @coolish (Dec 14)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://x.com/coolish/status/2132492456851829048](https://x.com/coolish/status/2132492456851829048)
+- **Given:** Video clip of a user typing on a keyboard.
+- **Hidden:** Typed output and screen.
+- **Reported result:** Viral quote-tweet ("奇点已来，隐私已死", 2.1M views) claiming GPT-6.3 Astra inferred typed text from the clip.
+- **Caveats:** Single viral clip with no trial counts, prompt details, or audio-ablation documentation.
+- **Links & follow-ups:** [Quoted clip](https://x.com/coolish/status/2132485375662928327)
+
+<a id="thunderbeanage-invisible-phone"></a>
+## 🎬 Air-typing on an "invisible phone" (53 thumb taps)
+
+- **Author:** u/ThunderBeanage (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://www.reddit.com/r/singularity/comments/1ymltj4/astra_can_read_typing_on_an_invisible_phone/](https://www.reddit.com/r/singularity/comments/1ymltj4/astra_can_read_typing_on_an_invisible_phone/)
+- **Given:** Raw phone video of thumbs air-typing 53 taps with no physical phone or keyboard visible.
+- **Hidden:** Target text (no physical screen).
+- **Reported result:** Determined the exact typed text in 11 minutes (1 clip).
+- **Caveats:** Posted clip is a separate visualization overlay; author noted reading spelling off a screen while air-typing; 11m offline run with unclear dictionary-prior reliance.
+
+<a id="localghost-air-typing"></a>
+## 🎬 Finger typing on bare surface without keyboard
+
+- **Author:** @localghost / u/WaqarKhanHD (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://x.com/localghost/status/2133295916090261980](https://x.com/localghost/status/2133295916090261980)
+- **Given:** Video of hands/fingers typing on a bare surface with no physical keyboard or screen.
+- **Hidden:** Intended typed text.
+- **Reported result:** Claimed Astra 6.3 inferred what the user was trying to type (single clip, no trial counts).
+- **Caveats:** Top-voted Reddit skepticism (u/slacy) noted the video looks like a polished Final Cut Pro mock without showing the actual inference process.
+- **Links & follow-ups:** [Reddit discussion](https://www.reddit.com/r/singularity/comments/1ymk9fl/astra_63_can_understand_what_youre_trying_to_type/)

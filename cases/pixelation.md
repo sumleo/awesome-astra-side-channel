@@ -35,6 +35,7 @@
 - **Hidden:** Original chat text.
 - **Reported result:** Enumerated ~400k strings (<30m) to recover 「合同金额是 1000 万」; on 3 cold msgs (>40m), missed name, missed 1/3 tickers, gave up on 3rd.
 - **Caveats:** Fails when phrases are obscure or mosaic blocks merge.
+- **Links & follow-ups:** [linux.do follow-up](https://linux.do/t/topic/3370062)
 
 <a id="xiaoyu-ad-vs-gray"></a>
 ## ⚠️ Public ad copy vs. tiny gray blocks

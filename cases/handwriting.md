@@ -37,6 +37,8 @@
 | 🎬 | [Child's handwriting from pen-cap trajectory (13m)](#muma-child-13m) | 木妈 | Dec 2026 | [Original](https://www.xiaohongshu.com/explore/6b2002d6000000000901985d) |
 | ⚠️ | [Pen-barrel stripe anchor leak](#xhs-barrel-stripes) | Xiaohongshu creator | Dec 2026 | [Original](https://www.xiaohongshu.com/explore/6b215172000000001402385b) |
 | ⚠️ | [V2EX user note: Opus 5.5 vs. Astra](#idigger-v2ex-opus) | idigger | Dec 14 | [Original](https://www.v2ex.com/t/1264589) |
+| 🎬 | [Out-of-frame handwriting via 186-frame tracking code](#floydbishop-186-frames) | Floyd Bishop (@floydbishop) | Dec 16 | [Original](https://www.youtube.com/watch?v=TuoWDKsftJk) |
+| 🎬 | [Dex-Writing: pen motion to MuJoCo hand replay](#studeas-dex-writing) | Studeas (GitHub) | Dec 13 | [Original](https://github.com/Studeas/Dex-Writing) |
 
 <a id="saad-pen-ablation"></a>
 ## ⚠️ Handwriting from hand motion and pen sound
@@ -353,3 +355,25 @@
 - **Hidden:** Pen tip and written text.
 - **Reported result:** Reported Claude Opus 5.5 succeeded while GPT-6.3 Astra failed.
 - **Caveats:** Forum comment with no clip or prompt log attached.
+
+<a id="floydbishop-186-frames"></a>
+## 🎬 Out-of-frame handwriting via 186-frame tracking code
+
+- **Author:** Floyd Bishop (@floydbishop) (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://www.youtube.com/watch?v=TuoWDKsftJk](https://www.youtube.com/watch?v=TuoWDKsftJk)
+- **Given:** 6.2s video (186 frames) of hand and pen (pen cap, fingernail, knuckle) plus faint pen taps.
+- **Hidden:** Paper and written ink.
+- **Reported result:** Zero-shot visual prompting failed; after prompting Astra to write custom frame-tracking code, it reconstructed "TESTING".
+- **Caveats:** Single short uppercase word (n=1); required explicit code-execution prompting after zero-shot failure.
+
+<a id="studeas-dex-writing"></a>
+## 🎬 Dex-Writing: pen motion to MuJoCo hand replay
+
+- **Author:** Studeas (GitHub) (Dec 13)
+- **Models:** GPT-6.3 Astra
+- **Original link:** [https://github.com/Studeas/Dex-Writing](https://github.com/Studeas/Dex-Writing)
+- **Given:** Phone video of hand and upper pen motion with sound.
+- **Hidden:** Pen tip and ink trajectory.
+- **Reported result:** Open-source CLI + MuJoCo simulation built with Astra 6.3 that replays inferred strokes (42s demo).
+- **Caveats:** Single demo prototype; README recommends steady camera and visible finished writing for user clips; no accuracy benchmark.
