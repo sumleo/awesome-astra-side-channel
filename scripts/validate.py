@@ -11,6 +11,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+LOOP_IDS = ["model", "model-code", "model-app", "standalone"]
+HOW_TO = "see CONTRIBUTING.md#model-in-the-loop"
+
 
 def github_heading_slug(text: str) -> str:
     slug = text.strip().lower()
@@ -90,6 +93,28 @@ def check_showcase(data: dict, errors: list[str]) -> None:
             errors.append(f"{path.relative_to(ROOT)} is out of date: run python3 scripts/build_showcase.py")
 
 
+def check_model_loop(data: dict, errors: list[str]) -> None:
+    """Every test says whether a new recording has to go through the model."""
+    labels = data.get("model_loop_labels", [])
+    if [label.get("id") for label in labels] != LOOP_IDS:
+        errors.append(f'"model_loop_labels" must list exactly {", ".join(LOOP_IDS)}, in that order')
+    for label in labels:
+        for key in ("label", "label_zh", "meaning", "meaning_zh"):
+            if not label.get(key):
+                errors.append(f'"model_loop_labels" entry {label.get("id")} has no {key}')
+    for case in data["cases"]:
+        cid, value = case["id"], case.get("model_loop")
+        if value is None:
+            errors.append(f"case {cid}: missing model_loop; pick one of {', '.join(LOOP_IDS)} ({HOW_TO})")
+        elif value not in LOOP_IDS:
+            errors.append(f'case {cid}: unknown model_loop "{value}"; pick one of {", ".join(LOOP_IDS)} ({HOW_TO})')
+        elif value != "model" and not (case.get("model_loop_note") and case.get("model_loop_note_zh")):
+            errors.append(
+                f'case {cid}: "{value}" needs model_loop_note and model_loop_note_zh: '
+                f"one line on what code, tool or app ({HOW_TO})"
+            )
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -112,6 +137,7 @@ def main() -> int:
         if "vertexaisearch.cloud.google.com" in json.dumps(case):
             errors.append(f"Unresolved vertexaisearch URL in {cid}")
 
+    check_model_loop(data, errors)
     check_showcase(data, errors)
 
     # Check all markdown files
