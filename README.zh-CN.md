@@ -111,8 +111,8 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 | 标注 | 含义 | 条数 | 例子 |
 |---|---|---:|---|
-| 是 | 模型直接看或听这段录像/录音并给出答案,来源没有提到为得出答案而写代码或调用其他工具。 | 75 | [靠手部动作和笔尖摩擦声猜字](cases/handwriting.md#saad-pen-ablation) · [只看半截笔杆猜出 "Hello World"](cases/handwriting.md#kai-hello-world) · [猜出 "I'm better than Claude" 并重绘笔迹](cases/handwriting.md#techguyver-better-than-claude) |
-| 是,借助代码或工具 | 得出答案时,除了模型还用了代码或其他软件(如读唇模型、模拟程序、转写服务、网页搜索);没有发布可复用的工具。 | 11 | [拿自己的 52 秒播客片段做静音盲测](cases/lip-reading.md#volkov-podcast-lip) · [90 个字猜中 40 个(调用了工具)](cases/lip-reading.md#op7418-40-of-90) · [自称无声读唇 100% 准确,后撤回](cases/lip-reading.md#caleb-retraction) |
+| 是 | 模型直接看或听这段录像/录音并给出答案,来源没有提到为得出答案而写代码或调用其他工具。 | 75 | [靠手部动作和笔尖摩擦声猜字](cases/handwriting.md#saad-pen-ablation) · [手机拍打字,键盘不入镜](cases/typing.md#thereal4982-typing) · [五段视频,屏幕完全遮住猜手机密码](cases/passcode.md#intelligence-phone-pin) |
+| 是,借助代码或工具 | 得出答案时,除了模型还用了代码或其他软件(如读唇模型、模拟程序、转写服务、网页搜索);没有发布可复用的工具。 | 11 | [拿自己的 52 秒播客片段做静音盲测](cases/lip-reading.md#volkov-podcast-lip) · [看白纸上的反光猜电影](cases/reflections-and-light.md#paper-flicker-movie) · [3 分钟还原 4 位数字马赛克](cases/pixelation.md#coolfan-v2ex-mosaic) |
 | 是,经由应用 | 有人把测试做成了应用或服务,但应用仍把每段录像/录音发给模型。 | 1 | [听发动机声音诊断车辆故障](cases/sound-alone.md#atareh-car-audio) |
 | 否 | 已发布的代码或方法可以不经模型处理新的录像/录音;代码本身可能是借助模型写的。 | 3 | [从 Astra 蒸馏出的开源声学解码工具](cases/typing.md#rocketeee-decoder) · [16 条自制火车票碎纸拼图](cases/same-wave.md#chasheng-16-strips) · [Dex-Writing:笔杆动作转 MuJoCo 灵巧手复现](cases/handwriting.md#studeas-dex-writing) |
 

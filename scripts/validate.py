@@ -130,7 +130,9 @@ def check_case_pages(data: dict, errors: list[str]) -> None:
     for case in data["cases"]:
         if case.get("model_loop") not in labels:
             continue  # already reported by check_model_loop
-        file = pages[case["category"]]
+        file = pages.get(case["category"])
+        if file is None:
+            continue  # unknown category is reported elsewhere
         if file not in texts:
             texts[file] = (ROOT / file).read_text(encoding="utf-8")
         entry = re.search(rf'<a id="{re.escape(case["id"])}"></a>\n(.*?)(?=\n<a id=|\Z)', texts[file], re.S)
@@ -138,8 +140,12 @@ def check_case_pages(data: dict, errors: list[str]) -> None:
             errors.append(f"{file}: no entry for case {case['id']}")
             continue
         want = loop_line(case, labels)
-        if want not in entry.group(1).splitlines():
-            errors.append(f"{file}#{case['id']}: add this line under its **Models:** line ({HOW_TO}):\n    {want}")
+        lines = [l for l in entry.group(1).splitlines() if l.startswith("- **Model in the loop:**")]
+        if lines != [want]:
+            errors.append(
+                f"{file}#{case['id']}: the **Model in the loop:** line for this entry "
+                f"(one line, under its **Models:** line) should read ({HOW_TO}):\n    {want}"
+            )
 
 
 def check_tables(errors: list[str]) -> None:

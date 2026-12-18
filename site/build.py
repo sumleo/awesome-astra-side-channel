@@ -103,6 +103,7 @@ TEXT = {
         "a_loop": "Each test is tagged with what its source reported. The tag does not rate whether the result holds up.",
         "loop_item": "{label} ({count})",
         "loop_tag": "Model in the loop: {label}",
+        "loop_sep": ". ",
     },
     "zh": {
         "html_lang": "zh-Hans",
@@ -162,6 +163,7 @@ TEXT = {
         "a_loop": "每条测试按来源报告的做法标注。这个标注不评价结果是否可靠。",
         "loop_item": "{label}({count})",
         "loop_tag": "模型要一直参与:{label}",
+        "loop_sep": "。",
     },
 }
 
@@ -491,7 +493,7 @@ def render_page(lang, readme, data, template, version, videos):
         if loop:
             note = loc(case, "model_loop_note")
             tag = esc(t["loop_tag"].format(label=loc(loop, "label")))
-            loop_html = f'<p class="loop"><a href="#model-loop">{tag}</a>{" " + inline(note) if note else ""}</p>'
+            loop_html = f'<p class="loop"><a href="#model-loop">{tag}</a>{esc(t["loop_sep"]) + inline(note) if note else ""}</p>'
         links = [anchor(case["source_url"], esc(t["source"]))]
         video = videos.get(case["id"])
         if video:

@@ -22,7 +22,7 @@ from pathlib import Path
 from build_showcase import splice
 
 ROOT = Path(__file__).resolve().parent.parent
-EXAMPLES = 3  # linked examples per label in the "Model in the loop" table
+EXAMPLES = 3  # linked examples per label in the "Model in the loop" table, one per category
 
 TEXT = {
     "en": {
@@ -74,8 +74,15 @@ def loop_block(lang: str, data: dict) -> str:
     for label in data["model_loop_labels"]:
         mine = [c for c in data["cases"] if c["model_loop"] == label["id"]]
         mine.sort(key=lambda c: not c.get("featured"))  # stable: featured tests first
+        picked, seen = [], set()
+        for c in mine:
+            if c["category"] not in seen:
+                picked.append(c)
+                seen.add(c["category"])
+            if len(picked) == EXAMPLES:
+                break
         examples = " · ".join(
-            f'[{loc(c, "title", lang)}]({pages[c["category"]]}#{c["id"]})' for c in mine[:EXAMPLES]
+            f'[{loc(c, "title", lang)}]({pages[c["category"]]}#{c["id"]})' for c in picked
         )
         rows.append(f'| {loc(label, "label", lang)} | {loc(label, "meaning", lang)} | {len(mine)} | {examples} |')
     total = len(data["cases"])
@@ -121,6 +128,10 @@ def contributing_block(data: dict) -> str:
 def wanted() -> dict[Path, str]:
     """Each file with its generated blocks filled in from the data."""
     data = json.loads((ROOT / "data" / "cases.json").read_text(encoding="utf-8"))
+    known = {label["id"] for label in data.get("model_loop_labels", [])}
+    bad = [c["id"] for c in data["cases"] if c.get("model_loop") not in known]
+    if bad:
+        sys.exit(f"cases without a known model_loop: {', '.join(bad)}; run python3 scripts/validate.py for details")
     out = {}
     for lang, t in TEXT.items():
         path = ROOT / t["file"]
