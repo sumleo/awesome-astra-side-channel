@@ -111,8 +111,8 @@ Does each new recording have to go through the model? Each test is tagged with w
 
 | Label | What it means | Tests | Examples |
 |---|---|---:|---|
-| Yes | The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools. | 74 | [Handwriting from hand motion and pen sound](cases/handwriting.md#saad-pen-ablation) · ["Hello World" from upper pen barrel](cases/handwriting.md#kai-hello-world) · ["I'm better than Claude" + redrawn strokes](cases/handwriting.md#techguyver-better-than-claude) |
-| Yes, with code | The model wrote or ran code, or called other software (lip-reading models, simulations, web search), to reach the answer. The code was made for this one recording and was not published as a tool. | 12 | [Blind test on own 52s podcast clip](cases/lip-reading.md#volkov-podcast-lip) · [40 of 90 Chinese characters (with tools)](cases/lip-reading.md#op7418-40-of-90) · [100% silent lip-reading claim, retracted](cases/lip-reading.md#caleb-retraction) |
+| Yes | The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools used to reach it. | 75 | [Handwriting from hand motion and pen sound](cases/handwriting.md#saad-pen-ablation) · ["Hello World" from upper pen barrel](cases/handwriting.md#kai-hello-world) · ["I'm better than Claude" + redrawn strokes](cases/handwriting.md#techguyver-better-than-claude) |
+| Yes, with code or tools | Code or other software (lip-reading models, simulations, transcription services, web search) was used alongside the model to reach the answer. Nothing reusable was published. | 11 | [Blind test on own 52s podcast clip](cases/lip-reading.md#volkov-podcast-lip) · [40 of 90 Chinese characters (with tools)](cases/lip-reading.md#op7418-40-of-90) · [100% silent lip-reading claim, retracted](cases/lip-reading.md#caleb-retraction) |
 | Yes, via an app | Someone turned the test into an app or service, but the app still sends every recording to the model. | 1 | [Car faults from engine audio](cases/sound-alone.md#atareh-car-audio) |
 | No | Published code or a method handles a new recording without the model. The model may have helped write it. | 3 | [Open-source acoustic decoder distilled from Astra](cases/typing.md#rocketeee-decoder) · [16-strip homemade train ticket](cases/same-wave.md#chasheng-16-strips) · [Dex-Writing: pen motion to MuJoCo hand replay](cases/handwriting.md#studeas-dex-writing) |
 
@@ -182,11 +182,11 @@ Raw model hits ~8% blind; rises to ~72% only by calling open-source lip-reading 
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
-| [Blind test on own 52s podcast clip](https://www.tokenpost.com/news/technology/76517) · [notes](cases/lip-reading.md#volkov-podcast-lip) | 52s muted clip (184 words) | 8.2% bare model → 71.7% with 4 OSS tools | Yes, with code |
-| [40 of 90 Chinese characters (with tools)](https://x.com/op7418/status/2132015279509328183) · [notes](cases/lip-reading.md#op7418-40-of-90) | Muted clip + tools | 40/90 chars (~44%) with external lip tools | Yes, with code |
+| [Blind test on own 52s podcast clip](https://www.tokenpost.com/news/technology/76517) · [notes](cases/lip-reading.md#volkov-podcast-lip) | 52s muted clip (184 words) | 8.2% bare model → 71.7% with 4 OSS tools | Yes, with code or tools |
+| [40 of 90 Chinese characters (with tools)](https://x.com/op7418/status/2132015279509328183) · [notes](cases/lip-reading.md#op7418-40-of-90) | Muted clip + tools | 40/90 chars (~44%) with external lip tools | Yes, with code or tools |
 | [Pacers courtside couple](https://x.com/alexmichael/status/2132910727107080670) · [notes](cases/lip-reading.md#pacers-couple) | Silent viral clip | Dialogue already published in press | Yes |
 | [LeBron 2024 courtside clip](https://x.com/thekriskay/status/2132498722500083835) · [notes](cases/lip-reading.md#kriskay-lebron) | 2024 viral clip | Already transcribed in 2024; failed blind | Yes |
-| [100% silent lip-reading claim, retracted](https://x.com/calebfoundry/status/2132211633027961219) · [notes](cases/lip-reading.md#caleb-retraction) | Claimed silent clip | Retracted: separate transcription tool used | Yes, with code |
+| [100% silent lip-reading claim, retracted](https://x.com/calebfoundry/status/2132211633027961219) · [notes](cases/lip-reading.md#caleb-retraction) | Claimed silent clip | Retracted: separate transcription tool used | Yes, with code or tools |
 | [Chinese dialect movie scenes (muted)](https://www.bilibili.com/video/BV1zjUuzAE9D/) · [notes](cases/lip-reading.md#chinese-dialect-lip) | Muted movie scenes | Hit on famous scenes (memorization caveat) | Yes |
 
 + 3 more cases in [cases/lip-reading.md](cases/lip-reading.md).
@@ -198,7 +198,7 @@ Coarse screen light through paper named a film and a YouTube video; eye-reflecti
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
-| [Film identified from light on white paper](https://www.bilibili.com/video/BV1tcUuz5Emt/) · [notes](cases/reflections-and-light.md#paper-flicker-movie) | 36s flicker + Top 250 list | Named movie from 250-film shortlist | Yes, with code |
+| [Film identified from light on white paper](https://www.bilibili.com/video/BV1tcUuz5Emt/) · [notes](cases/reflections-and-light.md#paper-flicker-movie) | 36s flicker + Top 250 list | Named movie from 250-film shortlist | Yes, with code or tools |
 | [Text from an eye reflection](https://x.com/DoctorYev/status/2132540568379220366) · [notes](cases/reflections-and-light.md#doctoryev-eye-reflection) | Close-up eye reflection | 3–11% simulated guesses; replication read 0 chars | Yes |
 | [Webcam covered with white paper](https://x.com/trackoor/status/2132669826766414203) · [notes](cases/reflections-and-light.md#trackoor-paper-webcam) | Paper-covered webcam | 2×2 grid + named YouTube video in 78s | Yes |
 
@@ -209,9 +209,9 @@ Re-pixelates font candidates to brute-force short numbers or public text; fails 
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
-| [4-digit mosaic reversed in 3 minutes](https://www.v2ex.com/t/1264816) · [notes](cases/pixelation.md#coolfan-v2ex-mosaic) | Mosaic + anchor "4" | Recovered 4 digits in ~3m (10k search space) | Yes, with code |
-| [WeChat mosaic: 400k brute-force vs. cold chats](https://www.theblockbeats.info/flash/383098) · [notes](cases/pixelation.md#shougongchuan-wechat-400k) | Pixelated WeChat UI | Hit 5-msg set; failed parts of 3 cold messages | Yes, with code |
-| [Public ad copy vs. tiny gray blocks](https://www.bilibili.com/video/BV1NTUuzgEcF/) · [notes](cases/pixelation.md#xiaoyu-ad-vs-gray) | 2 blurred images | Refused gray bar; matched 24-char public copy | Yes, with code |
+| [4-digit mosaic reversed in 3 minutes](https://www.v2ex.com/t/1264816) · [notes](cases/pixelation.md#coolfan-v2ex-mosaic) | Mosaic + anchor "4" | Recovered 4 digits in ~3m (10k search space) | Yes, with code or tools |
+| [WeChat mosaic: 400k brute-force vs. cold chats](https://www.theblockbeats.info/flash/383098) · [notes](cases/pixelation.md#shougongchuan-wechat-400k) | Pixelated WeChat UI | Hit 5-msg set; failed parts of 3 cold messages | Yes, with code or tools |
+| [Public ad copy vs. tiny gray blocks](https://www.bilibili.com/video/BV1NTUuzgEcF/) · [notes](cases/pixelation.md#xiaoyu-ad-vs-gray) | 2 blurred images | Refused gray bar; matched 24-char public copy | Yes |
 | [Pixelated WeChat chat: missed 7 of 30 lines](https://www.bilibili.com/video/BV1juUGzvEvh/) · [notes](cases/pixelation.md#ajiang-wechat-30-lines) | 30-line mosaic chat | Hit VibeBar; missed 7/30 lines | Yes |
 
 <a id="sound-alone"></a>
@@ -221,7 +221,7 @@ Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guess
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
-| [A die under a cup (1 hit vs. 5 misses)](https://x.com/weiyux2021/status/2132494564850282712) · [notes](cases/sound-alone.md#dice-under-cup) | Cup shake video/audio | Original hit; TVBS, Phoenix, 90k-sim & others missed | Yes, with code |
+| [A die under a cup (1 hit vs. 5 misses)](https://x.com/weiyux2021/status/2132494564850282712) · [notes](cases/sound-alone.md#dice-under-cup) | Cup shake video/audio | Original hit; TVBS, Phoenix, 90k-sim & others missed | Yes, with code or tools |
 | [Water volume from pouring sound](https://www.bilibili.com/video/BV1cWUwzLEv5/) · [notes](cases/sound-alone.md#compass-water-volume) | Pouring audio | Estimated 200 & 240 mL vs. ~200 & 250 mL | Yes |
 | [Hot water pouring sound test](https://www.bilibili.com/video/BV1E7UTzREje/) · [notes](cases/sound-alone.md#quanquan-hot-water) | Pouring audio | Single clip claiming hot-water detection | Yes |
 | [Scene rebuilt in code from 56s of sound](https://x.com/lawery_rolin/status/2131565952256930149) · [notes](cases/sound-alone.md#lawery-56s-scene) | 56s audio only | Side-by-side code scene (no scoring) | Yes |

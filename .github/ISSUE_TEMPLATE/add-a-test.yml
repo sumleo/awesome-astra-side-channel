@@ -46,7 +46,7 @@ body:
       description: Pick what the source shows; this does not rate whether the result holds up. See https://github.com/sumleo/awesome-astra-side-channel/blob/main/CONTRIBUTING.md#model-in-the-loop 按来源写的情况选,不评价结果是否可靠。
       options:
         - "Yes: the model looked at or listened to it and answered / 是:模型直接看或听后给出答案"
-        - "Yes, with code: the model wrote or ran code or other tools for it / 是,另写代码:模型为它写了或运行了代码或其他工具"
+        - "Yes, with code or tools: code or other software was used alongside the model / 是,借助代码或工具:除了模型还用了代码或其他软件"
         - "Yes, via an app: an app or service sends it to the model / 是,经由应用:应用或服务把它发给模型"
         - "No: published code or a method works without the model / 否:已发布的代码或方法不需要模型"
         - "Not sure / 不确定"

@@ -77,7 +77,7 @@
 
 - **Author:** u/alannnnC (Dec 16)
 - **Models:** GPT-6.3 Astra / Codex
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Codex wrote and ran FFmpeg and Python waveform scripts for this clip.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Codex wrote and ran FFmpeg and Python waveform scripts for this clip.
 - **Original link:** [https://www.reddit.com/r/ChatGPT/comments/1ymkkq1/i_gave_codex_a_25second_video_of_me_shuffling/](https://www.reddit.com/r/ChatGPT/comments/1ymkkq1/i_gave_codex_a_25second_video_of_me_shuffling/)
 - **Given:** 25s video + audio of inserting Queen of Clubs and riffle-shuffling, analyzed via FFmpeg + Python packet/waveform scripts.
 - **Hidden:** Final position of the Queen of Clubs.

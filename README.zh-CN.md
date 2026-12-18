@@ -111,8 +111,8 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 | 标注 | 含义 | 条数 | 例子 |
 |---|---|---:|---|
-| 是 | 模型直接看或听这段录像/录音并给出答案,来源没有提到写代码或调用其他工具。 | 74 | [靠手部动作和笔尖摩擦声猜字](cases/handwriting.md#saad-pen-ablation) · [只看半截笔杆猜出 "Hello World"](cases/handwriting.md#kai-hello-world) · [猜出 "I'm better than Claude" 并重绘笔迹](cases/handwriting.md#techguyver-better-than-claude) |
-| 是,另写代码 | 模型为得出答案写了或运行了代码,或调用了其他软件(如读唇模型、模拟程序、网页搜索);这些代码只为这一段录像/录音而写,没有作为工具发布。 | 12 | [拿自己的 52 秒播客片段做静音盲测](cases/lip-reading.md#volkov-podcast-lip) · [90 个字猜中 40 个(调用了工具)](cases/lip-reading.md#op7418-40-of-90) · [自称无声读唇 100% 准确,后撤回](cases/lip-reading.md#caleb-retraction) |
+| 是 | 模型直接看或听这段录像/录音并给出答案,来源没有提到为得出答案而写代码或调用其他工具。 | 75 | [靠手部动作和笔尖摩擦声猜字](cases/handwriting.md#saad-pen-ablation) · [只看半截笔杆猜出 "Hello World"](cases/handwriting.md#kai-hello-world) · [猜出 "I'm better than Claude" 并重绘笔迹](cases/handwriting.md#techguyver-better-than-claude) |
+| 是,借助代码或工具 | 得出答案时,除了模型还用了代码或其他软件(如读唇模型、模拟程序、转写服务、网页搜索);没有发布可复用的工具。 | 11 | [拿自己的 52 秒播客片段做静音盲测](cases/lip-reading.md#volkov-podcast-lip) · [90 个字猜中 40 个(调用了工具)](cases/lip-reading.md#op7418-40-of-90) · [自称无声读唇 100% 准确,后撤回](cases/lip-reading.md#caleb-retraction) |
 | 是,经由应用 | 有人把测试做成了应用或服务,但应用仍把每段录像/录音发给模型。 | 1 | [听发动机声音诊断车辆故障](cases/sound-alone.md#atareh-car-audio) |
 | 否 | 已发布的代码或方法可以不经模型处理新的录像/录音;代码本身可能是借助模型写的。 | 3 | [从 Astra 蒸馏出的开源声学解码工具](cases/typing.md#rocketeee-decoder) · [16 条自制火车票碎纸拼图](cases/same-wave.md#chasheng-16-strips) · [Dex-Writing:笔杆动作转 MuJoCo 灵巧手复现](cases/handwriting.md#studeas-dex-writing) |
 
@@ -182,11 +182,11 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 | 测试 | 输入 | 结果与局限 | [模型要一直参与](#model-loop) |
 |---|---|---|---|
-| [拿自己的 52 秒播客片段做静音盲测](https://www.tokenpost.com/news/technology/76517) · [详情](cases/lip-reading.md#volkov-podcast-lip) | 52 秒静音视频(184 词) | 纯模型 8.2% → 调 4 个开源模型后 71.7% | 是,另写代码 |
-| [90 个字猜中 40 个(调用了工具)](https://x.com/op7418/status/2132015279509328183) · [详情](cases/lip-reading.md#op7418-40-of-90) | 静音视频 + 工具 | 90 字对 40 字,调用了外部工具 | 是,另写代码 |
+| [拿自己的 52 秒播客片段做静音盲测](https://www.tokenpost.com/news/technology/76517) · [详情](cases/lip-reading.md#volkov-podcast-lip) | 52 秒静音视频(184 词) | 纯模型 8.2% → 调 4 个开源模型后 71.7% | 是,借助代码或工具 |
+| [90 个字猜中 40 个(调用了工具)](https://x.com/op7418/status/2132015279509328183) · [详情](cases/lip-reading.md#op7418-40-of-90) | 静音视频 + 工具 | 90 字对 40 字,调用了外部工具 | 是,借助代码或工具 |
 | [步行者队场边情侣读唇](https://x.com/alexmichael/status/2132910727107080670) · [详情](cases/lip-reading.md#pacers-couple) | 热门无声片段 | 对话早已见报,无法排除记忆泄露 | 是 |
 | [2024 年詹姆斯场边视频读唇](https://x.com/thekriskay/status/2132498722500083835) · [详情](cases/lip-reading.md#kriskay-lebron) | 2024 年旧热门片 | 2024 年已公开解读;盲测失效 | 是 |
-| [自称无声读唇 100% 准确,后撤回](https://x.com/calebfoundry/status/2132211633027961219) · [详情](cases/lip-reading.md#caleb-retraction) | 自称静音片段 | 已澄清:实为外部语音转录服务生成 | 是,另写代码 |
+| [自称无声读唇 100% 准确,后撤回](https://x.com/calebfoundry/status/2132211633027961219) · [详情](cases/lip-reading.md#caleb-retraction) | 自称静音片段 | 已澄清:实为外部语音转录服务生成 | 是,借助代码或工具 |
 | [静音电影片段的中文方言读唇](https://www.bilibili.com/video/BV1zjUuzAE9D/) · [详情](cases/lip-reading.md#chinese-dialect-lip) | 静音电影名场面 | 名场面命中(存在记忆先验) | 是 |
 
 + 另有 3 条同类测试与补充记录见 [cases/lip-reading.md](cases/lip-reading.md)。
@@ -198,7 +198,7 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 | 测试 | 输入 | 结果与局限 | [模型要一直参与](#model-loop) |
 |---|---|---|---|
-| [看白纸上的反光猜电影](https://www.bilibili.com/video/BV1tcUuz5Emt/) · [详情](cases/reflections-and-light.md#paper-flicker-movie) | 36 秒白纸光影 + 片单 | 从 250 部候选片单中猜中电影 | 是,另写代码 |
+| [看白纸上的反光猜电影](https://www.bilibili.com/video/BV1tcUuz5Emt/) · [详情](cases/reflections-and-light.md#paper-flicker-movie) | 36 秒白纸光影 + 片单 | 从 250 部候选片单中猜中电影 | 是,借助代码或工具 |
 | [从眼球反光读屏幕文字](https://x.com/DoctorYev/status/2132540568379220366) · [详情](cases/reflections-and-light.md#doctoryev-eye-reflection) | 近距离眼球反光 | 仅 3–11% 模拟猜测;他人复现 0 字符命中 | 是 |
 | [白纸挡住摄像头还原屏幕](https://x.com/trackoor/status/2132669826766414203) · [详情](cases/reflections-and-light.md#trackoor-paper-webcam) | 白纸遮挡摄像头 | 还原 2×2 网格并在 78 秒认出视频 | 是 |
 
@@ -209,9 +209,9 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 | 测试 | 输入 | 结果与局限 | [模型要一直参与](#model-loop) |
 |---|---|---|---|
-| [3 分钟还原 4 位数字马赛克](https://www.v2ex.com/t/1264816) · [详情](cases/pixelation.md#coolfan-v2ex-mosaic) | 马赛克 + 同字体 "4" | 约 3 分钟还原 4 位数(1 万种组合) | 是,另写代码 |
-| [微信马赛克:穷举 40 万次 vs. 冷门消息](https://www.theblockbeats.info/flash/383098) · [详情](cases/pixelation.md#shougongchuan-wechat-400k) | 微信打码截图 | 常用对话还原成功;冷门消息多次漏猜或放弃 | 是,另写代码 |
-| [公开宣传文案 vs. 一小排灰格子](https://www.bilibili.com/video/BV1NTUuzgEcF/) · [详情](cases/pixelation.md#xiaoyu-ad-vs-gray) | 两张打码图 | 灰格子拒答;公开文案还原 24 字 | 是,另写代码 |
+| [3 分钟还原 4 位数字马赛克](https://www.v2ex.com/t/1264816) · [详情](cases/pixelation.md#coolfan-v2ex-mosaic) | 马赛克 + 同字体 "4" | 约 3 分钟还原 4 位数(1 万种组合) | 是,借助代码或工具 |
+| [微信马赛克:穷举 40 万次 vs. 冷门消息](https://www.theblockbeats.info/flash/383098) · [详情](cases/pixelation.md#shougongchuan-wechat-400k) | 微信打码截图 | 常用对话还原成功;冷门消息多次漏猜或放弃 | 是,借助代码或工具 |
+| [公开宣传文案 vs. 一小排灰格子](https://www.bilibili.com/video/BV1NTUuzgEcF/) · [详情](cases/pixelation.md#xiaoyu-ad-vs-gray) | 两张打码图 | 灰格子拒答;公开文案还原 24 字 | 是 |
 | [微信打码截图:30 行漏了 7 行](https://www.bilibili.com/video/BV1juUGzvEvh/) · [详情](cases/pixelation.md#ajiang-wechat-30-lines) | 30 行打码聊天图 | 猜中 VibeBar;30 行漏 7 行 | 是 |
 
 <a id="sound-alone"></a>
@@ -221,7 +221,7 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 | 测试 | 输入 | 结果与局限 | [模型要一直参与](#model-loop) |
 |---|---|---|---|
-| [听声猜骰盅点数(1 次命中 vs. 多方翻车)](https://x.com/weiyux2021/status/2132494564850282712) · [详情](cases/sound-alone.md#dice-under-cup) | 摇骰盅音视频 | 原片猜中;TVBS、凰家、9 万次模拟等多方翻车 | 是,另写代码 |
+| [听声猜骰盅点数(1 次命中 vs. 多方翻车)](https://x.com/weiyux2021/status/2132494564850282712) · [详情](cases/sound-alone.md#dice-under-cup) | 摇骰盅音视频 | 原片猜中;TVBS、凰家、9 万次模拟等多方翻车 | 是,借助代码或工具 |
 | [听倒水声判断水量](https://www.bilibili.com/video/BV1cWUwzLEv5/) · [详情](cases/sound-alone.md#compass-water-volume) | 倒水录音 | 估 200 与 240 mL(实际约 200 与 250 mL) | 是 |
 | [听声辨热水](https://www.bilibili.com/video/BV1E7UTzREje/) · [详情](cases/sound-alone.md#quanquan-hot-water) | 倒水录音 | 单条视频测倒水声辨冷热 | 是 |
 | [用 56 秒纯声音写代码重建场景](https://x.com/lawery_rolin/status/2131565952256930149) · [详情](cases/sound-alone.md#lawery-56s-scene) | 56 秒纯声音 | 生成对比动画(未评分) | 是 |

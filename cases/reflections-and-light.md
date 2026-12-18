@@ -25,7 +25,7 @@
 
 - **Author:** 子时以后 (Dec 15)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Used code, web search and a Douban Top 250 shortlist to match the flicker.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Used code, web search and a Douban Top 250 shortlist to match the flicker.
 - **Original link:** [https://www.bilibili.com/video/BV1tcUuz5Emt/](https://www.bilibili.com/video/BV1tcUuz5Emt/)
 - **Given:** 36s muted flicker on paper, web search, code, Douban Top 250 shortlist.
 - **Hidden:** Screen and audio.

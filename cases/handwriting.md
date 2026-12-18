@@ -396,7 +396,7 @@
 
 - **Author:** Floyd Bishop (@floydbishop) (Dec 16)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). After zero-shot prompting failed, Astra wrote frame-tracking code for this clip.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). After zero-shot prompting failed, Astra wrote frame-tracking code for this clip.
 - **Original link:** [https://www.youtube.com/watch?v=TuoWDKsftJk](https://www.youtube.com/watch?v=TuoWDKsftJk)
 - **Given:** 6.2s video (186 frames) of hand and pen (pen cap, fingernail, knuckle) plus faint pen taps.
 - **Hidden:** Paper and written ink.

@@ -26,7 +26,7 @@
 
 - **Author:** coolfan (V2EX) (Dec 15)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Matched candidate numbers from 0000–9999 against the mosaic, calibrated on the unblurred 4; a commenter replicated it.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Brute-forced it: pixelated every number from 0000 to 9999 and compared the blocks, calibrated on the unblurred 4.
 - **Original link:** [https://www.v2ex.com/t/1264816](https://www.v2ex.com/t/1264816)
 - **Given:** Mosaic screenshot + unblurred digit "4" in the same font.
 - **Hidden:** 4-digit number.
@@ -38,7 +38,7 @@
 
 - **Author:** 手工川 (Dec 16)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Enumerated about 400,000 candidate strings and compared them with the mosaic.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Enumerated about 400,000 candidate strings and compared them with the mosaic.
 - **Original link:** [https://www.theblockbeats.info/flash/383098](https://www.theblockbeats.info/flash/383098)
 - **Given:** Pixelated WeChat screenshots (5 common msgs, then 3 obscure msgs).
 - **Hidden:** Original chat text.
@@ -51,7 +51,7 @@
 
 - **Author:** 小雨AI验货局 (Dec 15)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Calibrated the block size from the visible 「免」, then matched the public promo copy.
+- **Model in the loop:** [Yes](../README.md#model-loop).
 - **Original link:** [https://www.bilibili.com/video/BV1NTUuzgEcF/](https://www.bilibili.com/video/BV1NTUuzgEcF/)
 - **Given:** Two pixelated images (small gray bar; X Premium promo with 「免」 visible).
 - **Hidden:** Blurred text.

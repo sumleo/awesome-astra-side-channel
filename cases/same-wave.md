@@ -132,7 +132,7 @@
 
 - **Author:** u/dazzaondmic / u/Dull_Flatworm777 (Dec 14)
 - **Models:** GPT-6.3 Astra, GPT-6.2 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Identified the puzzle box by cross-referencing online images.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Identified the puzzle box by cross-referencing online images.
 - **Original link:** [https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/](https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/)
 - **Given:** Photos of scattered jigsaw puzzle pieces plus web search.
 - **Hidden:** Finished puzzle box image.

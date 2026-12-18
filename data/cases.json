@@ -97,15 +97,15 @@
       "id": "model",
       "label": "Yes",
       "label_zh": "是",
-      "meaning": "The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools.",
-      "meaning_zh": "模型直接看或听这段录像/录音并给出答案,来源没有提到写代码或调用其他工具。"
+      "meaning": "The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools used to reach it.",
+      "meaning_zh": "模型直接看或听这段录像/录音并给出答案,来源没有提到为得出答案而写代码或调用其他工具。"
     },
     {
       "id": "model-code",
-      "label": "Yes, with code",
-      "label_zh": "是,另写代码",
-      "meaning": "The model wrote or ran code, or called other software (lip-reading models, simulations, web search), to reach the answer. The code was made for this one recording and was not published as a tool.",
-      "meaning_zh": "模型为得出答案写了或运行了代码,或调用了其他软件(如读唇模型、模拟程序、网页搜索);这些代码只为这一段录像/录音而写,没有作为工具发布。"
+      "label": "Yes, with code or tools",
+      "label_zh": "是,借助代码或工具",
+      "meaning": "Code or other software (lip-reading models, simulations, transcription services, web search) was used alongside the model to reach the answer. Nothing reusable was published.",
+      "meaning_zh": "得出答案时,除了模型还用了代码或其他软件(如读唇模型、模拟程序、转写服务、网页搜索);没有发布可复用的工具。"
     },
     {
       "id": "model-app",
@@ -1780,8 +1780,8 @@
       "date_zh": "12 月 15 日",
       "models": ["GPT-6.3 Astra"],
       "model_loop": "model-code",
-      "model_loop_note": "Matched candidate numbers from 0000–9999 against the mosaic, calibrated on the unblurred 4; a commenter replicated it.",
-      "model_loop_note_zh": "把 0000–9999 的候选数字与马赛克比对,以未打码的 4 校准;有评论者复现了结果。",
+      "model_loop_note": "Brute-forced it: pixelated every number from 0000 to 9999 and compared the blocks, calibrated on the unblurred 4.",
+      "model_loop_note_zh": "穷举:把 0000–9999 全部模拟打码后逐块比对,以未打码的 4 校准。",
       "source_url": "https://www.v2ex.com/t/1264816",
       "given": "Mosaic screenshot + unblurred digit \"4\" in the same font.",
       "given_zh": "打码截图 + 图中未打码的同字体数字 \"4\"。",
@@ -1837,9 +1837,7 @@
       "date": "Dec 15",
       "date_zh": "12 月 15 日",
       "models": ["GPT-6.3 Astra"],
-      "model_loop": "model-code",
-      "model_loop_note": "Calibrated the block size from the visible 「免」, then matched the public promo copy.",
-      "model_loop_note_zh": "以露出的「免」校准色块大小,再比对公开的推广文案。",
+      "model_loop": "model",
       "source_url": "https://www.bilibili.com/video/BV1NTUuzgEcF/",
       "given": "Two pixelated images (small gray bar; X Premium promo with 「免」 visible).",
       "given_zh": "两张打码图(一排灰格子;露出一个「免」字的 X 宣传文案)。",

@@ -23,12 +23,14 @@ Failed runs, misses, and corrections are as welcome as hits. Tests on other mode
 
 Every test answers one question: **does each new recording have to go through the model?** Pick what the source shows. The label does not rate whether the result holds up.
 
+"The model" means the model the test was about (usually GPT-6.3 Astra).
+
 <!-- model-loop:start (written by scripts/build_tables.py, do not edit by hand) -->
 
 | `model_loop` | Shown as | What it means |
 |---|---|---|
-| `model` | Yes / 是 | The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools. |
-| `model-code` | Yes, with code / 是,另写代码 | The model wrote or ran code, or called other software (lip-reading models, simulations, web search), to reach the answer. The code was made for this one recording and was not published as a tool. |
+| `model` | Yes / 是 | The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools used to reach it. |
+| `model-code` | Yes, with code or tools / 是,借助代码或工具 | Code or other software (lip-reading models, simulations, transcription services, web search) was used alongside the model to reach the answer. Nothing reusable was published. |
 | `model-app` | Yes, via an app / 是,经由应用 | Someone turned the test into an app or service, but the app still sends every recording to the model. |
 | `standalone` | No / 否 | Published code or a method handles a new recording without the model. The model may have helped write it. |
 
@@ -36,9 +38,9 @@ Every test answers one question: **does each new recording have to go through th
 
 To choose, ask these in order and stop at the first yes:
 
-1. Is there published code or a method that works on a new recording without the model? Use `standalone`.
+1. Does the source itself publish or show code or a method that works on a new recording without the model? Use `standalone`.
 2. Is it an app or service that sends each recording to the model? Use `model-app`.
-3. Did the model write or run code, or call other software (other models, simulations, web search), to get the answer? Use `model-code`.
+3. Was code or other software (lip-reading models, simulations, transcription services, web search) used alongside the model to get the answer? Use `model-code`.
 4. Otherwise, use `model`.
 
 Edge cases:

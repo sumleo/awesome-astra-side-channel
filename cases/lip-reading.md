@@ -31,7 +31,7 @@
 
 - **Author:** Alex Volkov (ThursdAI) (Dec 16)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Ran four open-source lip-reading models and combined their output; 8.2% without tools.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Ran four open-source lip-reading models and combined their output; 8.2% without tools.
 - **Original link:** [https://www.tokenpost.com/news/technology/76517](https://www.tokenpost.com/news/technology/76517)
 - **Given:** 52s silent clip (184 words) with audio stripped.
 - **Hidden:** Spoken audio.
@@ -44,7 +44,7 @@
 
 - **Author:** 歸藏 (@op7418) (Dec 13)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Used external lip-reading tools.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Used external lip-reading tools.
 - **Original link:** [https://x.com/op7418/status/2132015279509328183](https://x.com/op7418/status/2132015279509328183)
 - **Given:** Muted speaking clip with tool access.
 - **Hidden:** Spoken words.
@@ -81,7 +81,7 @@
 
 - **Author:** Caleb Eom (@calebfoundry) (Dec 13–14)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). A separate transcription service produced the text; Astra only edited it.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). A separate transcription service produced the text; Astra only edited it.
 - **Original link:** [https://x.com/calebfoundry/status/2132211633027961219](https://x.com/calebfoundry/status/2132211633027961219)
 - **Given:** Clip presented as silent lip reading.
 - **Hidden:** Audio.

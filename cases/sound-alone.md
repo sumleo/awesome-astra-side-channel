@@ -33,7 +33,7 @@
 
 - **Author:** @weiyux2021 & others (Dec 14–16)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Several runs used dice-physics simulations (1,800 to 90,000 sims).
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Several runs used dice-physics simulations (1,800 to 90,000 sims).
 - **Original link:** [https://x.com/weiyux2021/status/2132494564850282712](https://x.com/weiyux2021/status/2132494564850282712)
 - **Given:** Audio/video of shaking a die inside an opaque cup.
 - **Hidden:** Final die face inside cup.
@@ -144,7 +144,7 @@
 
 - **Author:** @amjustadam (Dec 13)
 - **Models:** GPT-6.3 Astra
-- **Model in the loop:** [Yes, with code](../README.md#model-loop). Used public flight-tracking records for the given timestamp.
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Used public flight-tracking records for the given timestamp.
 - **Original link:** [https://x.com/amjustadam/status/2132215296987398301](https://x.com/amjustadam/status/2132215296987398301)
 - **Given:** 50s of aircraft audio from a public dataset plus the exact recording timestamp.
 - **Hidden:** Recording location.
