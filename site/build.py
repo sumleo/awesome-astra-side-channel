@@ -13,6 +13,7 @@ Nothing on the page is typed in twice. Content comes from:
                     scripts/fetch_media.py; the page plays it from there
   README.md and     the headline, the intro paragraph, the contributing
   README.zh-CN.md   rules and the license line
+  assets/reel.mp4   the reel the READMEs link to, published as it is
 
 To change what the page says, edit those files. This script only adds
 the page furniture (labels, the explainer) kept in TEXT below, and it
@@ -637,6 +638,12 @@ def main():
             if not source.exists():
                 sys.exit(f"assets/demos/{source.name} is missing: run python3 scripts/render_demos.py")
             shutil.copy2(source, OUT / "assets" / "demos" / source.name)
+    # The reel: the READMEs show assets/reel.gif and link here for the
+    # version with sound, because GitHub will not play a video kept in a repo.
+    reel = ROOT / "assets" / "reel.mp4"
+    if not reel.exists():
+        sys.exit("assets/reel.mp4 is missing: the READMEs link to it on the site.")
+    shutil.copy2(reel, OUT / "assets" / reel.name)
 
     digest = hashlib.sha256()
     for name in ("style.css", "watch.css", "app.js", "watch.js"):

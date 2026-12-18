@@ -8,6 +8,11 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 ## 直接看测试
 
+<p align="center">
+<a href="https://sumleo.github.io/awesome-astra-side-channel/assets/reel.mp4"><img src="assets/reel.gif" width="100%" alt="19 秒的混剪,画面都来自原视频。镜头只拍到半支笔,GPT-6.3 Astra 写出了 &quot;Hello World&quot;。接着是:手机背面,猜出密码;键盘声,猜出打的字;白纸盖住的摄像头,猜出屏幕上在放的视频;碎纸机碎掉的文件,拼了回去。最后是一面视频墙,上面写着 &quot;90 tests&quot;。"></a><br>
+<sub>19 秒看五个测试,画面都剪自原视频。<a href="https://sumleo.github.io/awesome-astra-side-channel/assets/reel.mp4">看带声音的版本</a>。</sub>
+</p>
+
 <!-- showcase:start (written by scripts/build_showcase.py, do not edit by hand) -->
 
 **原视频。** 点封面跳到原帖看视频。在[网页版](https://sumleo.github.io/awesome-astra-side-channel/#watch)里,90 条测试中有 51 条可以直接播放。

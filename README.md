@@ -8,6 +8,11 @@ GPT-6.3 Astra came out on December 11, 2026 and takes video and audio as native 
 
 ## Watch the tests
 
+<p align="center">
+<a href="https://sumleo.github.io/awesome-astra-side-channel/assets/reel.mp4"><img src="assets/reel.gif" width="100%" alt="A 19-second reel cut from the original videos. The camera sees half a pen and GPT-6.3 Astra writes &quot;Hello World&quot;. Then: the back of a phone, the passcode; the sound of typing, the text; a webcam under paper, the video playing; a shredded document, put back together. It ends on a wall of clips under the words &quot;90 tests&quot;."></a><br>
+<sub>Five of the tests in 19 seconds, cut from the original videos. <a href="https://sumleo.github.io/awesome-astra-side-channel/assets/reel.mp4">Watch it with sound</a>.</sub>
+</p>
+
 <!-- showcase:start (written by scripts/build_showcase.py, do not edit by hand) -->
 
 **Original videos.** Each cover opens the video where it was first posted. On the [website](https://sumleo.github.io/awesome-astra-side-channel/#watch), 51 of the 90 tests play in place.

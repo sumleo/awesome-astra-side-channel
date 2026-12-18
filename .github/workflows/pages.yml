@@ -1,6 +1,6 @@
-# Builds the website from data/, the two READMEs and the illustrations in
-# assets/demos/, and publishes it to GitHub Pages. Edit those files and the
-# page follows on the next push.
+# Builds the website from data/, the two READMEs, the illustrations in
+# assets/demos/ and the reel, and publishes it to GitHub Pages. Edit those
+# files and the page follows on the next push.
 # On pull requests it only checks that the site still builds.
 name: Publish website
 
@@ -10,6 +10,7 @@ on:
     paths:
       - data/**
       - assets/demos/**
+      - assets/reel.mp4
       - README.md
       - README.zh-CN.md
       - site/**
@@ -18,6 +19,7 @@ on:
     paths:
       - data/**
       - assets/demos/**
+      - assets/reel.mp4
       - README.md
       - README.zh-CN.md
       - site/**
