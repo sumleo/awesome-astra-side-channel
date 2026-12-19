@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Keyboard or screen  
-> **Summary:** Needs key audio plus language priors; collapses on random characters or unfamiliar keyboards.
+> **Summary:** Needs key audio plus language priors; collapses on random characters or unfamiliar keyboards. One streamer's visible typing became training data for the hidden part.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -31,6 +31,7 @@
 | [Typing inferred from keyboard video clip](#coolish-typing-video) | @coolish | Dec 14 | [Original](https://x.com/coolish/status/2132492456851829048) |
 | [Air-typing on an "invisible phone" (53 thumb taps)](#thunderbeanage-invisible-phone) | u/ThunderBeanage | Dec 16 | [Original](https://www.reddit.com/r/singularity/comments/1ymltj4/astra_can_read_typing_on_an_invisible_phone/) |
 | [Finger typing on bare surface without keyboard](#localghost-air-typing) | @localghost / u/WaqarKhanHD | Dec 16 | [Original](https://x.com/localghost/status/2133295916090261980) |
+| [Streamer types in Notepad, clears the screen halfway](#ttolsam-chzzk-notepad) | 똘삼 (Chzzk streamer) | Dec 17 | [Original](https://www.ajunews.com/view/20261218145252090) |
 
 <a id="thereal4982-typing"></a>
 ## Phone video of typing, keyboard out of frame
@@ -219,3 +220,15 @@
 - **Reported result:** Claimed Astra 6.3 inferred what the user was trying to type (single clip, no trial counts).
 - **Caveats:** Top-voted Reddit skepticism (u/slacy) noted the video looks like a polished Final Cut Pro mock without showing the actual inference process.
 - **Links & follow-ups:** [Reddit discussion](https://www.reddit.com/r/singularity/comments/1ymk9fl/astra_63_can_understand_what_youre_trying_to_type/)
+
+<a id="ttolsam-chzzk-notepad"></a>
+## Streamer types in Notepad, clears the screen halfway
+
+- **Author:** 똘삼 (Chzzk streamer) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Astra trained a keystroke classifier on the visible first part.
+- **Original link:** [https://www.ajunews.com/view/20261218145252090](https://www.ajunews.com/view/20261218145252090)
+- **Given:** Live-stream video of typing sentences into Notepad: the first part with the text on screen, the rest with the screen cleared. Told to use no other information.
+- **Hidden:** The text typed after the screen was cleared.
+- **Reported result:** Trained a classifier on 223 keystrokes from the visible part. Its 5-fold cross-validation, with keystroke timing known: top-1 78.0%, top-3 88.8%, top-5 91.5%. The recovered text was nearly identical to what was typed.
+- **Caveats:** The accuracy figures are the model's own check on the visible part; it warned the hidden part may score lower. Reported by Ajunews; the stream recording was not found.

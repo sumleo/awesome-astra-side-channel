@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Mosaic-blurred text and digits  
-> **Summary:** Re-pixelates font candidates to brute-force short numbers or public text; fails on cold chats or small blocks.
+> **Summary:** Re-pixelates font candidates to brute-force short numbers or public text; fails on cold chats or small blocks, and a solid black box held.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -20,6 +20,8 @@
 | [WeChat mosaic: 400k brute-force vs. cold chats](#shougongchuan-wechat-400k) | 手工川 | Dec 16 | [Original](https://www.theblockbeats.info/flash/383098) |
 | [Public ad copy vs. tiny gray blocks](#xiaoyu-ad-vs-gray) | 小雨AI验货局 | Dec 15 | [Original](https://www.bilibili.com/video/BV1NTUuzgEcF/) |
 | [Pixelated WeChat chat: missed 7 of 30 lines](#ajiang-wechat-30-lines) | 程序员阿江-Relakkes | Dec 16 | [Original](https://www.bilibili.com/video/BV1juUGzvEvh/) |
+| [Four redaction styles; the solid black box held](#yupi-four-redactions) | 程序员鱼皮 (codefather.cn) | Dec 17 | [Original](https://ai.codefather.cn/resource/learn/2133537704267296770) |
+| [Mosaicked chat screenshot: 3 failures, then 22 minutes](#yicai-chat-mosaic) | Yicai (第一财经) reporter | Dec 18 | [Original](https://news.qq.com/rain/a/20261218A092RR00) |
 
 <a id="coolfan-v2ex-mosaic"></a>
 ## 4-digit mosaic reversed in 3 minutes
@@ -69,3 +71,27 @@
 - **Hidden:** Chat contents.
 - **Reported result:** Guessed project name VibeBar with minor word swaps, but missed 7 of 30 lines.
 - **Caveats:** Shows error rate on dense multi-line screenshots.
+
+<a id="yupi-four-redactions"></a>
+## Four redaction styles; the solid black box held
+
+- **Author:** 程序员鱼皮 (codefather.cn) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Astra wrote a script that matched the blocks against more than 27,000 glyphs.
+- **Original link:** [https://ai.codefather.cn/resource/learn/2133537704267296770](https://ai.codefather.cn/resource/learn/2133537704267296770)
+- **Given:** One self-made image with four redactions: pixel mosaic, Gaussian blur, semi-transparent iPhone marker and a solid black box.
+- **Hidden:** A bonus figure, a code and a temporary password under the masks.
+- **Reported result:** In 6 min 42 s it recovered the text under the mosaic, the blur and the marker with no wrong character (it estimated a 7.5 px blur radius and 96.47% marker opacity). The solid black box gave nothing: about 20,000 pixels, all pure black. On a mosaicked meme it named the picture but not the caption.
+- **Caveats:** One image the author made himself. He notes recovery fails when the original is not public and the mask is solid.
+
+<a id="yicai-chat-mosaic"></a>
+## Mosaicked chat screenshot: 3 failures, then 22 minutes
+
+- **Author:** Yicai (第一财经) reporter (Dec 18)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://news.qq.com/rain/a/20261218A092RR00](https://news.qq.com/rain/a/20261218A092RR00)
+- **Given:** Round 1: a chat screenshot with all text mosaicked. Round 2: a screenshot with only part mosaicked, so the readable words showed the font, size and spacing.
+- **Hidden:** The chat messages.
+- **Reported result:** Round 1 failed three times; it could only estimate the characters per bubble. Round 2 took about 22 minutes and essentially restored several messages. Back on round 1 in the same conversation, it then guessed four messages that largely matched, missing only the model name.
+- **Caveats:** Success leaned on context from the readable text. The later round-1 guess came after round 2 in the same conversation.

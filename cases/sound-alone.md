@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Entire scene (no video or occluded cup)  
-> **Summary:** Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing missed in most tests.
+> **Summary:** Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing missed in most tests, and a 10-of-15 claim never shows the reveal.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -27,6 +27,7 @@
 | [Car CV-joint fault + synced 3D animation from audio](#reddit-cv-joint-3d) | Reddit user (r/accelerate) | Dec 2026 | [Original](https://www.reddit.com/r/accelerate/comments/1yl5q8m/someone_fed_gpt63_astra_nothing_but_an_audio_clip/) |
 | [Aircraft sound geolocation with exact timestamp](#amjustadam-aircraft-audio) | @amjustadam | Dec 13 | [Original](https://x.com/amjustadam/status/2132215296987398301) |
 | [Mahjong clatter in staged phone call audio](#miaainow-mahjong-call) | Mia AI | Dec 2026 | [Original](https://miaainow.com/gpt-63-astra/) |
+| [Die in a cup: 3 clips, 5 agents each](#osgood-dice-3x5) | Osgood (@osgood001) | Dec 15 | [Original](https://x.com/osgood001/status/2132872642919358789) |
 
 <a id="dice-under-cup"></a>
 ## A die under a cup (1 hit vs. 5 misses)
@@ -39,7 +40,7 @@
 - **Hidden:** Final die face inside cup.
 - **Reported result:** Viral clip guessed 3 on 3 (1/6 chance). Misses: TVBS, Phoenix Tech, 翼枫, 超侠NuCris (90k sims), 15460690963_bili. Whoops SEO hit with 1,800 sims.
 - **Caveats:** 宝玉 (@dotey) questioned whether viral simulation overlays were generated post-hoc.
-- **Links & follow-ups:** [TVBS miss](https://news.tvbs.com.tw/life/4065744) · [Phoenix Tech miss](https://pingce.ifeng.com/c/8yu5mxaD3tH) · [翼枫 Zhihu](https://www.zhihu.com/question/2115698343007593278/answer/2116109643785180154#comment-11636807334) · [超侠 90k miss](https://www.bilibili.com/video/BV167UuzaEER/) · [Bili miss](https://www.bilibili.com/video/BV1L8U3zAEkQ/) · [北荒孤鳩](https://www.bilibili.com/video/BV1eEUAzqEMJ/) · [Whoops SEO](https://seo.whoops.com.tw/gpt-6-3-astra-multimodal-physics-verification/) · [李莫游](https://www.bilibili.com/video/BV1WVUFz5Ey7/) · [dotey critique](https://x.com/dotey/status/2132919690213441783) · [Reddit r/singularity](https://www.reddit.com/r/singularity/comments/1ylu620/chatgpt_63_astra_successfully_tracks_a_die_roll/)
+- **Links & follow-ups:** [TVBS miss](https://news.tvbs.com.tw/life/4065744) · [Phoenix Tech miss](https://pingce.ifeng.com/c/8yu5mxaD3tH) · [翼枫 Zhihu](https://www.zhihu.com/question/2115698343007593278/answer/2116109643785180154#comment-11636807334) · [超侠 90k miss](https://www.bilibili.com/video/BV167UuzaEER/) · [Bili miss](https://www.bilibili.com/video/BV1L8U3zAEkQ/) · [北荒孤鳩](https://www.bilibili.com/video/BV1eEUAzqEMJ/) · [Whoops SEO](https://seo.whoops.com.tw/gpt-6-3-astra-multimodal-physics-verification/) · [李莫游](https://www.bilibili.com/video/BV1WVUFz5Ey7/) · [dotey critique](https://x.com/dotey/status/2132919690213441783) · [Reddit r/singularity](https://www.reddit.com/r/singularity/comments/1ylu620/chatgpt_63_astra_successfully_tracks_a_die_roll/) · [凉风Kaze 2 rolls](https://www.bilibili.com/video/BV15emUzcETs/) · [凉风Kaze 10 rolls](https://www.bilibili.com/video/BV1EjmdzdELb/) · [如梦如幻sora](https://www.bilibili.com/video/BV1ApUPz9Epm/)
 
 <a id="compass-water-volume"></a>
 ## Water volume from pouring sound
@@ -162,3 +163,16 @@
 - **Hidden:** Visual scene.
 - **Reported result:** Reportedly identified mahjong tile clatter in the background (1 staged demo).
 - **Caveats:** Single staged demo; background audio could originate from nearby players or a TV rather than the caller.
+
+<a id="osgood-dice-3x5"></a>
+## Die in a cup: 3 clips, 5 agents each
+
+- **Author:** Osgood (@osgood001) (Dec 15)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). The second prompt had each agent run a simulation before predicting.
+- **Original link:** [https://x.com/osgood001/status/2132872642919358789](https://x.com/osgood001/status/2132872642919358789)
+- **Given:** Three short clips of a die shaken in a cup, recorded by two people and cut before the lid is lifted.
+- **Hidden:** The die's top face.
+- **Reported result:** Five people each ran their own agent on the three clips: about 10 of 15 predictions right, by his count.
+- **Caveats:** Community note: the clips never show the lid being lifted, so the predictions cannot be checked from the footage.
+- **Links & follow-ups:** [Disclaimer](https://x.com/osgood001/status/2132873239529681379)

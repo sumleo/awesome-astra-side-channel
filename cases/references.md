@@ -67,3 +67,7 @@ All media roundups, independent fact-checks, and related security papers referen
 | [Listen to Your Key: Towards Acoustics-based Physical Key Inference (SpiKey)](https://dl.acm.org/doi/10.1145/3376897.3377853) | Ramesh, Ramprasad and Han | ACM HotMobile | 2020 | Physical key bitting inferred from insertion acoustics |
 | [My Smartphone Knows What You Print](https://dl.acm.org/doi/10.1145/2976749.2978300) | Song et al. | ACM CCS | 2016 | 3D-printed geometry recovered from acoustic/sensor leaks |
 | [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | OpenAI | Launch post | 2026 | OpenAI's model launch post |
+| [The Verge: reporter retests the viral clips](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) | Handwriting worked only at high effort; lip reading and passcode missed |
+| [Decrypt: from reading lips to guessing PINs](https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy) | Roundup of viral claims, noting which are unverified |
+| [21st Century Business Herald: experts on staged demos](https://m.21jingji.com/article/20261218/herald/b2201e702e96b695e0d77ee7fae18713.html) | Dice guessing may be staged; masking strength decides what can be recovered |
+| [Watch and Crack: Password Inference from Smart-Glasses Video](https://arxiv.org/abs/2609.06539) | Orenbach and Wool | ACM CCS | 2026 | Passwords inferred from smart-glasses video of typing on a phone |

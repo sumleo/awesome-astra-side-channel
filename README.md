@@ -10,7 +10,7 @@ GPT-6.3 Astra came out on December 11, 2026 and takes video and audio as native 
 
 <!-- showcase:start (written by scripts/build_showcase.py, do not edit by hand) -->
 
-**Original videos.** Each cover opens the video where it was first posted. On the [website](https://sumleo.github.io/awesome-astra-side-channel/#watch), 51 of the 90 tests play in place.
+**Original videos.** Each cover opens the video where it was first posted. On the [website](https://sumleo.github.io/awesome-astra-side-channel/#watch), 51 of the 114 tests play in place.
 
 <table>
 <tr>
@@ -90,15 +90,16 @@ Seen a test that is not here? [Add it](../../issues/new/choose).
 
 | Category | What is hidden | Cases | Summary | Details |
 |---|---|---:|---|---|
-| [Handwriting and drawing](#handwriting) | Pen tip and paper | 30 | Works on slow, large, or familiar phrases with sound; misses on noisy audio, cursive, or messy writing. | [handwriting.md](cases/handwriting.md) |
-| [Typing](#typing) | Keyboard or screen | 15 | Needs key audio plus language priors; collapses on random characters or unfamiliar keyboards. | [typing.md](cases/typing.md) |
-| [Phone passcode](#passcode) | Phone screen and PIN | 3 | One small 5-clip test (4/5 in 10 guesses); method unpublished. | [passcode.md](cases/passcode.md) |
-| [Lip reading](#lip-reading) | Audio track (muted video) | 9 | Raw model hits ~8% blind; rises to ~72% only by calling open-source lip-reading tools. | [lip-reading.md](cases/lip-reading.md) |
-| [Light, reflections and covered cameras](#reflections-and-light) | Screen behind lens or off-camera | 3 | Coarse screen light through paper named a film and a YouTube video; eye-reflection reading was shown only as simulated guesses. | [reflections-and-light.md](cases/reflections-and-light.md) |
-| [Pixelation and obscured text](#pixelation) | Mosaic-blurred text and digits | 4 | Re-pixelates font candidates to brute-force short numbers or public text; fails on cold chats or small blocks. | [pixelation.md](cases/pixelation.md) |
-| [Sound alone](#sound-alone) | Entire scene (no video or occluded cup) | 11 | Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing missed in most tests. | [sound-alone.md](cases/sound-alone.md) |
-| [Cards and hidden objects](#cards-and-objects) | Card faces and objects inside fists | 5 | Failed a card-cut test; the main Go-stone demo carried an entertainment-skit disclaimer. | [cards-and-objects.md](cases/cards-and-objects.md) |
-| [Same wave, not side channels](#same-wave) | Direct evidence visible (shredded strips or photos) | 10 | Shredded-page assembly works only when strips are spread flat; several geolocation clips are dramatized. | [same-wave.md](cases/same-wave.md) |
+| [Handwriting and drawing](#handwriting) | Pen tip and paper | 31 | Works on slow, large, or familiar phrases with sound; misses on noisy audio, cursive, or messy writing. One retest worked only at high reasoning effort. | [handwriting.md](cases/handwriting.md) |
+| [Typing](#typing) | Keyboard or screen | 16 | Needs key audio plus language priors; collapses on random characters or unfamiliar keyboards. One streamer's visible typing became training data for the hidden part. | [typing.md](cases/typing.md) |
+| [Phone passcode](#passcode) | Phone screen and PIN | 4 | One small 5-clip test (4/5 in 10 guesses), method unpublished; The Verge's retest drew a refusal, then near-random guesses. | [passcode.md](cases/passcode.md) |
+| [Lip reading](#lip-reading) | Audio track (muted video) | 17 | Raw model hits ~8% to about half; 72–86% came only with outside lip-reading tools. Many viral clips have no audio to check against. | [lip-reading.md](cases/lip-reading.md) |
+| [Light, reflections and covered cameras](#reflections-and-light) | Screen behind lens or off-camera | 4 | Coarse screen light through paper named a film and a YouTube video; eye-reflection text needed about 100 pt, and a glasses-reflection passcode is one unchecked run. | [reflections-and-light.md](cases/reflections-and-light.md) |
+| [Pixelation and obscured text](#pixelation) | Mosaic-blurred text and digits | 6 | Re-pixelates font candidates to brute-force short numbers or public text; fails on cold chats or small blocks, and a solid black box held. | [pixelation.md](cases/pixelation.md) |
+| [Sound alone](#sound-alone) | Entire scene (no video or occluded cup) | 12 | Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing missed in most tests, and a 10-of-15 claim never shows the reveal. | [sound-alone.md](cases/sound-alone.md) |
+| [Cards and hidden objects](#cards-and-objects) | Card faces and objects inside fists | 7 | Failed a card-cut test; the main Go-stone demo carried an entertainment-skit disclaimer, and a roulette call was one edited spin. | [cards-and-objects.md](cases/cards-and-objects.md) |
+| [Pulse, emotion and lying](#pulse-and-emotion) | Pulse and state of mind | 5 | A pulse read from skin colour had nothing to check it against; lie-detector overlays on interviews have no ground truth. | [pulse-and-emotion.md](cases/pulse-and-emotion.md) |
+| [Same wave, not side channels](#same-wave) | Direct evidence visible (shredded strips or photos) | 12 | Shredded-page assembly works only when strips are spread flat; several geolocation clips are dramatized, and a key was rebuilt from photos of it. | [same-wave.md](cases/same-wave.md) |
 
 <!-- glance:end -->
 
@@ -111,12 +112,12 @@ Does each new recording have to go through the model? Each test is tagged with w
 
 | Label | What it means | Tests | Examples |
 |---|---|---:|---|
-| Yes | The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools used to reach it. | 75 | [Handwriting from hand motion and pen sound](cases/handwriting.md#saad-pen-ablation) · [Phone video of typing, keyboard out of frame](cases/typing.md#thereal4982-typing) · [Five clips, screen fully covered](cases/passcode.md#intelligence-phone-pin) |
-| Yes, with code or tools | Code or other software (lip-reading models, simulations, transcription services, web search) was used alongside the model to reach the answer. Nothing reusable was published. | 11 | [Blind test on own 52s podcast clip](cases/lip-reading.md#volkov-podcast-lip) · [Film identified from light on white paper](cases/reflections-and-light.md#paper-flicker-movie) · [4-digit mosaic reversed in 3 minutes](cases/pixelation.md#coolfan-v2ex-mosaic) |
+| Yes | The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools used to reach it. | 92 | [Handwriting from hand motion and pen sound](cases/handwriting.md#saad-pen-ablation) · [Phone video of typing, keyboard out of frame](cases/typing.md#thereal4982-typing) · [Five clips, screen fully covered](cases/passcode.md#intelligence-phone-pin) |
+| Yes, with code or tools | Code or other software (lip-reading models, simulations, transcription services, web search) was used alongside the model to reach the answer. Nothing reusable was published. | 18 | [Streamer types in Notepad, clears the screen halfway](cases/typing.md#ttolsam-chzzk-notepad) · [Blind test on own 52s podcast clip](cases/lip-reading.md#volkov-podcast-lip) · [Film identified from light on white paper](cases/reflections-and-light.md#paper-flicker-movie) |
 | Yes, via an app | Someone turned the test into an app or service, but the app still sends every recording to the model. | 1 | [Car faults from engine audio](cases/sound-alone.md#atareh-car-audio) |
 | No | Published code or a method handles a new recording without the model. The model may have helped write it. | 3 | [Open-source acoustic decoder distilled from Astra](cases/typing.md#rocketeee-decoder) · [16-strip homemade train ticket](cases/same-wave.md#chasheng-16-strips) · [Dex-Writing: pen motion to MuJoCo hand replay](cases/handwriting.md#studeas-dex-writing) |
 
-Tests that need the model for every new recording: 87 of 90.
+Tests that need the model for every new recording: 111 of 114.
 
 <!-- model-loop:end -->
 
@@ -127,7 +128,7 @@ Tests that need the model for every new recording: 87 of 90.
 <a id="handwriting"></a>
 ### Handwriting and drawing
 
-Works on slow, large, or familiar phrases with sound; misses on noisy audio, cursive, or messy writing.
+Works on slow, large, or familiar phrases with sound; misses on noisy audio, cursive, or messy writing. One retest worked only at high reasoning effort.
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
@@ -143,13 +144,14 @@ Works on slow, large, or familiar phrases with sound; misses on noisy audio, cur
 | [36Kr test: Tang poem hit, English cursive miss](https://www.kocpc.com.tw/archives/707409) · [notes](cases/handwriting.md#appso-poem-vs-cursive) | Pen + sound | Famous poem hit (~10m); cursive phrase half-missed | Yes |
 | [Messy Chinese: Astra vs. Gemini & Qwen4 35B](https://www.bilibili.com/video/BV1r5CyzXEH4/) · [notes](cases/handwriting.md#dycsrl-cross-model) | Messy writing clip | Astra took 1.5h for line 1; Gemini & Qwen4 kept up | Yes |
 | [Three full misses: 蔡蔡TV, TVBS, and 七际_Sun](https://news.tvbs.com.tw/life/4065744) · [notes](cases/handwriting.md#caicai-tvbs-qiji-misses) | Pen + sound | 0/4 chars (蔡蔡TV); wrong phrase (TVBS); miss (七际_Sun) | Yes |
+| [The Verge retest: handwriting only at high effort](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · [notes](cases/handwriting.md#verge-hart-handwriting) | Hand + pen, notepad hidden | Word for word at high effort; far off at medium | Yes |
 
 + 18 more cases in [cases/handwriting.md](cases/handwriting.md).
 
 <a id="typing"></a>
 ### Typing
 
-Needs key audio plus language priors; collapses on random characters or unfamiliar keyboards.
+Needs key audio plus language priors; collapses on random characters or unfamiliar keyboards. One streamer's visible typing became training data for the hidden part.
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
@@ -161,24 +163,26 @@ Needs key audio plus language priors; collapses on random characters or unfamili
 | [48s phone keyboard audio with Backspace edits](https://www.bilibili.com/video/BV1juUGzvEvh/) · [notes](cases/typing.md#ajiang-backspace-audio) | 48s phone audio | Caught 2 Backspace rounds; casing/punct errors | Yes |
 | [Hinted vs. unhinted typing sentences](https://www.bilibili.com/video/BV19pCQzhE14/) · [notes](cases/typing.md#qimaomao-hinted-sentences) | Audio + partial hints | Creator flags hint & context leakage | Yes |
 | [Open-source acoustic decoder distilled from Astra](https://github.com/rocketeee/acoustic-keystroke-decoder) · [notes](cases/typing.md#rocketeee-decoder) | 106-key + 76-key WAVs | 84.7% Top-1 (106-key); 86.1% Top-1 on blind traps | No |
+| [Streamer types in Notepad, clears the screen halfway](https://www.ajunews.com/view/20261218145252090) · [notes](cases/typing.md#ttolsam-chzzk-notepad) | Key sounds + visible first part | 78.0% top-1 in its own check; hidden text nearly matched | Yes, with code or tools |
 
 + 7 more cases in [cases/typing.md](cases/typing.md).
 
 <a id="passcode"></a>
 ### Phone passcode
 
-One small 5-clip test (4/5 in 10 guesses); method unpublished.
+One small 5-clip test (4/5 in 10 guesses), method unpublished; The Verge's retest drew a refusal, then near-random guesses.
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
 | [Five clips, screen fully covered](https://x.com/Intelligence_ai/status/2132995321836052915) · [notes](cases/passcode.md#intelligence-phone-pin) | 5 webcam clips (back of phone) | Astra 4/5, Neon 1/5, Opus 0/5 (in 10 tries) | Yes |
+| [The Verge retest: refused, then near-random](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · [notes](cases/passcode.md#verge-hart-passcode) | Clips like the viral ones | Refused, then random or at most 5% confidence | Yes |
 
 + 2 more cases in [cases/passcode.md](cases/passcode.md).
 
 <a id="lip-reading"></a>
 ### Lip reading
 
-Raw model hits ~8% blind; rises to ~72% only by calling open-source lip-reading tools.
+Raw model hits ~8% to about half; 72–86% came only with outside lip-reading tools. Many viral clips have no audio to check against.
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
@@ -188,24 +192,27 @@ Raw model hits ~8% blind; rises to ~72% only by calling open-source lip-reading 
 | [LeBron 2024 courtside clip](https://x.com/thekriskay/status/2132498722500083835) · [notes](cases/lip-reading.md#kriskay-lebron) | 2024 viral clip | Already transcribed in 2024; failed blind | Yes |
 | [100% silent lip-reading claim, retracted](https://x.com/calebfoundry/status/2132211633027961219) · [notes](cases/lip-reading.md#caleb-retraction) | Claimed silent clip | Retracted: separate transcription tool used | Yes, with code or tools |
 | [Chinese dialect movie scenes (muted)](https://www.bilibili.com/video/BV1zjUuzAE9D/) · [notes](cases/lip-reading.md#chinese-dialect-lip) | Muted movie scenes | Hit on famous scenes (memorization caveat) | Yes |
+| [The Verge retest: his own muted lines](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · [notes](cases/lip-reading.md#verge-hart-lip-miss) | Own muted clip | Guessed "pasta"; very low confidence | Yes |
+| [Muted 35 s of himself: 88 of 102 words with an outside model](https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/) · [notes](cases/lip-reading.md#creatormagic-lip-tools) | Own 35 s muted clip | 88/102 words (86%) with an outside lip-reading model | Yes, with code or tools |
 
-+ 3 more cases in [cases/lip-reading.md](cases/lip-reading.md).
++ 9 more cases in [cases/lip-reading.md](cases/lip-reading.md).
 
 <a id="reflections-and-light"></a>
 ### Light, reflections and covered cameras
 
-Coarse screen light through paper named a film and a YouTube video; eye-reflection reading was shown only as simulated guesses.
+Coarse screen light through paper named a film and a YouTube video; eye-reflection text needed about 100 pt, and a glasses-reflection passcode is one unchecked run.
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
 | [Film identified from light on white paper](https://www.bilibili.com/video/BV1tcUuz5Emt/) · [notes](cases/reflections-and-light.md#paper-flicker-movie) | 36s flicker + Top 250 list | Named movie from 250-film shortlist | Yes, with code or tools |
 | [Text from an eye reflection](https://x.com/DoctorYev/status/2132540568379220366) · [notes](cases/reflections-and-light.md#doctoryev-eye-reflection) | Close-up eye reflection | 3–11% simulated guesses; replication read 0 chars | Yes |
 | [Webcam covered with white paper](https://x.com/trackoor/status/2132669826766414203) · [notes](cases/reflections-and-light.md#trackoor-paper-webcam) | Paper-covered webcam | 2×2 grid + named YouTube video in 78s | Yes |
+| [Six-digit passcode from reflections in glasses](https://www.bilibili.com/video/BV1uJmmzQEJk/) · [notes](cases/reflections-and-light.md#liushu-glasses-passcode) | Lens reflection, phone turned away | Uploader reports all 6 digits right | Yes |
 
 <a id="pixelation"></a>
 ### Pixelation and obscured text
 
-Re-pixelates font candidates to brute-force short numbers or public text; fails on cold chats or small blocks.
+Re-pixelates font candidates to brute-force short numbers or public text; fails on cold chats or small blocks, and a solid black box held.
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
@@ -213,11 +220,13 @@ Re-pixelates font candidates to brute-force short numbers or public text; fails 
 | [WeChat mosaic: 400k brute-force vs. cold chats](https://www.theblockbeats.info/flash/383098) · [notes](cases/pixelation.md#shougongchuan-wechat-400k) | Pixelated WeChat UI | Hit 5-msg set; failed parts of 3 cold messages | Yes, with code or tools |
 | [Public ad copy vs. tiny gray blocks](https://www.bilibili.com/video/BV1NTUuzgEcF/) · [notes](cases/pixelation.md#xiaoyu-ad-vs-gray) | 2 blurred images | Refused gray bar; matched 24-char public copy | Yes |
 | [Pixelated WeChat chat: missed 7 of 30 lines](https://www.bilibili.com/video/BV1juUGzvEvh/) · [notes](cases/pixelation.md#ajiang-wechat-30-lines) | 30-line mosaic chat | Hit VibeBar; missed 7/30 lines | Yes |
+| [Four redaction styles; the solid black box held](https://ai.codefather.cn/resource/learn/2133537704267296770) · [notes](cases/pixelation.md#yupi-four-redactions) | Mosaic, blur, marker, black box | 3 of 4 masks read exactly; solid black box held | Yes, with code or tools |
+| [Mosaicked chat screenshot: 3 failures, then 22 minutes](https://news.qq.com/rain/a/20261218A092RR00) · [notes](cases/pixelation.md#yicai-chat-mosaic) | Full vs. partial mosaic | Full mosaic failed; partial restored in ~22 min | Yes |
 
 <a id="sound-alone"></a>
 ### Sound alone
 
-Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing missed in most tests.
+Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guessing missed in most tests, and a 10-of-15 claim never shows the reveal.
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
@@ -229,26 +238,39 @@ Strong on distinct sounds (engines, mahjong, echo gaps >=350 ms); dice-cup guess
 | [Blind acoustic echolocation maze](https://www.reddit.com/r/OpenAI/comments/1yjkq04/63astra_can_navigate_using_echolocation/) · [notes](cases/sound-alone.md#reddit-echolocation) | Ping + echo WAVs | Tracked >=350 ms echoes; failed <200 ms | Yes |
 | [Mahjong clacking detected during a call](https://www.youtube.com/watch?v=6p_uQrRhAF8) · [notes](cases/sound-alone.md#raychui-mahjong-call) | Call + faint bg audio | Identified mahjong in 28s from raw audio | Yes |
 | [Desk-tapping "piano" song and wrong note](https://c.m.163.com/news/a/LE9L1P2600097U7T.html) · [notes](cases/sound-alone.md#kazike-desk-piano) | Desk-tap rhythm | Named song + caught intentional wrong note | Yes |
+| [Die in a cup: 3 clips, 5 agents each](https://x.com/osgood001/status/2132872642919358789) · [notes](cases/sound-alone.md#osgood-dice-3x5) | 3 clips without the reveal | About 10/15 right by his count | Yes, with code or tools |
 
 + 3 more cases in [cases/sound-alone.md](cases/sound-alone.md).
 
 <a id="cards-and-objects"></a>
 ### Cards and hidden objects
 
-Failed a card-cut test; the main Go-stone demo carried an entertainment-skit disclaimer.
+Failed a card-cut test; the main Go-stone demo carried an entertainment-skit disclaimer, and a roulette call was one edited spin.
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
 | [Cutting a deck of cards](https://www.zhihu.com/question/2079054472190469850/answer/2116322388166165958) · [notes](cases/cards-and-objects.md#zimubang-cut-deck) | Deck order + cut clip | Wrong card (8 of hearts vs. 10 of spades) | Yes |
 | [23-round riffle shuffle tracking](https://www.bilibili.com/video/BV1i5UAzgExr/) · [notes](cases/cards-and-objects.md#zheryouliao-23-shuffle) | 23 shuffle rounds | Claimed full shuffle tracking (unverified) | Yes |
 | [Go nigiri (stones inside closed fist)](https://www.bilibili.com/video/BV1o6UMzoEea/) · [notes](cases/cards-and-objects.md#yike-go-nigiri) | Closed-fist video | Skit disclaimer in description (not a real test) | Yes |
+| [Roulette called 4 seconds early](https://x.com/SkadooshGG/status/2133117615078072695) · [notes](cases/cards-and-objects.md#skadoosh-roulette) | One roulette spin | Called 34 red; one spin, edited clip | Yes |
 
-+ 2 more cases in [cases/cards-and-objects.md](cases/cards-and-objects.md).
++ 3 more cases in [cases/cards-and-objects.md](cases/cards-and-objects.md).
+
+<a id="pulse-and-emotion"></a>
+### Pulse, emotion and lying
+
+A pulse read from skin colour had nothing to check it against; lie-detector overlays on interviews have no ground truth.
+
+| Test | Input | Result & caveat | [Model in the loop](#model-loop) |
+|---|---|---|---|
+| [Pulse from 4K video of his face](https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/) · [notes](cases/pulse-and-emotion.md#creatormagic-heart-rate) | 4K face video | 77 BPM; 113 of 393 readings passed its checks | Yes |
+
++ 4 more cases in [cases/pulse-and-emotion.md](cases/pulse-and-emotion.md).
 
 <a id="same-wave"></a>
 ### Same wave, not side channels
 
-Shredded-page assembly works only when strips are spread flat; several geolocation clips are dramatized.
+Shredded-page assembly works only when strips are spread flat; several geolocation clips are dramatized, and a key was rebuilt from photos of it.
 
 | Test | Input | Result & caveat | [Model in the loop](#model-loop) |
 |---|---|---|---|
@@ -260,14 +282,15 @@ Shredded-page assembly works only when strips are spread flat; several geolocati
 | [Four unpublished photos geolocated](https://www.bilibili.com/video/BV1GTUKzkE3R/) · [notes](cases/same-wave.md#matiks-four-photos) | 4 unpublished photos | Reported 4/4 locations found | Yes |
 | [Finland–Sweden ferry photo geolocation](https://www.bilibili.com/video/BV1EbmDzGEpE/) · [notes](cases/same-wave.md#chaoyang-ferry-photo) | Personal ferry photo | Reported route found | Yes |
 | [Dramatized geolocation & flight-ID clips](https://www.bilibili.com/video/BV1Z1UgzwERV/) · [notes](cases/same-wave.md#dramatized-geo-disclaimers) | Viral geo/flight clips | Descriptions warn visuals are dramatized | Yes |
+| [House key rebuilt from photos and 3D-printed](https://x.com/skalskip92/status/2133621869232160816) · [notes](cases/same-wave.md#skalski-key-blender) | Photos of own key | Printed copy opened his lock, he says | Yes, with code or tools |
 
-+ 2 more cases in [cases/same-wave.md](cases/same-wave.md).
++ 3 more cases in [cases/same-wave.md](cases/same-wave.md).
 
 <!-- cases:end -->
 
 ## Key coverage and background papers
 
-Selected fact-checks and classic side-channel papers. Full lists (26 coverage articles and 15 papers) live in [cases/references.md](cases/references.md).
+Selected fact-checks and classic side-channel papers. Full lists (42 coverage articles and 16 papers) live in [cases/references.md](cases/references.md).
 
 | Coverage / Fact-check | Takeaway |
 |---|---|
@@ -279,6 +302,7 @@ Selected fact-checks and classic side-channel papers. Full lists (26 coverage ar
 | [ExplainX: Reddit typing video (claimed vs. verified)](https://explainx.ai/blog/gpt-6-3-astra-reads-typing-from-phone-video-reddit-test-audio-claimed-vs-verified-december-2026) | Audio vs. video breakdown |
 | [OpenAI GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra/) | Official safety evals & personal data metrics |
 | [SMZDM: Pen-shaft tests & "gacha" caveats](https://post.m.smzdm.com/p/am9o23gv/) | Chinese technical roundup |
+| [The Verge: reporter retests the viral clips](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) | Handwriting worked only at high effort; lip reading and passcode missed |
 
 | Paper | Authors & venue | Topic |
 |---|---|---|
