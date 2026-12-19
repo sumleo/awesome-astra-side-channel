@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Pen tip and paper  
-> **Summary:** Works on slow, large, or familiar phrases with sound; misses on noisy audio, cursive, or messy writing.
+> **Summary:** Works on slow, large, or familiar phrases with sound; misses on noisy audio, cursive, or messy writing. One retest worked only at high reasoning effort.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -46,6 +46,7 @@
 | [V2EX user note: Opus 5.5 vs. Astra](#idigger-v2ex-opus) | idigger | Dec 14 | [Original](https://www.v2ex.com/t/1264589) |
 | [Out-of-frame handwriting via 186-frame tracking code](#floydbishop-186-frames) | Floyd Bishop (@floydbishop) | Dec 16 | [Original](https://www.youtube.com/watch?v=TuoWDKsftJk) |
 | [Dex-Writing: pen motion to MuJoCo hand replay](#studeas-dex-writing) | Studeas (GitHub) | Dec 13 | [Original](https://github.com/Studeas/Dex-Writing) |
+| [The Verge retest: handwriting only at high effort](#verge-hart-handwriting) | Robert Hart (The Verge) | Dec 17 | [Original](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) |
 
 <a id="saad-pen-ablation"></a>
 ## Handwriting from hand motion and pen sound
@@ -414,3 +415,16 @@
 - **Hidden:** Pen tip and ink trajectory.
 - **Reported result:** Open-source CLI + MuJoCo simulation built with Astra 6.3 that replays inferred strokes (42s demo).
 - **Caveats:** Single demo prototype; README recommends steady camera and visible finished writing for user clips; no accuracy benchmark.
+
+<a id="verge-hart-handwriting"></a>
+## The Verge retest: handwriting only at high effort
+
+- **Author:** Robert Hart (The Verge) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine)
+- **Given:** His own video writing short sentences, with the notepad out of view.
+- **Hidden:** The written sentences.
+- **Reported result:** Reproduced his short sentences word for word on multiple occasions at high reasoning effort or above. At medium effort the same video did not come close.
+- **Caveats:** Short sentences; no trial counts published.
+- **Links & follow-ups:** [Unite.AI summary](https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/) · [AI Weekly](https://aiweekly.co/alerts/openais-gpt-63-astra-viral-surveillance-clips-mostly-hype)

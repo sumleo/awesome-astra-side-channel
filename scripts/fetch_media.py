@@ -35,7 +35,20 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML,
 
 # Clips of people who did not agree to be tested on. The list links to
 # them, because the dispute is the point, but never shows or embeds them.
-NO_EMBED = {"skalski-meghan-markle", "pacers-couple", "kriskay-lebron"}
+NO_EMBED = {
+    "skalski-meghan-markle",
+    "pacers-couple",
+    "kriskay-lebron",
+    "hqmank-amodei-60-minutes",
+    "alexmichael-shedeur-sanders",
+    "chetaslua-kylie-jenner",
+    "realsert-xi-wang-yi",
+    "break-the-build-effort",
+    "noclipepe-webcam-location",
+    "aimikoda-lie-detector",
+    "sobradob-holmes-lie",
+    "leafyeah-justin-sun",
+}
 
 PATTERNS = {
     "youtube": re.compile(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})"),

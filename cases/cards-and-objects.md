@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Card faces and objects inside fists  
-> **Summary:** Failed a card-cut test; the main Go-stone demo carried an entertainment-skit disclaimer.
+> **Summary:** Failed a card-cut test; the main Go-stone demo carried an entertainment-skit disclaimer, and a roulette call was one edited spin.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -21,6 +21,8 @@
 | [Go nigiri (stones inside closed fist)](#yike-go-nigiri) | 弈客万里行 | Dec 16 | [Original](https://www.bilibili.com/video/BV1o6UMzoEea/) |
 | [Card shuffling and sequence tracking demo](#paradigma-card-shuffle) | Paradigma Education (@ParadigmaEdu) | Dec 15 | [Original](https://x.com/ParadigmaEdu/status/2132805792831299735) |
 | [Riffle-shuffle card position via Codex + audio waveform](#alannnnc-codex-shuffle) | u/alannnnC | Dec 16 | [Original](https://www.reddit.com/r/ChatGPT/comments/1ymkkq1/i_gave_codex_a_25second_video_of_me_shuffling/) |
+| [Roulette called 4 seconds early](#skadoosh-roulette) | Skadoosh (@SkadooshGG) | Dec 16 | [Original](https://x.com/SkadooshGG/status/2133117615078072695) |
+| [Poker: an opponent's hidden hand from a table camera](#bober-poker-hole-cards) | @Bober_smart | Dec 16 | [Original](https://x.com/Bober_smart/status/2133272208071921692) |
 
 <a id="zimubang-cut-deck"></a>
 ## Cutting a deck of cards
@@ -83,3 +85,28 @@
 - **Hidden:** Final position of the Queen of Clubs.
 - **Reported result:** Predicted 45th from top / 8th from bottom (+/-2 cards) in ~11 minutes; exact hit on 1st try (1 trial).
 - **Caveats:** Author explicitly noted 1 trial could involve luck and repeatability is untested; reveal was recorded separately and Codex session recreated for clarity.
+
+<a id="skadoosh-roulette"></a>
+## Roulette called 4 seconds early
+
+- **Author:** Skadoosh (@SkadooshGG) (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://x.com/SkadooshGG/status/2133117615078072695](https://x.com/SkadooshGG/status/2133117615078072695)
+- **Given:** A 13.5 s clip of a roulette spin.
+- **Hidden:** The pocket the ball lands in.
+- **Reported result:** The on-screen call settled on 34 red about four seconds before the ball dropped, and the ball landed on 34.
+- **Caveats:** One spin; no prompt or attempt count. A frame check found a cut at 4.5 s where the measured ball speed jumps from 0.63 to 0.74 rev/s. Community note: bets close before this point. @barkmeta posted a matching 13.5 s clip hours later (6.8M views); its community note flags the cut.
+- **Links & follow-ups:** [Bark repost](https://x.com/barkmeta/status/2133191245069504770) · [Pasquale Pillitteri](https://pasqualepillitteri.it/en/news/43231/gpt-6-3-astra-roulette-video-unverified-test) · [Decrypt](https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy)
+
+<a id="bober-poker-hole-cards"></a>
+## Poker: an opponent's hidden hand from a table camera
+
+- **Author:** @Bober_smart (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://x.com/Bober_smart/status/2133272208071921692](https://x.com/Bober_smart/status/2133272208071921692)
+- **Given:** Video of a poker table filmed through a camera.
+- **Hidden:** The opponent's hole cards.
+- **Reported result:** Claims it worked out the opponent's hand in about 4 seconds and spotted a straight flush 40 seconds before the reveal.
+- **Caveats:** A promotional-style post with no prompt, footage source or trial count.
