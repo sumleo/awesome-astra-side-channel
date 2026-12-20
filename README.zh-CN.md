@@ -265,6 +265,27 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 <!-- cases:end -->
 
+## 机器人与 3D 打印机
+
+<!-- machines:start -->
+
+一段记录能透露机器的哪些信息? 以下公开数据集可用于设计对照实验。这些问题不计入模型测试总数。
+
+<p align="center"><img src="assets/machines/kr3.jpg" width="22%" alt="负载实验中的 KR3 R540 机械臂"> <img src="assets/machines/printers.png" width="45%" alt="A1 mini (a) 和 P1P (b) 3D 打印机"></p>
+
+负载实验中的 KR3 R540 见 [Bátrla 等 (2026), 图 3](https://doi.org/10.3390/s26154867)。另一项研究中的 A1 mini 与 P1P 打印机见 [Mahmood 等 (2026), 图 1](https://doi.org/10.3390/jcs10080390)。 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+| 公开数据集 | 信号 → 隐藏状态 | 对照条件 |
+|---|---|---|
+| [Reachy RENS](https://huggingface.co/datasets/TwinPeaksTownie/Reachy_RENS) (CC BY 4.0) | 电机声音 → 动作或速度档位 | 比较时长和响度相同的片段。调换顺序的片段仍来自同一录音。 |
+| [KR3](https://doi.org/10.5281/zenodo.21456277) (CC BY 4.0) | 关节电流 → 哪次负载更重 | 在同一机械臂和批次内比较举升动作。隐藏文件名中的质量。 |
+| [3D 打印机声音与振动](https://doi.org/10.5281/zenodo.13329934) (CC BY 4.0) | 时长、声音或振动 → 打印对象 | 先单独检查文件时长, 再比较等长片段。重复文件应分在同一组。 |
+| [IMAD-DS](https://doi.org/10.5281/zenodo.12665499) (CC BY-SA 4.0) | 机械臂声音 → 负载档位 | 在相同背景噪声下比较档位。按录制日期划分测试集。 |
+| [物体操作](https://doi.org/10.5281/zenodo.6372438) (CC BY 4.0) | 碰撞声 → 容器内的材料 | 匹配动作和录制日期。手部麦克风本来就用于感知内容物。 |
+| [室内地面](https://doi.org/10.17632/j73s4z6mnv.1) (CC BY-NC 4.0) | 底盘加速度 → 四轮或六轮 | 留出部分地面材质用于测试, 去掉会直接暴露轮数的电机通道。 |
+
+<!-- machines:end -->
+
 ## 核心报道与背景论文
 
 精选事实核查与经典侧信道论文。完整列表(39 篇报道与 18 篇论文)见 [cases/references.md](cases/references.md)。
@@ -306,4 +327,4 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 ## 许可
 
-[CC0 1.0](LICENSE)。所链接的帖子和视频归原作者所有。
+[CC0 1.0](LICENSE)。所链接的帖子和视频归原作者所有。设备图片采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。

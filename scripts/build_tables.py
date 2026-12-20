@@ -9,12 +9,14 @@ Only the text between each pair of markers is touched:
   README.md and README.zh-CN.md
     <!-- glance:start -->      the "At a glance" table, one row per category
     <!-- model-loop:start -->  what each "Model in the loop" label means, with counts
+    <!-- machines:start -->    public data for machine comparisons, outside the case counts
     <!-- cases:start -->       each category's featured tests, with the label column
   CONTRIBUTING.md
     <!-- model-loop:start -->  the label definitions, so collaborators read the same words
 """
 from __future__ import annotations
 
+import html
 import json
 import sys
 from pathlib import Path
@@ -27,6 +29,9 @@ EXAMPLES = 3  # linked examples per label in the "Model in the loop" table, one 
 TEXT = {
     "en": {
         "file": "README.md",
+        "machine_intro": "What could a recording reveal about a machine? These public datasets support the comparisons below. These are research questions, separate from the model test counts.",
+        "machine_images": "KR3 R540 in the load experiment, from {}. A1 mini and P1P in a separate study, from {}.",
+        "machine_head": "| Public dataset | Signal → hidden state | What to control |\n|---|---|---|",
         "glance_head": "| Category | What is hidden | Cases | Summary | Details |\n|---|---|---:|---|---|",
         "cases_head": "| Test | Input | Result & caveat | [Model in the loop](#model-loop) |\n|---|---|---|---|",
         "notes": "notes",
@@ -38,6 +43,9 @@ TEXT = {
     },
     "zh": {
         "file": "README.zh-CN.md",
+        "machine_intro": "一段记录能透露机器的哪些信息? 以下公开数据集可用于设计对照实验。这些问题不计入模型测试总数。",
+        "machine_images": "负载实验中的 KR3 R540 见 {}。另一项研究中的 A1 mini 与 P1P 打印机见 {}。",
+        "machine_head": "| 公开数据集 | 信号 → 隐藏状态 | 对照条件 |\n|---|---|---|",
         "glance_head": "| 类别 | 隐藏了什么 | 条目数 | 小结 | 详情页 |\n|---|---|---:|---|---|",
         "cases_head": "| 测试 | 输入 | 结果与局限 | [模型要一直参与](#model-loop) |\n|---|---|---|---|",
         "notes": "详情",
@@ -117,6 +125,26 @@ def cases_block(lang: str, data: dict) -> str:
     return "\n\n".join(parts)
 
 
+def machines_block(lang: str, data: dict) -> str:
+    rows = [
+        f'| [{loc(d, "name", lang)}]({d["url"]}) ({d["license"]}) '
+        f'| {loc(d, "question", lang)} | {loc(d, "control", lang)} |'
+        for d in data["machine_datasets"]
+    ]
+    # Match the two images in height while allowing them to shrink on phones.
+    images = " ".join(
+        f'<img src="assets/machines/{photo["file"]}" width="{width}%" alt="{html.escape(loc(photo, "alt", lang))}">'
+        for photo, width in zip(data["machine_images"], (22, 45))
+    )
+    credits = [f'[{loc(photo, "credit", lang)}]({photo["url"]})' for photo in data["machine_images"]]
+    caption = TEXT[lang]["machine_images"].format(*credits)
+    return "\n\n".join([
+        TEXT[lang]["machine_intro"], f'<p align="center">{images}</p>',
+        caption + " [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+        "\n".join([TEXT[lang]["machine_head"], *rows]),
+    ])
+
+
 def contributing_block(data: dict) -> str:
     rows = [
         f'| `{label["id"]}` | {label["label"]} / {label["label_zh"]} | {label["meaning"]} |'
@@ -139,6 +167,7 @@ def wanted() -> dict[Path, str]:
         text = splice(text, "glance", glance_block(lang, data), path)
         text = splice(text, "model-loop", loop_block(lang, data), path)
         text = splice(text, "cases", cases_block(lang, data), path)
+        text = splice(text, "machines", machines_block(lang, data), path)
         out[path] = text
     path = ROOT / "CONTRIBUTING.md"
     out[path] = splice(path.read_text(encoding="utf-8"), "model-loop", contributing_block(data), path)

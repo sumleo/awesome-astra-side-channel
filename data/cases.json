@@ -3104,6 +3104,86 @@
       "featured": false
     }
   ],
+  "machine_images": [
+    {
+      "file": "kr3.jpg",
+      "alt": "KR3 R540 robot arm in the payload experiment",
+      "alt_zh": "负载实验中的 KR3 R540 机械臂",
+      "credit": "Bátrla et al. (2026), Fig. 3",
+      "credit_zh": "Bátrla 等 (2026), 图 3",
+      "url": "https://doi.org/10.3390/s26154867"
+    },
+    {
+      "file": "printers.png",
+      "alt": "A1 mini (a) and P1P (b) 3D printers",
+      "alt_zh": "A1 mini (a) 和 P1P (b) 3D 打印机",
+      "credit": "Mahmood et al. (2026), Fig. 1",
+      "credit_zh": "Mahmood 等 (2026), 图 1",
+      "url": "https://doi.org/10.3390/jcs10080390"
+    }
+  ],
+  "machine_datasets": [
+    {
+      "name": "Reachy RENS",
+      "name_zh": "Reachy RENS",
+      "url": "https://huggingface.co/datasets/TwinPeaksTownie/Reachy_RENS",
+      "license": "CC BY 4.0",
+      "question": "Motor sound → motion or speed setting",
+      "question_zh": "电机声音 → 动作或速度档位",
+      "control": "Compare equal lengths at matched loudness. Reordered excerpts share the same source.",
+      "control_zh": "比较时长和响度相同的片段。调换顺序的片段仍来自同一录音。"
+    },
+    {
+      "name": "KR3",
+      "name_zh": "KR3",
+      "url": "https://doi.org/10.5281/zenodo.21456277",
+      "license": "CC BY 4.0",
+      "question": "Joint current → heavier payload",
+      "question_zh": "关节电流 → 哪次负载更重",
+      "control": "Compare lifts within an arm and batch. Hide the masses in the filenames.",
+      "control_zh": "在同一机械臂和批次内比较举升动作。隐藏文件名中的质量。"
+    },
+    {
+      "name": "3D printer audio and vibration",
+      "name_zh": "3D 打印机声音与振动",
+      "url": "https://doi.org/10.5281/zenodo.13329934",
+      "license": "CC BY 4.0",
+      "question": "Recording length, sound or vibration → printed object",
+      "question_zh": "时长、声音或振动 → 打印对象",
+      "control": "Check file length alone before comparing equal windows. Keep duplicate files together.",
+      "control_zh": "先单独检查文件时长, 再比较等长片段。重复文件应分在同一组。"
+    },
+    {
+      "name": "IMAD-DS",
+      "name_zh": "IMAD-DS",
+      "url": "https://doi.org/10.5281/zenodo.12665499",
+      "license": "CC BY-SA 4.0",
+      "question": "Arm sound → load setting",
+      "question_zh": "机械臂声音 → 负载档位",
+      "control": "Compare settings within the same background. Reserve whole recording days for testing.",
+      "control_zh": "在相同背景噪声下比较档位。按录制日期划分测试集。"
+    },
+    {
+      "name": "Object manipulation",
+      "name_zh": "物体操作",
+      "url": "https://doi.org/10.5281/zenodo.6372438",
+      "license": "CC BY 4.0",
+      "question": "Impact sound → container contents",
+      "question_zh": "碰撞声 → 容器内的材料",
+      "control": "Match the motion and recording day. The hand microphone was designed to sense contents.",
+      "control_zh": "匹配动作和录制日期。手部麦克风本来就用于感知内容物。"
+    },
+    {
+      "name": "Indoor surfaces",
+      "name_zh": "室内地面",
+      "url": "https://doi.org/10.17632/j73s4z6mnv.1",
+      "license": "CC BY-NC 4.0",
+      "question": "Chassis acceleration → four or six wheels",
+      "question_zh": "底盘加速度 → 四轮或六轮",
+      "control": "Hold out floor materials and omit motor channels that give away the wheel count.",
+      "control_zh": "留出部分地面材质用于测试, 去掉会直接暴露轮数的电机通道。"
+    }
+  ],
   "related_lists": [
     {
       "name": "cyanseek/awesome-ai-in-the-wild",

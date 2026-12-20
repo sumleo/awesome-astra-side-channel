@@ -265,6 +265,27 @@ Shredded-page assembly works only when strips are spread flat; several geolocati
 
 <!-- cases:end -->
 
+## Robots and 3D printers
+
+<!-- machines:start -->
+
+What could a recording reveal about a machine? These public datasets support the comparisons below. These are research questions, separate from the model test counts.
+
+<p align="center"><img src="assets/machines/kr3.jpg" width="22%" alt="KR3 R540 robot arm in the payload experiment"> <img src="assets/machines/printers.png" width="45%" alt="A1 mini (a) and P1P (b) 3D printers"></p>
+
+KR3 R540 in the load experiment, from [Bátrla et al. (2026), Fig. 3](https://doi.org/10.3390/s26154867). A1 mini and P1P in a separate study, from [Mahmood et al. (2026), Fig. 1](https://doi.org/10.3390/jcs10080390). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+| Public dataset | Signal → hidden state | What to control |
+|---|---|---|
+| [Reachy RENS](https://huggingface.co/datasets/TwinPeaksTownie/Reachy_RENS) (CC BY 4.0) | Motor sound → motion or speed setting | Compare equal lengths at matched loudness. Reordered excerpts share the same source. |
+| [KR3](https://doi.org/10.5281/zenodo.21456277) (CC BY 4.0) | Joint current → heavier payload | Compare lifts within an arm and batch. Hide the masses in the filenames. |
+| [3D printer audio and vibration](https://doi.org/10.5281/zenodo.13329934) (CC BY 4.0) | Recording length, sound or vibration → printed object | Check file length alone before comparing equal windows. Keep duplicate files together. |
+| [IMAD-DS](https://doi.org/10.5281/zenodo.12665499) (CC BY-SA 4.0) | Arm sound → load setting | Compare settings within the same background. Reserve whole recording days for testing. |
+| [Object manipulation](https://doi.org/10.5281/zenodo.6372438) (CC BY 4.0) | Impact sound → container contents | Match the motion and recording day. The hand microphone was designed to sense contents. |
+| [Indoor surfaces](https://doi.org/10.17632/j73s4z6mnv.1) (CC BY-NC 4.0) | Chassis acceleration → four or six wheels | Hold out floor materials and omit motor channels that give away the wheel count. |
+
+<!-- machines:end -->
+
 ## Key coverage and background papers
 
 Selected fact-checks and classic side-channel papers. Full lists (39 coverage articles and 18 papers) live in [cases/references.md](cases/references.md).
@@ -306,4 +327,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) or [open an issue](../../issues/new/choos
 
 ## License
 
-[CC0 1.0](LICENSE). The linked posts and videos belong to their authors.
+[CC0 1.0](LICENSE). The linked posts and videos belong to their authors. The equipment images are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
