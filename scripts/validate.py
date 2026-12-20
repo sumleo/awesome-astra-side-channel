@@ -148,6 +148,56 @@ def check_case_pages(data: dict, errors: list[str]) -> None:
             )
 
 
+def check_machine_datasets(data: dict, errors: list[str]) -> None:
+    """Catch missing translations before the table generator falls back to English."""
+    datasets = data.get("machine_datasets")
+    if not isinstance(datasets, list) or not datasets:
+        errors.append("Expected a non-empty machine_datasets list")
+        return
+    seen = set()
+    for i, record in enumerate(datasets):
+        label = f"machine_datasets[{i}]"
+        if not isinstance(record, dict):
+            errors.append(f"{label}: expected a dataset record")
+            continue
+        for key in ("name", "name_zh", "question", "question_zh", "control", "control_zh", "license"):
+            value = record.get(key)
+            if not isinstance(value, str) or not value.strip() or "|" in value or len(value.splitlines()) != 1:
+                errors.append(f"{label}: expected a single table cell for {key}")
+        url = record.get("url")
+        if not isinstance(url, str) or not re.fullmatch(r"https://[^\s|()]+", url):
+            errors.append(f"{label}: expected an HTTPS dataset link")
+        elif url in seen:
+            errors.append(f"{label}: duplicate dataset link {url}")
+        else:
+            seen.add(url)
+
+
+def check_machine_images(data: dict, errors: list[str]) -> None:
+    """The equipment panel pairs a robot photo with the printer models."""
+    images = data.get("machine_images")
+    if not isinstance(images, list) or len(images) != 2:
+        errors.append("Expected two machine_images for the equipment panel")
+        return
+    for i, photo in enumerate(images):
+        label = f"machine_images[{i}]"
+        if not isinstance(photo, dict):
+            errors.append(f"{label}: expected an image record")
+            continue
+        name = photo.get("file")
+        if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9_-]+[.](jpg|png)", name):
+            errors.append(f"{label}: expected a local JPG or PNG filename")
+        elif not (ROOT / "assets" / "machines" / name).is_file():
+            errors.append(f"{label}: missing assets/machines/{name}")
+        for key in ("alt", "alt_zh", "credit", "credit_zh"):
+            value = photo.get(key)
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f"{label}: missing {key}")
+        url = photo.get("url")
+        if not isinstance(url, str) or not re.fullmatch(r"https://doi[.]org/10[.][0-9]+/[a-zA-Z0-9._/-]+", url):
+            errors.append(f"{label}: expected a source DOI link")
+
+
 def check_tables(errors: list[str]) -> None:
     """The README tables and label definitions are generated from the data."""
     import build_tables
@@ -178,6 +228,8 @@ def main() -> int:
         if "vertexaisearch.cloud.google.com" in json.dumps(case):
             errors.append(f"Unresolved vertexaisearch URL in {cid}")
 
+    check_machine_datasets(data, errors)
+    check_machine_images(data, errors)
     check_model_loop(data, errors)
     check_case_pages(data, errors)
     check_showcase(data, errors)
@@ -226,7 +278,7 @@ def main() -> int:
 
     print(
         f"Validation OK: {len(data['cases'])} cases, {len(data['coverage'])} coverage links, "
-        f"{len(data['papers'])} papers, {len(json_urls)} unique external URLs, "
+        f"{len(data['papers'])} papers, {len(data['machine_datasets'])} machine datasets, {len(json_urls)} unique external URLs, "
         f"{len(en_rows)} README table rows (EN/ZH parity verified)."
     )
     return 0
