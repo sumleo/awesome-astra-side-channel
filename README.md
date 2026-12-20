@@ -288,6 +288,8 @@ KR3 R540 in the load experiment, from [Bátrla et al. (2026), Fig. 3](https://do
 
 Run `python3 scripts/robot_signals.py` to download three Reachy WAVs and the KR3 ZIP into memory. It reports the peak loudness rhythm in Hz for one set of clips and compares current on joint A2 for pairs of lifts one or eight mass ranks apart within each batch. Rhythm is a proxy for the speed setting. Both comparisons reuse the same lifts.
 
+For the printer comparison, run `python3 scripts/print_duration.py /path/to/archives/[0-9][0-9]_*.zip` on the twelve original numbered ZIPs. The script excludes every copy of repeated MP3s, then predicts each held-out file’s object from the closest recording length on the same printer. Ties across labels count as errors. Recording length can include time outside the print.
+
 ## Key coverage and background papers
 
 Selected fact-checks and classic side-channel papers. Full lists (39 coverage articles and 18 papers) live in [cases/references.md](cases/references.md).
