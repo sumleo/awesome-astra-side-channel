@@ -404,6 +404,10 @@ html:lang(zh) .entry h3 { letter-spacing: 0; }
 .read-block h3 { margin: 0 0 0.5rem; font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.015em; }
 html:lang(zh) .read-block h3 { letter-spacing: 0; }
 .read-block p { max-width: 36em; margin: 0 0 0.75rem; }
+.equipment { margin: 1rem 0; }
+.equipment div { display: grid; grid-template-columns: 1fr 2.06fr; gap: 0.5rem; align-items: center; }
+.equipment img { display: block; width: 100%; height: auto; }
+.equipment figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--ink-2); }
 .read-block ul { margin: 0; padding: 0; list-style: none; }
 .read-block li { padding-block: 0.65rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .read-block .sub { display: block; color: var(--ink-2); font-size: 0.9375rem; }
