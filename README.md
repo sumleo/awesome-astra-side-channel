@@ -267,7 +267,7 @@ Shredded-page assembly works only when strips are spread flat; several geolocati
 
 ## Key coverage and background papers
 
-Selected fact-checks and classic side-channel papers. Full lists (26 coverage articles and 15 papers) live in [cases/references.md](cases/references.md).
+Selected fact-checks and classic side-channel papers. Full lists (39 coverage articles and 18 papers) live in [cases/references.md](cases/references.md).
 
 | Coverage / Fact-check | Takeaway |
 |---|---|
@@ -288,6 +288,8 @@ Selected fact-checks and classic side-channel papers. Full lists (26 coverage ar
 | [WritingHacker: Audio-based Eavesdropping of Handwriting via Mobile Devices](https://dl.acm.org/doi/10.1145/2971648.2971681) | Yu, Jin and Nahrstedt (ACM UbiComp 2016) | Handwriting inferred from pen-on-paper sound |
 | [Beware, Your Hands Reveal Your Secrets!](https://dl.acm.org/doi/10.1145/2660267.2660360) | Shukla et al. (ACM CCS 2014) | Mobile PIN inference from hand kinematics |
 | [iSpy: Automatic Reconstruction of Typed Input from Compromising Reflections](https://dl.acm.org/doi/10.1145/2046707.2046769) | Raguram et al. (ACM CCS 2011) | Screen reflections in glasses and eyes |
+| [Fingerprinting Robot Movements via Acoustic Side Channel](https://arxiv.org/abs/2209.10240) | Shah, Ahmed and Nagaraja (arXiv 2022) | Robot movements classified from smartphone audio |
+| [Side-Channel Attacks Survive Noise Cancellation in 3D Printers](https://arxiv.org/abs/2606.13952v2) | Yocam et al. (arXiv 2026) | Print identification from recording length, sound and vibration under different time controls |
 
 ## Related lists
 

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "categories": [
     {
       "id": "handwriting",
@@ -3061,6 +3061,36 @@
       "url": "https://dl.acm.org/doi/10.1145/2976749.2978300",
       "note": "3D-printed geometry recovered from acoustic/sensor leaks",
       "note_zh": "从声学与传感器侧信道还原 3D 打印模型",
+      "featured": false
+    },
+    {
+      "title": "Fingerprinting Robot Movements via Acoustic Side Channel",
+      "authors": "Shah, Ahmed and Nagaraja",
+      "venue": "arXiv",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2209.10240",
+      "note": "Robot movements classified from smartphone audio",
+      "note_zh": "用智能手机录音识别机器人动作",
+      "featured": true
+    },
+    {
+      "title": "Side-Channel Attacks Survive Noise Cancellation in 3D Printers",
+      "authors": "Yocam et al.",
+      "venue": "arXiv",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2606.13952v2",
+      "note": "Print identification from recording length, sound and vibration under different time controls",
+      "note_zh": "在不同时间限制下, 分别用录音时长、声音和振动识别打印对象",
+      "featured": true
+    },
+    {
+      "title": "Making Sense of Audio Vibration for Liquid Height Estimation in Robotic Pouring",
+      "authors": "Liang et al.",
+      "venue": "arXiv",
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1903.00650",
+      "note": "A robot uses sound to control liquid height during pouring, an example of intentional sensing",
+      "note_zh": "机器人用声音控制倾倒时的液面高度, 属于主动设计的感知任务",
       "featured": false
     },
     {

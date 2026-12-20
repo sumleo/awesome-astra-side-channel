@@ -267,7 +267,7 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 ## 核心报道与背景论文
 
-精选事实核查与经典侧信道论文。完整列表(26 篇报道与 15 篇论文)见 [cases/references.md](cases/references.md)。
+精选事实核查与经典侧信道论文。完整列表(39 篇报道与 18 篇论文)见 [cases/references.md](cases/references.md)。
 
 | 报道 / 事实核查 | 要点 |
 |---|---|
@@ -288,6 +288,8 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [WritingHacker: Audio-based Eavesdropping of Handwriting via Mobile Devices](https://dl.acm.org/doi/10.1145/2971648.2971681) | Yu, Jin and Nahrstedt (ACM UbiComp 2016) | 通过纸笔摩擦声窃听手写内容 |
 | [Beware, Your Hands Reveal Your Secrets!](https://dl.acm.org/doi/10.1145/2660267.2660360) | Shukla et al. (ACM CCS 2014) | 从手机输入时的手部动作推断 PIN 码 |
 | [iSpy: Automatic Reconstruction of Typed Input from Compromising Reflections](https://dl.acm.org/doi/10.1145/2046707.2046769) | Raguram et al. (ACM CCS 2011) | 从眼镜与眼球反光还原输入 |
+| [Fingerprinting Robot Movements via Acoustic Side Channel](https://arxiv.org/abs/2209.10240) | Shah, Ahmed and Nagaraja (arXiv 2022) | 用智能手机录音识别机器人动作 |
+| [Side-Channel Attacks Survive Noise Cancellation in 3D Printers](https://arxiv.org/abs/2606.13952v2) | Yocam et al. (arXiv 2026) | 在不同时间限制下, 分别用录音时长、声音和振动识别打印对象 |
 
 ## 相关列表
 
