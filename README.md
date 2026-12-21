@@ -265,9 +265,34 @@ Shredded-page assembly works only when strips are spread flat; several geolocati
 
 <!-- cases:end -->
 
+## Robots and 3D printers
+
+<!-- machines:start -->
+
+What could a recording reveal about a machine? These public datasets support the comparisons below. These are research questions, separate from the model test counts.
+
+<p align="center"><img src="assets/machines/kr3.jpg" width="22%" alt="KR3 R540 robot arm in the payload experiment"> <img src="assets/machines/printers.png" width="45%" alt="A1 mini (a) and P1P (b) 3D printers"></p>
+
+KR3 R540 in the load experiment, from [Bátrla et al. (2026), Fig. 3](https://doi.org/10.3390/s26154867). A1 mini and P1P in a separate study, from [Mahmood et al. (2026), Fig. 1](https://doi.org/10.3390/jcs10080390). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+| Public dataset | Signal → hidden state | What to control |
+|---|---|---|
+| [Reachy RENS](https://huggingface.co/datasets/TwinPeaksTownie/Reachy_RENS) (CC BY 4.0) | Motor sound → motion or speed setting | Compare equal lengths at matched loudness. Reordered excerpts share the same source. |
+| [KR3](https://doi.org/10.5281/zenodo.21456277) (CC BY 4.0) | Joint current → heavier payload | Compare lifts within an arm and batch. Hide the masses in the filenames. |
+| [3D printer audio and vibration](https://doi.org/10.5281/zenodo.13329934) (CC BY 4.0) | Recording length, sound or vibration → printed object | Check file length alone before comparing equal windows. Keep duplicate files together. |
+| [IMAD-DS](https://doi.org/10.5281/zenodo.12665499) (CC BY-SA 4.0) | Arm sound → load setting | Compare settings within the same background. Reserve whole recording days for testing. |
+| [Object manipulation](https://doi.org/10.5281/zenodo.6372438) (CC BY 4.0) | Impact sound → container contents | Match the motion and recording day. The hand microphone was designed to sense contents. |
+| [Indoor surfaces](https://doi.org/10.17632/j73s4z6mnv.1) (CC BY-NC 4.0) | Chassis acceleration → four or six wheels | Hold out floor materials and omit motor channels that give away the wheel count. |
+
+<!-- machines:end -->
+
+Run `python3 scripts/robot_signals.py` to download three Reachy WAVs and the KR3 ZIP into memory. It reports the peak loudness rhythm in Hz for one set of clips and compares current on joint A2 for pairs of lifts one or eight mass ranks apart within each batch. Rhythm is a proxy for the speed setting. Both comparisons reuse the same lifts.
+
+For the printer comparison, run `python3 scripts/print_duration.py /path/to/archives/[0-9][0-9]_*.zip` on the twelve original numbered ZIPs. The script excludes every copy of repeated MP3s, then predicts each held-out file’s object from the closest recording length on the same printer. Ties across labels count as errors. Recording length can include time outside the print.
+
 ## Key coverage and background papers
 
-Selected fact-checks and classic side-channel papers. Full lists (26 coverage articles and 15 papers) live in [cases/references.md](cases/references.md).
+Selected fact-checks and classic side-channel papers. Full lists (39 coverage articles and 18 papers) live in [cases/references.md](cases/references.md).
 
 | Coverage / Fact-check | Takeaway |
 |---|---|
@@ -288,6 +313,8 @@ Selected fact-checks and classic side-channel papers. Full lists (26 coverage ar
 | [WritingHacker: Audio-based Eavesdropping of Handwriting via Mobile Devices](https://dl.acm.org/doi/10.1145/2971648.2971681) | Yu, Jin and Nahrstedt (ACM UbiComp 2016) | Handwriting inferred from pen-on-paper sound |
 | [Beware, Your Hands Reveal Your Secrets!](https://dl.acm.org/doi/10.1145/2660267.2660360) | Shukla et al. (ACM CCS 2014) | Mobile PIN inference from hand kinematics |
 | [iSpy: Automatic Reconstruction of Typed Input from Compromising Reflections](https://dl.acm.org/doi/10.1145/2046707.2046769) | Raguram et al. (ACM CCS 2011) | Screen reflections in glasses and eyes |
+| [Fingerprinting Robot Movements via Acoustic Side Channel](https://arxiv.org/abs/2209.10240) | Shah, Ahmed and Nagaraja (arXiv 2022) | Robot movements classified from smartphone audio |
+| [Side-Channel Attacks Survive Noise Cancellation in 3D Printers](https://arxiv.org/abs/2606.13952v2) | Yocam et al. (arXiv 2026) | Print identification from recording length, sound and vibration under different time controls |
 
 ## Related lists
 
@@ -304,4 +331,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) or [open an issue](../../issues/new/choos
 
 ## License
 
-[CC0 1.0](LICENSE). The linked posts and videos belong to their authors.
+[CC0 1.0](LICENSE). The linked posts and videos belong to their authors. The equipment images are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

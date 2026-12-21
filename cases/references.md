@@ -66,4 +66,7 @@ All media roundups, independent fact-checks, and related security papers referen
 | [VisiSploit: An Optical Covert-Channel to Leak Data through an Air-Gap](https://arxiv.org/abs/1607.03946) | Guri, Zadov and Elovici | arXiv | 2016 | Optical data exfiltration from displays |
 | [Listen to Your Key: Towards Acoustics-based Physical Key Inference (SpiKey)](https://dl.acm.org/doi/10.1145/3376897.3377853) | Ramesh, Ramprasad and Han | ACM HotMobile | 2020 | Physical key bitting inferred from insertion acoustics |
 | [My Smartphone Knows What You Print](https://dl.acm.org/doi/10.1145/2976749.2978300) | Song et al. | ACM CCS | 2016 | 3D-printed geometry recovered from acoustic/sensor leaks |
+| [Fingerprinting Robot Movements via Acoustic Side Channel](https://arxiv.org/abs/2209.10240) | Shah, Ahmed and Nagaraja | arXiv | 2022 | Robot movements classified from smartphone audio |
+| [Side-Channel Attacks Survive Noise Cancellation in 3D Printers](https://arxiv.org/abs/2606.13952v2) | Yocam et al. | arXiv | 2026 | Print identification from recording length, sound and vibration under different time controls |
+| [Making Sense of Audio Vibration for Liquid Height Estimation in Robotic Pouring](https://arxiv.org/abs/1903.00650) | Liang et al. | arXiv | 2019 | A robot uses sound to control liquid height during pouring, an example of intentional sensing |
 | [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | OpenAI | Launch post | 2026 | OpenAI's model launch post |
