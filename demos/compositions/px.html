@@ -26,9 +26,9 @@
   <div id="root" data-composition-id="px" data-width="1280" data-height="720">
     <div id="px-scene" class="d-scene clip" data-start="0" data-duration="10" data-track-index="0">
       <div class="d-head">
-        <span class="d-title" data-zh="马赛克">Pixelation</span>
-        <span class="d-credit" data-zh="原型：coolfan 在 V2EX 的测试，12 月 15 日">after coolfan’s test on V2EX, Dec 15</span>
-        <span class="d-illus" data-zh="示意动画，非原视频">Illustration, not the footage</span>
+        <span class="d-title" data-es="Pixelado" data-zh="马赛克">Pixelation</span>
+        <span class="d-credit" data-es="Prueba de coolfan en V2EX, 15 dic" data-zh="原型：coolfan 在 V2EX 的测试，12 月 15 日">after coolfan’s test on V2EX, Dec 15</span>
+        <span class="d-illus" data-es="Recreación ilustrativa" data-zh="示意动画，非原视频">Illustration, not the footage</span>
       </div>
 
       <div class="d-stage" data-layout-allow-overflow>
@@ -40,18 +40,18 @@
           <div class="px-card" style="left: 584px; top: 66px; width: 182px; height: 162px">
             <div class="px-bits" id="px-ref" style="left: 46px; top: 18px"></div>
           </div>
-          <div id="px-ref-label" data-zh="同字体，没打码">same font, clear</div>
-          <div class="d-tag d-tag-seen" style="left: 34px; top: 20px"><i></i><span data-zh="给了它：一张打码图，加一个没打码的数字">Given: a mosaic and one clear digit</span></div>
+          <div id="px-ref-label" data-es="misma fuente" data-zh="同字体，没打码">same font, clear</div>
+          <div class="d-tag d-tag-seen" style="left: 34px; top: 20px"><i></i><span data-es="Ve el mosaico y una cifra nítida" data-zh="给了它：一张打码图，加一个没打码的数字">Given: a mosaic and one clear digit</span></div>
         </div>
-        <div class="d-tag d-tag-unseen" style="left: 20px; top: 246px"><span data-zh="没给它看：这 4 位数字">Never shown: the 4 digits</span></div>
+        <div class="d-tag d-tag-unseen" style="left: 20px; top: 246px"><span data-es="4 cifras ocultas" data-zh="没给它看：这 4 位数字">Never shown: the 4 digits</span></div>
 
         <div id="px-work">
-          <div id="px-how" data-zh="Astra 把每个数都打一遍码，再和原图比">Astra pixelates every number and compares</div>
+          <div id="px-how" data-es="Astra pixela cada número y lo compara" data-zh="Astra 把每个数都打一遍码，再和原图比">Astra pixelates every number and compares</div>
           <div class="px-bits" id="px-guess" style="left: 30px; top: 84px"></div>
           <div class="px-arrow" style="left: 268px">→</div>
           <div class="px-bits" id="px-guess-mosaic" style="left: 328px; top: 84px"></div>
           <div id="px-score" class="d-mono">0%</div>
-          <div id="px-score-label" data-zh="吻合度">match</div>
+          <div id="px-score-label" data-es="acierto" data-zh="吻合度">match</div>
           <div id="px-count"></div>
           <div id="px-bar"><i></i></div>
         </div>
@@ -59,9 +59,9 @@
 
       <div class="d-side">
         <div class="d-bubble" id="px-bubble">
-          <span class="d-bubble-label" data-zh="Astra 的回答">Astra’s answer</span>
+          <span class="d-bubble-label" data-es="Respuesta de Astra" data-zh="Astra 的回答">Astra’s answer</span>
           <strong class="d-mono">7392</strong>
-          <span id="px-sub" data-zh="用时约 3 分钟">in about 3 minutes</span>
+          <span id="px-sub" data-es="en unos 3 minutos" data-zh="用时约 3 分钟">in about 3 minutes</span>
         </div>
       </div>
     </div>
@@ -71,7 +71,7 @@
     (function () {
       var D = window.DEMO;
       var scene = D.setup("px-scene");
-      var zh = D.isZh();
+      var lang = D.language();
       var ANSWER = 7392;
 
       // A 5x7 dot font. Each digit sits in an 11x16 cell at double size,
@@ -161,8 +161,8 @@
         score.style.color = found ? "#1F6B3A" : "#453D33";
         bar.style.transform = "scaleX(" + m.toFixed(4) + ")";
         bar.style.background = found ? "#4E9A5B" : "#BD5A38";
-        var shown = (n + 1).toLocaleString("en-US");
-        count.textContent = zh ? "第 " + shown + " 个，共 10,000 个" : "number " + shown + " of 10,000";
+        var shown = (n + 1).toLocaleString(lang === "es" ? "es-ES" : "en-US");
+        count.textContent = lang === "es" ? "n.º " + shown + " de 10 000" : lang === "zh" ? "第 " + shown + " 个，共 10,000 个" : "number " + shown + " of 10,000";
 
         // Once it matches, the mosaic gives way to the digits under it.
         var reveal = D.seg(t, 4.7, 5.2);

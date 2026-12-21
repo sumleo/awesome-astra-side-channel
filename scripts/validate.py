@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate data/cases.json, Markdown links/anchors, README/README.zh-CN parity,
+"""Validate data/cases.json, Markdown links/anchors, README language parity,
 and the showcase (videos, illustrations and the generated blocks that show them)."""
 
 from __future__ import annotations
@@ -75,10 +75,10 @@ def check_showcase(data: dict, errors: list[str]) -> None:
         drawn.add(cid)
         if cid not in case_ids:
             errors.append(f'"demos" names an unknown case: {cid}')
-        for suffix in (".gif", ".mp4", ".jpg", ".zh.gif", ".zh.mp4", ".zh.jpg"):
+        for suffix in (".gif", ".mp4", ".jpg", ".zh.gif", ".zh.mp4", ".zh.jpg", ".es.gif", ".es.mp4", ".es.jpg"):
             if not (ROOT / "assets" / "demos" / (cid + suffix)).exists():
                 errors.append(f"Missing assets/demos/{cid}{suffix}: run python3 scripts/render_demos.py")
-        for key in ("alt", "alt_zh"):
+        for key in ("alt", "alt_zh", "alt_es"):
             if not demo.get(key):
                 errors.append(f'"demos" entry for {cid} has no {key} (the description read out by screen readers)')
 
@@ -146,6 +146,43 @@ def check_case_pages(data: dict, errors: list[str]) -> None:
                 f"{file}#{case['id']}: the **Model in the loop:** line for this entry "
                 f"(one line, under its **Models:** line) should read ({HOW_TO}):\n    {want}"
             )
+
+
+def check_translations(data: dict, errors: list[str]) -> None:
+    """Require translated text and preserve the order and targets of source links."""
+    fields = {
+        "categories": "title what_is_hidden verdict",
+        "model_loop_labels": "label meaning",
+        "cases": "title date given hidden short_input result short_result caveat",
+        "coverage": "title note",
+        "papers": "note",
+        "related_lists": "note",
+        "machine_datasets": "name question control",
+        "machine_images": "alt credit",
+        "demos": "alt",
+    }
+    for group, names in fields.items():
+        for i, record in enumerate(data.get(group) or []):
+            if not isinstance(record, dict):
+                continue  # invalid records are reported separately
+            label = record.get("id", f"{group}[{i}]")
+            keys = set(names.split()) | {key[:-3] for key in record if key.endswith("_zh")}
+            if record.get("model_loop_note"):
+                keys.add("model_loop_note")
+            for key in sorted(keys):
+                for suffix in ("", "_zh", "_es"):
+                    value = record.get(key + suffix)
+                    if not isinstance(value, str) or not value.strip():
+                        errors.append(f"{label}: missing {key}{suffix}")
+                    elif "|" in value or len(value.splitlines()) != 1:
+                        errors.append(f"{label}: expected one Markdown cell for {key}{suffix}")
+            if group == "cases":
+                links = record.get("more_links", {})
+                translated = record.get("more_links_es", {})
+                if (not isinstance(translated, dict) or not isinstance(links, dict)
+                        or any(not name.strip() for name in translated)
+                        or list(translated.values()) != list(links.values())):
+                    errors.append(f"{label}: more_links_es must preserve every URL in order")
 
 
 def check_machine_datasets(data: dict, errors: list[str]) -> None:
@@ -228,6 +265,7 @@ def main() -> int:
         if "vertexaisearch.cloud.google.com" in json.dumps(case):
             errors.append(f"Unresolved vertexaisearch URL in {cid}")
 
+    check_translations(data, errors)
     check_machine_datasets(data, errors)
     check_machine_images(data, errors)
     check_model_loop(data, errors)
@@ -240,7 +278,9 @@ def main() -> int:
     md_files = [
         ROOT / "README.md",
         ROOT / "README.zh-CN.md",
+        ROOT / "README.es.md",
         ROOT / "CONTRIBUTING.md",
+        ROOT / "CONTRIBUTING.es.md",
         *sorted((ROOT / "cases").glob("*.md")),
         *sorted((ROOT / "assets").rglob("*.md")),
     ]
@@ -250,21 +290,27 @@ def main() -> int:
             errors.append(f"Unresolved vertexaisearch URL in {md.relative_to(ROOT)}")
         check_local_links(md, errors)
 
-    # Check README.md vs README.zh-CN.md parity
-    en = (ROOT / "README.md").read_text(encoding="utf-8")
-    zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
-    en_urls = set(re.findall(r"https?://[^\s\)\]>]+", en))
-    zh_urls = set(re.findall(r"https?://[^\s\)\]>]+", zh))
-    if en_urls != zh_urls:
-        errors.append(f"EN/ZH URL mismatch: EN-only={en_urls - zh_urls}, ZH-only={zh_urls - en_urls}")
+    # Only the Spanish project page differs. External sources must be identical.
+    def readme_urls(text):
+        site = "https://sumleo.github.io/awesome-astra-side-channel/"
+        return set(re.findall(r"https?://[^\s\)\]>]+", text.replace(site + "es/", site)))
 
-    en_rows = [l for l in en.splitlines() if l.startswith("| ") and not l.startswith("|---")]
-    zh_rows = [l for l in zh.splitlines() if l.startswith("| ") and not l.startswith("|---")]
-    if len(en_rows) != len(zh_rows):
-        errors.append(f"EN/ZH table row count mismatch: EN={len(en_rows)} vs ZH={len(zh_rows)}")
+    def row_count(text):
+        return sum(line.startswith("| ") for line in text.splitlines())
+
+    en = (ROOT / "README.md").read_text(encoding="utf-8")
+    en_urls = readme_urls(en)
+    for name in ("README.zh-CN.md", "README.es.md"):
+        translated = (ROOT / name).read_text(encoding="utf-8")
+        urls = readme_urls(translated)
+        if en_urls != urls:
+            errors.append(f"{name} URL mismatch: missing={en_urls - urls}, extra={urls - en_urls}")
+        if row_count(en) != row_count(translated):
+            errors.append(f"{name} has {row_count(translated)} table rows, expected {row_count(en)}")
 
     # Verify every URL in data/cases.json appears in README.md or cases/*.md
-    all_md_text = en + "\n" + "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "cases").glob("*.md"))
+    english = [p for p in (ROOT / "cases").glob("*.md") if not p.name.endswith(".es.md")]
+    all_md_text = en + "\n" + "\n".join(p.read_text(encoding="utf-8") for p in english)
     all_md_urls = set(re.findall(r"https?://[^\s\)\]>]+", all_md_text))
     json_urls = set(re.findall(r"https?://[^\s\"<>]+", json.dumps(data)))
     missing_from_md = json_urls - all_md_urls
@@ -279,7 +325,7 @@ def main() -> int:
     print(
         f"Validation OK: {len(data['cases'])} cases, {len(data['coverage'])} coverage links, "
         f"{len(data['papers'])} papers, {len(data['machine_datasets'])} machine datasets, {len(json_urls)} unique external URLs, "
-        f"{len(en_rows)} README table rows (EN/ZH parity verified)."
+        f"{row_count(en)} README table rows (EN/ZH/ES parity verified)."
     )
     return 0
 

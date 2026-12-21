@@ -1,4 +1,4 @@
-# Builds the website from data/, the two READMEs and images and videos in
+# Builds the website from data/, the three READMEs and images and videos in
 # assets/, and publishes it to GitHub Pages. Edit those files and the
 # page follows on the next push.
 # On pull requests it only checks that the site still builds.
@@ -13,6 +13,7 @@ on:
       - assets/machines/**
       - README.md
       - README.zh-CN.md
+      - README.es.md
       - site/**
       - .github/workflows/pages.yml
   pull_request:
@@ -22,6 +23,7 @@ on:
       - assets/machines/**
       - README.md
       - README.zh-CN.md
+      - README.es.md
       - site/**
       - .github/workflows/pages.yml
   workflow_dispatch:

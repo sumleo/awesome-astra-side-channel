@@ -6,13 +6,13 @@
 Nothing on the page is typed in twice. Content comes from:
 
   data/cases.json   every test, the groups they belong to, coverage,
-                    papers and related lists (English and Chinese), plus
+                    papers and related lists (English, Chinese and Spanish), plus
                     which tests open the page ("showcase") and which have
                     an illustration ("demos", rendered into assets/demos/)
   data/media.json   where each test's original video lives, written by
                     scripts/fetch_media.py; the page plays it from there
-  README.md and     the headline, the intro paragraph, the contributing
-  README.zh-CN.md   rules and the license line
+  README files      the headline, the intro paragraph, the contributing
+                    rules and the license line
 
 To change what the page says, edit those files. This script only adds
 the page furniture (labels, the explainer) kept in TEXT below, and it
@@ -41,16 +41,14 @@ OUT = ROOT / "_site"
 REPO_URL = "https://github.com/sumleo/awesome-astra-side-channel"
 SITE_URL = "https://sumleo.github.io/awesome-astra-side-channel/"
 
-SOURCES = {"en": "README.md", "zh": "README.zh-CN.md"}
+SOURCES = {"en": "README.md", "zh": "README.zh-CN.md", "es": "README.es.md"}
 
 # Page text that lives in neither the dataset nor the READMEs.
 TEXT = {
     "en": {
         "html_lang": "en",
         "path": "",
-        "other": "zh",
-        "other_name": "中文",
-        "other_code": "zh-Hans",
+        "name": "English",
         "skip": "Skip to the tests",
         "browse": "See all {n} tests",
         "what": "What is a side channel?",
@@ -111,9 +109,7 @@ TEXT = {
     "zh": {
         "html_lang": "zh-Hans",
         "path": "zh/",
-        "other": "en",
-        "other_name": "English",
-        "other_code": "en",
+        "name": "中文",
         "skip": "跳到测试列表",
         "browse": "看全部 {n} 条测试",
         "what": "什么是侧信道?",
@@ -170,6 +166,67 @@ TEXT = {
         "loop_item": "{label}({count})",
         "loop_tag": "模型要一直参与:{label}",
         "loop_sep": "。",
+    },
+    "es": {
+        "html_lang": "es",
+        "path": "es/",
+        "name": "Español",
+        "skip": "Ir a las pruebas",
+        "browse": "Ver las {n} pruebas",
+        "what": "¿Qué es un canal lateral?",
+        "demo_alt": "Ilustración. Solo se ve la mitad superior de un bolígrafo que escribe «Hello World» fuera de plano.",
+        "seen": "En cámara",
+        "trail": "Trayectoria del bolígrafo",
+        "unseen": "Fuera de plano",
+        "bubble_label": "Respuesta de Astra",
+        "bubble_text": "«Hello World»",
+        "caption": "Ilustración de [la prueba de Kai](#kai-hello-world). Solo se veían la mano y la parte superior del bolígrafo.",
+        "explain_h": "En un minuto",
+        "q_side": "¿Qué es un canal lateral?",
+        "a_side": "Es una vía indirecta por la que se revela información oculta. Aunque la respuesta quede fuera de plano, la grabación puede captar el movimiento del bolígrafo, el sonido de las teclas o un reflejo en un ojo. Esas pistas pueden bastar para deducir la respuesta.",
+        "q_list": "¿Qué encontrarás aquí?",
+        "a_list": "{n} pruebas en {groups} categorías, cada una con un enlace a la publicación original. Explicamos qué recibió el modelo, qué se le ocultó, cómo respondió y qué limitaciones tiene la prueba.",
+        "cats": "Ir a una categoría",
+        "count": "{n} pruebas",
+        "count_one": "1 prueba",
+        "group_hidden": "Información oculta ·",
+        "given": "Qué recibió",
+        "kept": "Qué se ocultó",
+        "caveat": "Limitaciones ·",
+        "models": "Modelos ·",
+        "source": "Publicación original",
+        "more": "Ver {n} pruebas más",
+        "more_one": "Ver otra prueba",
+        "reading_h": "Para profundizar",
+        "coverage_h": "Artículos y verificaciones",
+        "papers_h": "Estudios de referencia",
+        "papers_lead": "La literatura de seguridad lleva años describiendo estos ataques con sistemas entrenados para cada tarea. La novedad es que un modelo de propósito general intente realizarlos a partir de una instrucción.",
+        "machines_h": "Robots e impresoras 3D",
+        "machines_caption": "KR3 R540 en el experimento de carga, según {}. A1 mini y P1P en otro estudio, según {}.",
+        "machines_lead": "Estos conjuntos de datos públicos permiten hacer comparaciones controladas. Las preguntas siguientes quedan fuera del recuento de pruebas con modelos.",
+        "related_h": "Listas relacionadas",
+        "all_refs": "Ver los {coverage} artículos y los {papers} estudios",
+        "submit": "Enviar una prueba",
+        "updated": "Última actualización de los datos el {date}.",
+        "built": "Esta página se genera a partir de [data/cases.json](data/cases.json) y del [README](README.es.md). Puedes editar la lista en [GitHub](.).",
+        "site_nav": "Navegación del sitio",
+        "watch_h": "Las pruebas en vídeo",
+        "watch_lead": "Aquí puedes ver los vídeos originales de X, YouTube y Bilibili. Cuando no hay vídeo, una ilustración recrea la prueba.",
+        "watch_count": "Puedes reproducir el vídeo original de {n} de las {total} pruebas en esta página.",
+        "play_label": "Reproducir en {where} · {title}",
+        "open_on": "Abrir en {where}",
+        "where_x": "X",
+        "where_youtube": "YouTube",
+        "where_bilibili": "Bilibili",
+        "illus": "Ilustración",
+        "watch_here": "Ver aquí",
+        "watch_close": "Cerrar el vídeo",
+        "how_caption": "Ilustración de la prueba · {link}",
+        "q_loop": "¿Hay que enviar cada nueva grabación al modelo?",
+        "a_loop": "La etiqueta refleja lo que describe la fuente. No evalúa la fiabilidad del resultado.",
+        "loop_item": "{label} ({count})",
+        "loop_tag": "¿Interviene el modelo? {label}",
+        "loop_sep": ". ",
     },
 }
 
@@ -306,7 +363,7 @@ def polish_zh(md):
     return _restore_urls(s, urls)
 
 
-POLISH = {"en": polish_en, "zh": polish_zh}
+POLISH = {"en": polish_en, "zh": polish_zh, "es": lambda text: text}
 
 
 # -------------------------------------------------------------- rendering
@@ -380,7 +437,7 @@ def render_page(lang, readme, data, template, version, videos):
 
     def loc(obj, key):
         """A field in the page's language, falling back to English."""
-        value = obj.get(f"{key}_zh") if lang == "zh" else None
+        value = obj.get(f"{key}_{lang}")
         return fix(str(value or obj.get(key, "")))
 
     def count_text(n):
@@ -396,7 +453,7 @@ def render_page(lang, readme, data, template, version, videos):
     by_id = {c["id"]: c for c in cases}
     # An illustration only stands in where there is no original video.
     demos = {d["case"]: d for d in data.get("demos", []) if d["case"] in by_id and d["case"] not in videos}
-    suffix = ".zh" if lang == "zh" else ""
+    suffix = f".{lang}" if lang != "en" else ""
 
     def where(video):
         return t["where_" + video["platform"]]
@@ -463,7 +520,7 @@ def render_page(lang, readme, data, template, version, videos):
         )
 
     # --- the one-minute explainer
-    intro = [fix(p) for p in readme["intro"]]
+    lede = fix(readme["intro"][0])
     def qa_item(question, answer, id_=""):
         attr = f' id="{esc(id_)}"' if id_ else ""
         return f"<div{attr}><dt>{esc(question)}</dt><dd>{answer}</dd></div>"
@@ -487,7 +544,7 @@ def render_page(lang, readme, data, template, version, videos):
     # --- the groups of tests
     def render_case(case):
         who = ("\uff0c" if lang == "zh" else ", ").join(x for x in (loc(case, "author"), loc(case, "date")) if x)
-        models = case.get("models") or []
+        models = case.get(f"models_{lang}") or case.get("models") or []
         models_html = ""
         if models and models != ["GPT-6.3 Astra"]:
             joined = ("\u3001" if lang == "zh" else ", ").join(models)
@@ -507,7 +564,8 @@ def render_page(lang, readme, data, template, version, videos):
                 f'<a class="watch-here" {play_attrs(case, video)} data-close="{esc(t["watch_close"])}">'
                 f'{PLAY}<span>{esc(t["watch_here"])}</span></a>'
             ))
-        links += [anchor(url, esc(fix(name))) for name, url in (case.get("more_links") or {}).items()]
+        more_links = case.get(f"more_links_{lang}") or case.get("more_links") or {}
+        links += [anchor(url, esc(fix(name))) for name, url in more_links.items()]
         return (
             f'<li class="entry" id="{esc(case["id"])}">'
             f'<div class="entry-body"><h3>{inline(loc(case, "title"))}</h3>'
@@ -586,7 +644,7 @@ def render_page(lang, readme, data, template, version, videos):
         for r in data.get("related_lists", [])
     )
     all_refs = anchor(
-        repo_link("cases/references.md"),
+        repo_link("cases/references.es.md" if lang == "es" else "cases/references.md"),
         esc(t["all_refs"].format(coverage=len(data.get("coverage", [])), papers=len(data.get("papers", [])))),
     )
     reading = [
@@ -605,13 +663,18 @@ def render_page(lang, readme, data, template, version, videos):
     footer = [render_blocks(license_sec["blocks"], fix)] if license_sec else []
     footer.append(f'<p>{esc(t["updated"].format(date=data.get("updated", "")))} {inline(t["built"])}</p>')
 
+    languages = "\n      ".join(
+        f'<a href="{base}{other["path"]}" lang="{other["html_lang"]}" '
+        f'hreflang="{other["html_lang"]}" data-set-lang="{code}">{other["name"]}</a>'
+        for code, other in TEXT.items() if code != lang
+    )
     redirect = ""
     if lang == "en":
-        # Send Chinese-language browsers to /zh/ on their first visit.
-        # Picking a language by hand (see app.js) turns this off.
+        # Only redirect on the first visit. A manual choice disables detection.
         redirect = (
-            "<script>try{if(!localStorage.getItem('lang')&&/^zh\\b/i.test(navigator.language||''))"
-            "location.replace('zh/'+location.hash)}catch(e){}</script>"
+            "<script>try{var lang=(navigator.language||'').split('-')[0].toLowerCase();"
+            "if(!localStorage.getItem('lang')&&(lang==='zh'||lang==='es'))"
+            "location.replace(lang+'/'+location.search+location.hash)}catch(e){}</script>"
         )
 
     title, tagline = fix(readme["title"]), fix(readme["tagline"])
@@ -621,21 +684,19 @@ def render_page(lang, readme, data, template, version, videos):
         "version": version,
         "page_title": esc(f"{title} | {tagline}"),
         "og_title": esc(tagline),
-        "description": esc(plain(intro[0]) if intro else tagline),
+        "description": esc(plain(lede)),
         "canonical": SITE_URL + t["path"],
         "url_en": SITE_URL,
         "url_zh": SITE_URL + "zh/",
+        "url_es": SITE_URL + "es/",
         "site_url": SITE_URL,
         "repo_url": REPO_URL,
         "redirect": redirect,
         "site_name": esc(title),
         "home": "./",
-        "other_href": "../" if lang == "zh" else "zh/",
-        "other": t["other"],
-        "other_name": t["other_name"],
-        "other_code": t["other_code"],
+        "languages": languages,
         "h1": headline(tagline),
-        "lede": inline(intro[0]) if intro else "",
+        "lede": inline(lede),
         "browse": esc(t["browse"].format(n=total)),
         "caption": inline(t["caption"]),
         "watch": watch,
@@ -688,7 +749,7 @@ def main():
     for demo in data.get("demos", []):
         if demo["case"] in videos:
             continue  # the original video is shown instead
-        for suffix in (".mp4", ".jpg", ".zh.mp4", ".zh.jpg"):
+        for suffix in (".mp4", ".jpg", ".zh.mp4", ".zh.jpg", ".es.mp4", ".es.jpg"):
             source = ROOT / "assets" / "demos" / (demo["case"] + suffix)
             if not source.exists():
                 sys.exit(f"assets/demos/{source.name} is missing: run python3 scripts/render_demos.py")

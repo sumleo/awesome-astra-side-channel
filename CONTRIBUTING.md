@@ -1,5 +1,7 @@
 # Contributing
 
+[Español](CONTRIBUTING.es.md)
+
 Seen a test that isn't here? You can [open an issue](../../issues/new/choose) or send a pull request.
 
 ## What an entry needs
@@ -29,10 +31,10 @@ Every test answers one question: **does each new recording have to go through th
 
 | `model_loop` | Shown as | What it means |
 |---|---|---|
-| `model` | Yes / 是 | The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools used to reach it. |
-| `model-code` | Yes, with code or tools / 是,借助代码或工具 | Code or other software (lip-reading models, simulations, transcription services, web search) was used alongside the model to reach the answer. Nothing reusable was published. |
-| `model-app` | Yes, via an app / 是,经由应用 | Someone turned the test into an app or service, but the app still sends every recording to the model. |
-| `standalone` | No / 否 | Published code or a method handles a new recording without the model. The model may have helped write it. |
+| `model` | Yes / 是 / Sí | The model looked at or listened to the recording and gave the answer. The source mentions no code or other tools used to reach it. |
+| `model-code` | Yes, with code or tools / 是,借助代码或工具 / Sí, con código o herramientas | Code or other software (lip-reading models, simulations, transcription services, web search) was used alongside the model to reach the answer. Nothing reusable was published. |
+| `model-app` | Yes, via an app / 是,经由应用 / Sí, mediante una aplicación | Someone turned the test into an app or service, but the app still sends every recording to the model. |
+| `standalone` | No / 否 / No | Published code or a method handles a new recording without the model. The model may have helped write it. |
 
 <!-- model-loop:end -->
 
@@ -49,7 +51,7 @@ Edge cases:
 - Only code that helps get the answer counts. A stroke plot or a 3D animation that just shows the answer does not.
 - If the entry links to an app or a tool, label it by the most self-contained thing it links to.
 - Not sure? Use `model` and say so in the issue or pull request.
-- Every label except `model` needs `model_loop_note` and `model_loop_note_zh`: one line on what code, tool or app.
+- Every label except `model` needs `model_loop_note`, `model_loop_note_zh` and `model_loop_note_es`: one line on what code, tool or app.
 
 One example of each:
 
@@ -70,7 +72,7 @@ The tests that open the README and the website are listed under `showcase` in `d
 
 ## Sending a pull request
 
-1. Add the case to `data/cases.json` and the matching page under `cases/`. Set `model_loop` (and `model_loop_note` / `model_loop_note_zh` unless it is `model`), and put the matching **Model in the loop** line under **Models** on the case page. `scripts/validate.py` prints the exact line.
+1. Add the case to `data/cases.json` with Chinese (`_zh`) and Spanish (`_es`) translations. Keep URLs and order identical in `more_links` and `more_links_es`. Update the matching English page under `cases/`. Set `model_loop` (and `model_loop_note` / `model_loop_note_zh` / `model_loop_note_es` unless it is `model`), and put the matching **Model in the loop** line under **Models** on the case page. `scripts/validate.py` prints the exact line.
 2. If it belongs in the README tables, set `"featured": true`. The tables are generated, so do not edit them by hand.
 3. Regenerate the overview diagram, the tables and the showcase blocks, then run the validator before committing:
 
@@ -82,9 +84,9 @@ python3 scripts/build_showcase.py
 python3 scripts/validate.py
 ```
 
-`fetch_media.py` looks up the video's cover and length and writes `data/media.json`; `build_tables.py` rewrites the At a glance, Model in the loop and Cases blocks of both READMEs and the label table above; `build_showcase.py` rewrites the showcase blocks in the READMEs and the category pages. To change or add an illustration, edit the scene in `demos/` and run `python3 scripts/render_demos.py` (needs Node.js 22+ and FFmpeg).
+`fetch_media.py` looks up the video's cover and length and writes `data/media.json`; `build_tables.py` rewrites the At a glance, Model in the loop and Cases blocks of all three READMEs, both contributor label tables and the Spanish pages under `cases/`; `build_showcase.py` rewrites the showcase blocks in the READMEs and the category pages. To change or add an illustration, edit the scene in `demos/` and run `python3 scripts/render_demos.py` (needs Node.js 22+ and FFmpeg).
 
-The [website](https://sumleo.github.io/awesome-astra-side-channel/) is rebuilt from `data/cases.json`, `data/media.json` and the two READMEs whenever a pull request is merged, so there is nothing extra to regenerate. To preview it locally:
+The [website](https://sumleo.github.io/awesome-astra-side-channel/) is rebuilt from `data/cases.json`, `data/media.json` and the three READMEs whenever a pull request is merged, so there is nothing extra to regenerate. To preview it locally:
 
 ```sh
 python3 site/build.py && python3 -m http.server -d _site
