@@ -6,7 +6,7 @@
 <p align="center"><a href="https://x.com/thijs/status/2132926162313920640"><img src="https://pbs.twimg.com/amplify_video_thumb/2132926060530675712/img/Q39clM3Jto9eb0jT.jpg" width="640" alt="Portada del vídeo original · Documentos triturados con corte cruzado P-4"></a></p>
 <p align="center"><sub>▶ <a href="https://x.com/thijs/status/2132926162313920640">Ver el original en X</a> · 1:02 · <a href="#thijs-shredder">Documentos triturados con corte cruzado P-4</a></sub></p>
 
-La reconstrucción de documentos requiere extender los fragmentos sobre una superficie plana. Algunos vídeos de geolocalización son recreaciones.
+La reconstrucción de documentos requiere extender los fragmentos sobre una superficie plana. Algunos vídeos de geolocalización son recreaciones. Una llave se reconstruyó a partir de fotos.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
@@ -20,18 +20,20 @@ La reconstrucción de documentos requiere extender los fragmentos sobre una supe
 | [Vídeos dramatizados de geolocalización e identificación de vuelos](#dramatized-geo-disclaimers) | Vídeos virales de ubicaciones y vuelos | Las descripciones advierten de la dramatización |
 | [Identificación de un puzle y colocación de sus piezas](#dazzaondmic-scrambled-puzzle) | Fotos de piezas sueltas | Identificó la caja en internet y situó 156 piezas |
 | [Foto de un perro dividida en 2304 piezas mezcladas (592 errores)](#costatattooz-2304-pieces) | 2304 piezas mezcladas | 1712/2304 aciertos y 592 errores (≈74,3 %) |
+| [Llave de casa reconstruida a partir de fotos e impresa en 3D](#skalski-key-blender) | Fotos de su propia llave | Dice que la copia impresa abrió su cerradura |
+| [Dónde vives, a partir de un fotograma de la webcam](#noclipepe-webcam-location) | Un fotograma de webcam | Solo una afirmación, sin método ni número de pruebas |
 
 <a id="thijs-shredder"></a>
 ## Documentos triturados con corte cruzado P-4
 
-[Publicación original](https://x.com/thijs/status/2132926162313920640) · thijs (@thijs) · 15 dic · [Modelo de trituradora](https://x.com/thijs/status/2132945718017232942) · [Prueba de Hardik](https://x.com/hardiksd/status/2132934369367269654) · [Primeros planos de Hardik](https://x.com/hardiksd/status/2132939367463457262) · [RuntimeWire](https://runtimewire.com/article/gpt-6-3-astra-shredded-documents) · [ITHome](https://www.ithome.com/1/042/665.htm) · [Fstoppers](https://fstoppers.com/artificial-intelligence/stanford-student-says-ai-model-rebuilt-shredded-photo-and-three-documents-20-906019) · [Crítica en HN](https://news.ycombinator.com/item?id=50910824) · [Crítica en Reddit](https://www.reddit.com/r/antiai/comments/1ym6lxs/me_when_i_lie/)
+[Publicación original](https://x.com/thijs/status/2132926162313920640) · thijs (@thijs) · 15 dic · [Modelo de trituradora](https://x.com/thijs/status/2132945718017232942) · [Prueba de Hardik](https://x.com/hardiksd/status/2132934369367269654) · [Primeros planos de Hardik](https://x.com/hardiksd/status/2132939367463457262) · [RuntimeWire](https://runtimewire.com/article/gpt-6-3-astra-shredded-documents) · [ITHome](https://www.ithome.com/1/042/665.htm) · [Fstoppers](https://fstoppers.com/artificial-intelligence/stanford-student-says-ai-model-rebuilt-shredded-photo-and-three-documents-20-906019) · [Crítica en HN](https://news.ycombinator.com/item?id=50910824) · [Crítica en Reddit](https://www.reddit.com/r/antiai/comments/1ym6lxs/me_when_i_lie/) · [The Verge](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine)
 
 - **Modelos** · GPT-6.3 Astra
 - [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
 - **Qué recibió** · Un escaneo cenital de los fragmentos extendidos sobre cristal.
 - **Qué se ocultó** · La disposición original del documento. Los fragmentos eran visibles.
 - **Resultado** · Recompuso cuatro documentos en unos 20 min según un vídeo editado, sin registro original. Hardik Desai falló con una foto y se acercó más con primeros planos.
-- **Limitaciones** · Los fragmentos deben estar planos y sin solaparse. Presentación editada.
+- **Limitaciones** · Los fragmentos deben estar planos y sin solaparse. Presentación editada. Contó a The Verge que colocar los fragmentos le llevó unos 90 minutos.
 
 <a id="kazike-altman-resume"></a>
 ## Currículum triturado de Sam Altman, 41 min y columnas intercambiadas
@@ -140,3 +142,27 @@ La reconstrucción de documentos requiere extender los fragmentos sobre una supe
 - **Qué se ocultó** · La foto original sin desordenar.
 - **Resultado** · Colocó bien 1712 de 2304 piezas y falló en 592 (≈74,3 % de aciertos). El autor apenas notaba la diferencia en la foto de su perro.
 - **Limitaciones** · Una prueba exigente sin instrucciones ni tiempo de ejecución publicados.
+
+<a id="skalski-key-blender"></a>
+## Llave de casa reconstruida a partir de fotos e impresa en 3D
+
+[Publicación original](https://x.com/skalskip92/status/2133621869232160816) · Piotr Skalski (@skalskip92) · 17 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí, con código o herramientas. Astra construyó la llave como modelo 3D en Blender.
+- **Qué recibió** · Fotos de su propia llave.
+- **Qué se ocultó** · El dentado exacto de la llave. La llave aparece en las fotos.
+- **Resultado** · Le pidió recrear la llave en Blender, imprimió el modelo en 3D, lo probó en la cerradura y dice que funcionó.
+- **Limitaciones** · Una llave y una cerradura. No compartió el archivo del modelo, las medidas ni el número de fotos.
+
+<a id="noclipepe-webcam-location"></a>
+## Dónde vives, a partir de un fotograma de la webcam
+
+[Publicación original](https://x.com/noclipepe/status/2133613989615784232) · @noclipepe · 17 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Un solo fotograma de una webcam.
+- **Qué se ocultó** · Dónde vive la persona. Solo se ve la habitación.
+- **Resultado** · Afirma que GPT-6.3 Astra puede adivinar dónde vives a partir de él y recomienda tapar la webcam con cinta.
+- **Limitaciones** · La publicación no indica el método ni el número de pruebas, ni dice de quién era la webcam.

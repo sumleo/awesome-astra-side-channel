@@ -6,18 +6,19 @@
 <p align="center"><a href="https://x.com/Intelligence_ai/status/2132995321836052915"><img src="https://pbs.twimg.com/amplify_video_thumb/2132995235936628736/img/ArmXB97lpdgHe3Q1.jpg" width="640" alt="Portada del vídeo original · Cinco vídeos con la pantalla completamente tapada"></a></p>
 <p align="center"><sub>▶ <a href="https://x.com/Intelligence_ai/status/2132995321836052915">Ver el original en X</a> · 0:30 · <a href="#intelligence-phone-pin">Cinco vídeos con la pantalla completamente tapada</a></sub></p>
 
-En una prueba con cinco vídeos acertó en cuatro, con hasta diez intentos por vídeo. El método no se ha publicado.
+En una prueba con cinco vídeos acertó en cuatro, con hasta diez intentos por vídeo. El método no se ha publicado. En la repetición de The Verge el modelo primero se negó y después respondió casi al azar.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
 | [Cinco vídeos con la pantalla completamente tapada](#intelligence-phone-pin) | 5 vídeos del dorso del móvil | Astra 4/5, Neon 1/5 y Opus 0/5 en hasta 10 intentos |
 | [Intento de reproducir con Claude la prueba del código oculto](#monsterj21-passcode-claude-miss) | Vídeo propio y modelo de móvil | Solo estimó zonas aproximadas |
 | [Las salvaguardas de Astra impiden repetir la prueba del PIN](#mashoh95-passcode-guardrail-miss) | Intento de réplica | Astra rechazó la petición |
+| [Repetición de The Verge: primero se negó y después respondió casi al azar](#verge-hart-passcode) | Vídeos como los virales | Se negó. Después, al azar o con un 5 % de confianza como máximo |
 
 <a id="intelligence-phone-pin"></a>
 ## Cinco vídeos con la pantalla completamente tapada
 
-[Publicación original](https://x.com/Intelligence_ai/status/2132995321836052915) · Intelligence (@Intelligence_ai / John Fish) · 16 dic · [John Fish](https://x.com/thejohnfish/status/2133030532489646195) · [Android Authority](https://www.androidauthority.com/viral-gpt-6-3-astra-type-guess-phone-password-3747103/) · [TokenPost](https://www.tokenpost.com/news/technology/76281) · [MLQ.ai](https://mlq.ai/news/openais-gpt-63-astra-guesses-4-of-5-obscured-phone-pins-from-video-in-small-test/) · [CyberSecurityNews](https://cybersecuritynews.com/gpt-6-3-astra-guess-your-phone-pin/) · [Clash Report](https://clashreport.com/world/articles/viral-tests-claim-openai-s-gpt-6-3-astra-can-guess-phone-pins-from-video-oydr88nkjd)
+[Publicación original](https://x.com/Intelligence_ai/status/2132995321836052915) · Intelligence (@Intelligence_ai / John Fish) · 16 dic · [John Fish](https://x.com/thejohnfish/status/2133030532489646195) · [Android Authority](https://www.androidauthority.com/viral-gpt-6-3-astra-type-guess-phone-password-3747103/) · [TokenPost](https://www.tokenpost.com/news/technology/76281) · [MLQ.ai](https://mlq.ai/news/openais-gpt-63-astra-guesses-4-of-5-obscured-phone-pins-from-video-in-small-test/) · [CyberSecurityNews](https://cybersecuritynews.com/gpt-6-3-astra-guess-your-phone-pin/) · [Clash Report](https://clashreport.com/world/articles/viral-tests-claim-openai-s-gpt-6-3-astra-can-guess-phone-pins-from-video-oydr88nkjd) · [Repetición de The Verge](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine)
 
 - **Modelos** · GPT-6.3 Astra, Gemini 4 Neon, Claude Opus 5.5
 - [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
@@ -49,3 +50,15 @@ En una prueba con cinco vídeos acertó en cuatro, con hasta diez intentos por v
 - **Qué se ocultó** · La pantalla y el PIN.
 - **Resultado** · Las salvaguardas de Astra bloquearon el intento.
 - **Limitaciones** · Un solo testimonio. Varios usuarios sugirieron que OpenAI pudo reforzar las salvaguardas tras el vídeo viral.
+
+<a id="verge-hart-passcode"></a>
+## Repetición de The Verge: primero se negó y después respondió casi al azar
+
+[Publicación original](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · Robert Hart (The Verge) · 17 dic · [Resumen de Unite.AI](https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Grabación hecha a imitación de los vídeos virales del código de desbloqueo.
+- **Qué se ocultó** · El código de desbloqueo.
+- **Resultado** · Primero se negó a adivinar un código de acceso privado y siguió adelante cuando él dijo que el código no era privado. En un intento calificó su estimación de prácticamente aleatoria. En otro nunca superó el 5 % de confianza.
+- **Limitaciones** · Se describen dos intentos. Bastó una frase diciendo que el código no era privado para superar la negativa.

@@ -6,7 +6,7 @@
 <p align="center"><a href="https://x.com/hqmank/status/2131982229488492833"><img src="https://pbs.twimg.com/amplify_video_thumb/2131981699231997952/img/FJKZTQfL9HYFKaRy.jpg" width="640" alt="Portada del vídeo original · «Hello World» a partir de la parte superior del bolígrafo"></a></p>
 <p align="center"><sub>▶ <a href="https://x.com/hqmank/status/2131982229488492833">Ver el original en X</a> · 0:08 · <a href="#kai-hello-world">«Hello World» a partir de la parte superior del bolígrafo</a></sub></p>
 
-Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla con ruido, cursiva o letra poco legible.
+Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla con ruido, cursiva o letra poco legible. Una repetición solo funcionó con esfuerzo de razonamiento alto.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
@@ -40,6 +40,7 @@ Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla
 | [Un usuario de V2EX compara Opus 5.5 con Astra](#idigger-v2ex-opus) | Vídeo del bolígrafo | Opus 5.5 acertó y Astra falló, sin verificar |
 | [Escritura fuera de plano mediante seguimiento de 186 fotogramas](#floydbishop-186-frames) | 6,2 s de mano y bolígrafo | Falló sin ejemplos y acertó «TESTING» con código |
 | [Dex-Writing reproduce en MuJoCo los movimientos de la mano](#studeas-dex-writing) | Vídeo y sonido | El prototipo reprodujo trazos en MuJoCo |
+| [Repetición de The Verge: escritura a mano solo con esfuerzo alto](#verge-hart-handwriting) | Mano y bolígrafo, cuaderno fuera de plano | Palabra por palabra con esfuerzo alto. Muy lejos con esfuerzo medio |
 
 <a id="saad-pen-ablation"></a>
 ## Escritura a partir del movimiento de la mano y el sonido del bolígrafo
@@ -400,3 +401,15 @@ Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla
 - **Qué se ocultó** · La punta y el recorrido de la tinta.
 - **Resultado** · Una herramienta de código abierto y una simulación en MuJoCo creadas con Astra 6.3 reproducen los trazos inferidos en una demostración de 42 s.
 - **Limitaciones** · Un prototipo sin evaluación de precisión. El README recomienda mantener fija la cámara y mostrar el texto terminado.
+
+<a id="verge-hart-handwriting"></a>
+## Repetición de The Verge: escritura a mano solo con esfuerzo alto
+
+[Publicación original](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · Robert Hart (The Verge) · 17 dic · [Resumen de Unite.AI](https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/) · [AI Weekly](https://aiweekly.co/alerts/openais-gpt-63-astra-viral-surveillance-clips-mostly-hype)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeo propio escribiendo frases cortas, con el cuaderno fuera de plano.
+- **Qué se ocultó** · Las frases escritas.
+- **Resultado** · Reprodujo sus frases cortas palabra por palabra en varias ocasiones con esfuerzo de razonamiento alto o superior. Con esfuerzo medio, el mismo vídeo quedó muy lejos.
+- **Limitaciones** · Frases cortas. No se publicó el número de pruebas.

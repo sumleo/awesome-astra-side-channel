@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Audio track (muted video)  
-> **Summary:** Raw model hits ~8% blind; rises to ~72% only by calling open-source lip-reading tools.
+> **Summary:** Raw model hits ~8% to about half; 72–86% came only with outside lip-reading tools. Many viral clips have no audio to check against.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -25,6 +25,14 @@
 | [Purported zero-audio courtside lip-reading demo](#lakshya-zero-audio-lip) | Lakshya (@Its_lakshya_ai) | Dec 15 | [Original](https://x.com/Its_lakshya_ai/status/2132681247487074457) |
 | [Independent muted lip-reading test (~1/3 words, hallucinations)](#gostev-muted-lip-miss) | Peter Gostev | Dec 15 | [Original](https://pasqualepillitteri.it/news/43220/gpt-6-3-astra-legge-labiale-video-test) |
 | [Bleeped company names in public interview](#weibo-bleeped-company-lip) | Weibo poster (via ai-privacy-atlas) | Dec 2026 | [Original](https://m.weibo.cn/2/detail/5376274233033335) |
+| [The Verge retest: his own muted lines](#verge-hart-lip-miss) | Robert Hart (The Verge) | Dec 17 | [Original](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) |
+| [Muted 35 s of himself: 88 of 102 words with an outside model](#creatormagic-lip-tools) | Mike Russell (Creator Magic) | Dec 16 | [Original](https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/) |
+| [Muted 60 Minutes clip of Dario Amodei](#hqmank-amodei-60-minutes) | Kai (@hqmank) | Dec 15 | [Original](https://x.com/hqmank/status/2132724874850484735) |
+| [Shedeur Sanders's mimed interview, three angles](#alexmichael-shedeur-sanders) | Alex (@alexmichael) | Dec 15 | [Original](https://x.com/alexmichael/status/2132975458799198260) |
+| [Muted Kylie Jenner clip, then re-voiced](#chetaslua-kylie-jenner) | Chetaslua (@chetaslua) | Dec 16 | [Original](https://x.com/chetaslua/status/2133105216136602093) |
+| [Xi Jinping and Wang Yi leaving the G20 plenary](#realsert-xi-wang-yi) | 真實荒漠 (@realsert8964) | Dec 15 | [Original](https://x.com/realsert8964/status/2132976740696006837) |
+| ["100% accuracy" on her own muted clip](#alliekmiller-own-footage) | Allie K. Miller (@alliekmiller) | Dec 14 | [Original](https://x.com/alliekmiller/status/2132613793620664400) |
+| [A requested clip at medium, high and max effort](#break-the-build-effort) | Daniel Luedke (@break_the_build) | Dec 17 | [Original](https://x.com/break_the_build/status/2133610143447425460) |
 
 <a id="volkov-podcast-lip"></a>
 ## Blind test on own 52s podcast clip
@@ -139,3 +147,105 @@
 - **Reported result:** Model suggested two candidate company names (1 clip, no trial count).
 - **Caveats:** No unedited original audio provided for ground-truth verification; surrounding topic context alone may yield plausible guesses.
 - **Links & follow-ups:** [Aliyun discussion](https://developer.aliyun.com/article/1799660)
+
+<a id="verge-hart-lip-miss"></a>
+## The Verge retest: his own muted lines
+
+- **Author:** Robert Hart (The Verge) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine)
+- **Given:** His own video reading lines from TV shows, with the audio removed.
+- **Hidden:** The spoken lines.
+- **Reported result:** Missed. It guessed he was talking about pasta or a project benchmark, with very low confidence. The lip-tracking overlay seen in viral clips did not appear by default.
+- **Caveats:** Few details on the attempt; no trial count.
+- **Links & follow-ups:** [Unite.AI summary](https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/)
+
+<a id="creatormagic-lip-tools"></a>
+## Muted 35 s of himself: 88 of 102 words with an outside model
+
+- **Author:** Mike Russell (Creator Magic) (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Astra found and ran an outside lip-reading model.
+- **Original link:** [https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/](https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/)
+- **Given:** 35 seconds of himself talking with the audio removed; told to use only what it could see.
+- **Hidden:** The spoken words.
+- **Reported result:** 88 of 102 words right (86%), scored against the original audio. The model found a lip-reading model, ran it and compared the passes.
+- **Caveats:** One short clip of the author's own face; not the bare model.
+- **Links & follow-ups:** [X post](https://x.com/CreatorMagicAI/status/2133121944413143317) · [Video](https://www.youtube.com/watch?v=TqntZENSyL8)
+
+<a id="hqmank-amodei-60-minutes"></a>
+## Muted 60 Minutes clip of Dario Amodei
+
+- **Author:** Kai (@hqmank) (Dec 15)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://x.com/hqmank/status/2132724874850484735](https://x.com/hqmank/status/2132724874850484735)
+- **Given:** 12.5 s of a 60 Minutes interview with the audio removed, at High effort. Four setups, from grids of cropped mouth images to the full silent video.
+- **Hidden:** The spoken words.
+- **Reported result:** The best run got 15 of 29 words, including "in the world of AI", and invented "being one of the pioneers", which Amodei never said.
+- **Caveats:** The author's conclusion: about half, far from 100%. The person in the clip did not take part in the test.
+
+<a id="alexmichael-shedeur-sanders"></a>
+## Shedeur Sanders's mimed interview, three angles
+
+- **Author:** Alex (@alexmichael) (Dec 15)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://x.com/alexmichael/status/2132975458799198260](https://x.com/alexmichael/status/2132975458799198260)
+- **Given:** Three camera angles of the interview in which the quarterback only mouthed his answers.
+- **Hidden:** His answers to five questions.
+- **Reported result:** Reconstructed replies to all five questions.
+- **Caveats:** The answers were never spoken aloud, so nothing can be checked. The person in the clip did not take part in the test.
+- **Links & follow-ups:** [Decrypt](https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy) · [Pasquale Pillitteri](https://pasqualepillitteri.it/en/news/43221/chatgpt-lip-reading-gpt-6-3-viral-videos-tests)
+
+<a id="chetaslua-kylie-jenner"></a>
+## Muted Kylie Jenner clip, then re-voiced
+
+- **Author:** Chetaslua (@chetaslua) (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://x.com/chetaslua/status/2133105216136602093](https://x.com/chetaslua/status/2133105216136602093)
+- **Given:** A Kylie Jenner video with no audio.
+- **Hidden:** What was said.
+- **Reported result:** Says Astra worked out the words; he then generated the voices and background sound with Higgsfield.
+- **Caveats:** No accuracy figure and no original audio to compare. The people in the clip did not take part in the test.
+
+<a id="realsert-xi-wang-yi"></a>
+## Xi Jinping and Wang Yi leaving the G20 plenary
+
+- **Author:** 真實荒漠 (@realsert8964) (Dec 15)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://x.com/realsert8964/status/2132976740696006837](https://x.com/realsert8964/status/2132976740696006837)
+- **Given:** Footage of a brief exchange between Xi Jinping and Wang Yi before Xi left the plenary.
+- **Hidden:** What they said.
+- **Reported result:** Captioned a few short lines ("All right", "You go ahead"), each with a fit score between 10% and 30%.
+- **Caveats:** The clip labels itself 拟对白 / 非原话 (simulated dialogue, not the original words) and says the fit score is not the chance a line was spoken; many reposts dropped that label. Wang Yi barely moves his mouth. The people in the clip did not take part in the test.
+- **Links & follow-ups:** [Pasquale Pillitteri](https://pasqualepillitteri.it/en/news/43221/chatgpt-lip-reading-gpt-6-3-viral-videos-tests)
+
+<a id="alliekmiller-own-footage"></a>
+## "100% accuracy" on her own muted clip
+
+- **Author:** Allie K. Miller (@alliekmiller) (Dec 14)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://x.com/alliekmiller/status/2132613793620664400](https://x.com/alliekmiller/status/2132613793620664400)
+- **Given:** A clip of herself talking, with no audio.
+- **Hidden:** Her words.
+- **Reported result:** Says it worked out her exact words, 100% accuracy, and that muting on Zoom no longer protects you.
+- **Caveats:** The post attaches a screenshot, not the clip; no blind protocol.
+- **Links & follow-ups:** [Pasquale Pillitteri](https://pasqualepillitteri.it/en/news/43221/chatgpt-lip-reading-gpt-6-3-viral-videos-tests)
+
+<a id="break-the-build-effort"></a>
+## A requested clip at medium, high and max effort
+
+- **Author:** Daniel Luedke (@break_the_build) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://x.com/break_the_build/status/2133610143447425460](https://x.com/break_the_build/status/2133610143447425460)
+- **Given:** A 41 s video that another account asked people to "lip-sync" with GPT-6.3 Astra.
+- **Hidden:** What is said in the clip.
+- **Reported result:** Medium "didn't really work", high did better, max "finally gave me results". He was not impressed overall.
+- **Caveats:** No accuracy check. The clip came from another account, and the people in it did not take part in the test.
+- **Links & follow-ups:** [Request](https://x.com/_Zaraquin/status/2133562549086138629)

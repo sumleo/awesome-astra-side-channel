@@ -6,7 +6,7 @@
 <p align="center"><a href="#thereal4982-typing"><img src="../assets/demos/thereal4982-typing.es.gif" width="640" alt="Ilustración. Se ven las manos al teclear y se oyen las teclas, pero el teclado queda fuera de plano. El modelo acierta una frase y falla con letras aleatorias."></a></p>
 <p align="center"><sub>Ilustración de la prueba · <a href="#thereal4982-typing">Vídeo de las manos al teclear con el teclado fuera de plano</a></sub></p>
 
-Depende del sonido de las teclas y de patrones del idioma. La precisión cae con caracteres aleatorios o teclados desconocidos.
+Depende del sonido de las teclas y de patrones del idioma. La precisión cae con caracteres aleatorios o teclados desconocidos. En un directo, el texto tecleado a la vista sirvió de datos de entrenamiento para recuperar la parte oculta.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
@@ -25,6 +25,7 @@ Depende del sonido de las teclas y de patrones del idioma. La precisión cae con
 | [Texto deducido de un vídeo del teclado](#coolish-typing-video) | Vídeo del tecleo | Se afirma que recuperó el texto exacto en un vídeo |
 | [Tecleo en el aire sobre un «móvil invisible» (53 pulsaciones)](#thunderbeanage-invisible-phone) | Vídeo de los pulgares en el aire | Texto exacto en 11 min (un vídeo) |
 | [Tecleo sobre una superficie sin teclado](#localghost-air-typing) | Dedos sin teclado | Se afirma que recuperó el texto sin teclado |
+| [Tecleo en directo en el Bloc de notas, con la pantalla borrada a mitad](#ttolsam-chzzk-notepad) | Sonido de las teclas y primera parte visible | 78,0 % con la primera opción en su propia comprobación. El texto oculto casi coincidió |
 
 <a id="thereal4982-typing"></a>
 ## Vídeo de las manos al teclear con el teclado fuera de plano
@@ -205,3 +206,15 @@ Depende del sonido de las teclas y de patrones del idioma. La precisión cae con
 - **Qué se ocultó** · El texto que se quería escribir.
 - **Resultado** · Se afirma que Astra 6.3 dedujo el texto en un vídeo sin indicar el número de intentos.
 - **Limitaciones** · El comentario escéptico más votado de Reddit (u/slacy) señala que parece una simulación cuidada en Final Cut Pro y que no se muestra el proceso de inferencia.
+
+<a id="ttolsam-chzzk-notepad"></a>
+## Tecleo en directo en el Bloc de notas, con la pantalla borrada a mitad
+
+[Publicación original](https://www.ajunews.com/view/20261218145252090) · 똘삼 (streamer de Chzzk) · 17 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí, con código o herramientas. Astra entrenó un clasificador de pulsaciones con la primera parte visible.
+- **Qué recibió** · Vídeo de un directo en el que se teclean frases en el Bloc de notas: la primera parte con el texto en pantalla y el resto con la pantalla borrada. Se le pidió no usar ninguna otra información.
+- **Qué se ocultó** · El texto tecleado después de borrar la pantalla.
+- **Resultado** · Entrenó un clasificador con 223 pulsaciones de la parte visible. En su validación cruzada de 5 particiones, con el instante de cada pulsación conocido, acertó el 78,0 % con la primera opción, el 88,8 % entre las tres primeras y el 91,5 % entre las cinco primeras. El texto recuperado era casi idéntico al tecleado.
+- **Limitaciones** · Las cifras de precisión son la comprobación del propio modelo sobre la parte visible. Advirtió de que la parte oculta podía dar un resultado peor. Información de Ajunews. No se encontró la grabación del directo.

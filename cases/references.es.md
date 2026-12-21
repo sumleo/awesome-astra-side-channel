@@ -44,6 +44,9 @@
 | [GitHub (TKasperczyk/jarvis-arc) analiza el flujo multimedia WebRTC de Skydive](https://github.com/TKasperczyk/jarvis-arc) | Análisis independiente del protocolo y pruebas de WebRTC sobre la transmisión continua de pantalla y audio. No mide la precisión de las inferencias por canales laterales. |
 | [YouTube (@Mark_Kashef) evalúa 18 tareas de Skydive en un entorno aislado de macOS](https://www.youtube.com/watch?v=PHURcA-M8a8) | Se probaron los permisos y el acceso a la pantalla visible. Hubo una discrepancia en una autorización sin condiciones de control. |
 | [Hacker News sobre Opensky, alternativa por turnos a Skydive](https://news.ycombinator.com/item?id=50920909) | Compara alternativas locales o basadas en capturas con la transmisión continua a la nube de Skydive. No se probó ninguna vulnerabilidad. |
+| [The Verge repite las pruebas de los vídeos virales](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) | La escritura a mano solo funcionó con esfuerzo alto, y fallaron la lectura de labios y el código de desbloqueo |
+| [Decrypt sobre la lectura de labios y la deducción del PIN](https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy) | Resumen de las afirmaciones virales que indica cuáles están sin verificar |
+| [21st Century Business Herald recoge la opinión de expertos sobre demostraciones escenificadas](https://m.21jingji.com/article/20261218/herald/b2201e702e96b695e0d77ee7fae18713.html) | Las pruebas con dados podrían estar escenificadas, y la intensidad del enmascarado determina qué se puede recuperar |
 
 | Estudio | Autoría y publicación | Tema |
 |---|---|---|
@@ -65,6 +68,7 @@
 | [Side-Channel Attacks Survive Noise Cancellation in 3D Printers](https://arxiv.org/abs/2606.13952v2) | Yocam et al. (arXiv 2026) | Identificación de piezas por la duración, el sonido y la vibración de la impresión con distintos controles temporales |
 | [Making Sense of Audio Vibration for Liquid Height Estimation in Robotic Pouring](https://arxiv.org/abs/1903.00650) | Liang et al. (arXiv 2019) | Un robot usa el sonido para controlar el nivel de líquido al verterlo, un ejemplo de percepción intencionada |
 | [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | OpenAI (Launch post 2026) | Anuncio del lanzamiento del modelo por OpenAI |
+| [Watch and Crack: Password Inference from Smart-Glasses Video](https://arxiv.org/abs/2609.06539) | Orenbach and Wool (ACM CCS 2026) | Inferencia de contraseñas a partir de vídeos de gafas inteligentes que muestran el tecleo en un móvil |
 
 ## Listas relacionadas
 

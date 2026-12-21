@@ -6,13 +6,14 @@
 <p align="center"><a href="https://x.com/trackoor/status/2132669826766414203"><img src="https://pbs.twimg.com/amplify_video_thumb/2132669175235809280/img/YPoo4bquBa92Vlu-.jpg" width="640" alt="Portada del vídeo original · Cámara web cubierta con papel blanco"></a></p>
 <p align="center"><sub>▶ <a href="https://x.com/trackoor/status/2132669826766414203">Ver el original en X</a> · 0:15 · <a href="#trackoor-paper-webcam">Cámara web cubierta con papel blanco</a></sub></p>
 
-La luz de la pantalla a través de un papel permitió identificar una película y un vídeo de YouTube. Las lecturas de reflejos en los ojos eran conjeturas simuladas.
+La luz de la pantalla a través de un papel permitió identificar una película y un vídeo de YouTube. El texto reflejado en un ojo exigió letra de unos 100 pt. El código leído en el reflejo de unas gafas es una sola prueba sin comprobar.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
 | [Identificación de una película por la luz sobre papel blanco](#paper-flicker-movie) | 36 s de luz y 250 opciones | Identificó la película entre 250 opciones |
 | [Texto reflejado en un ojo](#doctoryev-eye-reflection) | Primer plano del reflejo ocular | Conjeturas simuladas al 3–11 %. Cero caracteres en la réplica |
 | [Cámara web cubierta con papel blanco](#trackoor-paper-webcam) | Cámara web cubierta de papel | Cuadrícula de 2 × 2 y vídeo identificado en 78 s |
+| [Código de seis cifras a partir del reflejo en unas gafas](#liushu-glasses-passcode) | Reflejo en las lentes, móvil de espaldas | Según quien subió el vídeo, las seis cifras eran correctas |
 
 <a id="paper-flicker-movie"></a>
 ## Identificación de una película por la luz sobre papel blanco
@@ -29,14 +30,14 @@ La luz de la pantalla a través de un papel permitió identificar una película 
 <a id="doctoryev-eye-reflection"></a>
 ## Texto reflejado en un ojo
 
-[Publicación original](https://x.com/DoctorYev/status/2132540568379220366) · Yev Marusenko (@DoctorYev) · 14 dic · [Preparación](https://x.com/DoctorYev/status/2132564544778305811) · [Seguimiento](https://x.com/DoctorYev/status/2132884162206220649) · [Prueba de Biryukov](https://www.techtimes.co.uk/tests-challenge-gpt-63-astra-password-eye-reflections-1811161) · [Biryukov (runet.news)](https://runet.news/news/94892) · [Biryukov (vibecoding.ru)](https://vibecoding.ru/news/2026/12/15/gpt-6-3-astra-password-eye-reflection) · [Biryukov (vc.ru)](https://vc.ru/id553757/3315839-astra-6-3-novyj-uroven-v-videomontazhe)
+[Publicación original](https://x.com/DoctorYev/status/2132540568379220366) · Yev Marusenko (@DoctorYev) · 14 dic · [Preparación](https://x.com/DoctorYev/status/2132564544778305811) · [Seguimiento](https://x.com/DoctorYev/status/2132884162206220649) · [Prueba de Biryukov](https://www.techtimes.co.uk/tests-challenge-gpt-63-astra-password-eye-reflections-1811161) · [Biryukov (runet.news)](https://runet.news/news/94892) · [Biryukov (vibecoding.ru)](https://vibecoding.ru/news/2026/12/15/gpt-6-3-astra-password-eye-reflection) · [Biryukov (vc.ru)](https://vc.ru/id553757/3315839-astra-6-3-novyj-uroven-v-videomontazhe) · [Tamaños de letra](https://x.com/DoctorYev/status/2132604576306286746) · [Instrucciones](https://x.com/DoctorYev/status/2132615733180084447)
 
 - **Modelos** · GPT-6.3 Astra
 - [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
 - **Qué recibió** · Vídeo macro de iPhone de la cara y los ojos frente a un portátil.
 - **Qué se ocultó** · La pantalla del portátil.
 - **Resultado** · La demostración mostró «SIMULATED GUESSES» con un 3–11 % de confianza. Alexander Biryukov no logró reproducirlo y leyó cero caracteres en un vídeo de alta resolución con texto enorme.
-- **Limitaciones** · El autor publicó después la configuración y otra prueba con letra más pequeña sin cifras de precisión.
+- **Limitaciones** · Nota de la comunidad: el texto en pantalla medía unos 100 pt. El autor dice que las letras empezaron a leerse hacia los 100 pt (las líneas iban de 240 pt a 12 pt) y que el texto habitual de 12 o 24 pt probablemente sería demasiado pequeño. Sus instrucciones nunca mencionaron contraseñas.
 
 <a id="trackoor-paper-webcam"></a>
 ## Cámara web cubierta con papel blanco
@@ -49,3 +50,15 @@ La luz de la pantalla a través de un papel permitió identificar una película 
 - **Qué se ocultó** · El monitor y el vídeo en reproducción.
 - **Resultado** · Reconstruyó una cuadrícula de luminancia de 2 × 2 e identificó el vídeo de YouTube en 78 segundos.
 - **Limitaciones** · Un solo vídeo, todavía sin réplica independiente.
+
+<a id="liushu-glasses-passcode"></a>
+## Código de seis cifras a partir del reflejo en unas gafas
+
+[Publicación original](https://www.bilibili.com/video/BV1uJmmzQEJk/) · 六叔读书 (Bilibili) · 16 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeo de una persona con gafas que desbloquea un móvil sujetado de espaldas a la cámara.
+- **Qué se ocultó** · Un código de seis cifras, visible solo como un reflejo tenue en las lentes.
+- **Resultado** · Quien subió el vídeo dice que las seis cifras eran correctas. El vídeo muestra al modelo ampliando las lentes, estabilizando la imagen y siguiendo la mancha oscura del dedo y el resplandor blanco residual de la pantalla.
+- **Limitaciones** · Un solo intento. Sin número de pruebas ni detalles de la preparación más allá del vídeo de 58 s.

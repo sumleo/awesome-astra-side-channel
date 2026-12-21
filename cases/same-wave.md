@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Direct evidence visible (shredded strips or photos)  
-> **Summary:** Shredded-page assembly works only when strips are spread flat; several geolocation clips are dramatized.
+> **Summary:** Shredded-page assembly works only when strips are spread flat; several geolocation clips are dramatized, and a key was rebuilt from photos of it.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -26,6 +26,8 @@
 | [Dramatized geolocation & flight-ID clips](#dramatized-geo-disclaimers) | 并非吉米 / ChanticoC | Dec 15–16 | [Original](https://www.bilibili.com/video/BV1Z1UgzwERV/) |
 | [Scrambled jigsaw puzzle ID and piece placement](#dazzaondmic-scrambled-puzzle) | u/dazzaondmic / u/Dull_Flatworm777 | Dec 14 | [Original](https://www.reddit.com/r/ChatGPT/comments/1ykqgkq/guessing_the_image_from_a_scrambled_puzzle/) |
 | [2,304-piece shuffled dog photo (592 pieces wrong)](#costatattooz-2304-pieces) | u/CostaTattooz | Dec 16 | [Original](https://www.reddit.com/r/ArtificialNtelligence/comments/1ymmra1/i_gave_astra_63_a_photo_in_2304_shuffled_pieces/) |
+| [House key rebuilt from photos and 3D-printed](#skalski-key-blender) | Piotr Skalski (@skalskip92) | Dec 17 | [Original](https://x.com/skalskip92/status/2133621869232160816) |
+| [Where you live, from one webcam frame](#noclipepe-webcam-location) | @noclipepe | Dec 17 | [Original](https://x.com/noclipepe/status/2133613989615784232) |
 
 <a id="thijs-shredder"></a>
 ## P-4 cross-cut shredded documents
@@ -37,8 +39,8 @@
 - **Given:** Single overhead scan of strips spread flat on glass.
 - **Hidden:** Original document layout (strips are visible).
 - **Reported result:** Reassembled 4 docs in ~20m (edited video, not raw log). Hardik Desai failed on a single photo; close-ups got closer.
-- **Caveats:** Requires non-overlapping flat layout; edited presentation.
-- **Links & follow-ups:** [Shredder model](https://x.com/thijs/status/2132945718017232942) · [Hardik test](https://x.com/hardiksd/status/2132934369367269654) · [Hardik close-ups](https://x.com/hardiksd/status/2132939367463457262) · [RuntimeWire](https://runtimewire.com/article/gpt-6-3-astra-shredded-documents) · [ITHome](https://www.ithome.com/1/042/665.htm) · [Fstoppers](https://fstoppers.com/artificial-intelligence/stanford-student-says-ai-model-rebuilt-shredded-photo-and-three-documents-20-906019) · [HN critique](https://news.ycombinator.com/item?id=50910824) · [Reddit critique](https://www.reddit.com/r/antiai/comments/1ym6lxs/me_when_i_lie/)
+- **Caveats:** Requires non-overlapping flat layout; edited presentation. He told The Verge that laying out the pieces took about 90 minutes.
+- **Links & follow-ups:** [Shredder model](https://x.com/thijs/status/2132945718017232942) · [Hardik test](https://x.com/hardiksd/status/2132934369367269654) · [Hardik close-ups](https://x.com/hardiksd/status/2132939367463457262) · [RuntimeWire](https://runtimewire.com/article/gpt-6-3-astra-shredded-documents) · [ITHome](https://www.ithome.com/1/042/665.htm) · [Fstoppers](https://fstoppers.com/artificial-intelligence/stanford-student-says-ai-model-rebuilt-shredded-photo-and-three-documents-20-906019) · [HN critique](https://news.ycombinator.com/item?id=50910824) · [Reddit critique](https://www.reddit.com/r/antiai/comments/1ym6lxs/me_when_i_lie/) · [The Verge](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine)
 
 <a id="kazike-altman-resume"></a>
 ## Shredded Sam Altman resume (41m, swapped columns)
@@ -151,3 +153,27 @@
 - **Hidden:** Original unshuffled photo.
 - **Reported result:** Placed 1,712/2,304 pieces correctly and got 592 wrong (~74.3%); author noted "I could barely tell on a picture of my dog."
 - **Caveats:** Single stress test without prompt or runtime details.
+
+<a id="skalski-key-blender"></a>
+## House key rebuilt from photos and 3D-printed
+
+- **Author:** Piotr Skalski (@skalskip92) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Astra built the key as a 3D model in Blender.
+- **Original link:** [https://x.com/skalskip92/status/2133621869232160816](https://x.com/skalskip92/status/2133621869232160816)
+- **Given:** Photos of his own key.
+- **Hidden:** The exact cut of the key (the key itself is in the photos).
+- **Reported result:** Asked it to recreate the key in Blender, 3D-printed the model, tried it in the lock and says it worked.
+- **Caveats:** One key and one lock; no model file, measurements or photo count shared.
+
+<a id="noclipepe-webcam-location"></a>
+## Where you live, from one webcam frame
+
+- **Author:** @noclipepe (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://x.com/noclipepe/status/2133613989615784232](https://x.com/noclipepe/status/2133613989615784232)
+- **Given:** A single webcam frame.
+- **Hidden:** Where the person lives (only the room is visible).
+- **Reported result:** Claims GPT-6.3 Astra can guess where you live from it, and suggests taping over your webcam.
+- **Caveats:** The post gives no method, no trial count and does not say whose webcam it was.

@@ -6,7 +6,7 @@
 <p align="center"><a href="https://x.com/weiyux2021/status/2132494564850282712"><img src="https://pbs.twimg.com/amplify_video_thumb/2132494320624336896/img/c9WB8NwAQafFia0e.jpg" width="640" alt="Portada del vídeo original · Un dado bajo un cubilete (un acierto y cinco fallos)"></a></p>
 <p align="center"><sub>▶ <a href="https://x.com/weiyux2021/status/2132494564850282712">Ver el original en X</a> · 0:50 · <a href="#dice-under-cup">Un dado bajo un cubilete (un acierto y cinco fallos)</a></sub></p>
 
-Buenos resultados con sonidos distintivos como motores, fichas de mahjong y ecos de al menos 350 ms. La mayoría de las pruebas con dados fallaron.
+Buenos resultados con sonidos distintivos como motores, fichas de mahjong y ecos de al menos 350 ms. La mayoría de las pruebas con dados fallaron. Una prueba que declara 10 aciertos de 15 nunca muestra el dado destapado.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
@@ -21,11 +21,12 @@ Buenos resultados con sonidos distintivos como motores, fichas de mahjong y ecos
 | [Avería de una junta homocinética y animación 3D sincronizada con el audio](#reddit-cv-joint-3d) | Solo audio del coche | Diagnosticó la avería y sincronizó la animación 3D |
 | [Localización por el sonido de un avión y la hora exacta](#amjustadam-aircraft-audio) | 50 s de audio y hora exacta | Estimación a 202 m, con otra posibilidad a 3070 km |
 | [Fichas de mahjong en una llamada simulada](#miaainow-mahjong-call) | Llamada simulada | Identificó las fichas en una demostración |
+| [Dado en un cubilete: 3 vídeos y 5 agentes para cada uno](#osgood-dice-3x5) | 3 vídeos cortados antes de destapar el dado | Unos 10/15 aciertos según su recuento |
 
 <a id="dice-under-cup"></a>
 ## Un dado bajo un cubilete (un acierto y cinco fallos)
 
-[Publicación original](https://x.com/weiyux2021/status/2132494564850282712) · @weiyux2021 y otros · 14–16 dic · [Fallo en TVBS](https://news.tvbs.com.tw/life/4065744) · [Fallo en Phoenix Tech](https://pingce.ifeng.com/c/8yu5mxaD3tH) · [翼枫 Zhihu](https://www.zhihu.com/question/2115698343007593278/answer/2116109643785180154#comment-11636807334) · [Fallo de 超侠 con 90k](https://www.bilibili.com/video/BV167UuzaEER/) · [Fallo en Bilibili](https://www.bilibili.com/video/BV1L8U3zAEkQ/) · [北荒孤鳩](https://www.bilibili.com/video/BV1eEUAzqEMJ/) · [Whoops SEO](https://seo.whoops.com.tw/gpt-6-3-astra-multimodal-physics-verification/) · [李莫游](https://www.bilibili.com/video/BV1WVUFz5Ey7/) · [Crítica de dotey](https://x.com/dotey/status/2132919690213441783) · [Reddit r/singularity](https://www.reddit.com/r/singularity/comments/1ylu620/chatgpt_63_astra_successfully_tracks_a_die_roll/)
+[Publicación original](https://x.com/weiyux2021/status/2132494564850282712) · @weiyux2021 y otros · 14–16 dic · [Fallo en TVBS](https://news.tvbs.com.tw/life/4065744) · [Fallo en Phoenix Tech](https://pingce.ifeng.com/c/8yu5mxaD3tH) · [翼枫 Zhihu](https://www.zhihu.com/question/2115698343007593278/answer/2116109643785180154#comment-11636807334) · [Fallo de 超侠 con 90k](https://www.bilibili.com/video/BV167UuzaEER/) · [Fallo en Bilibili](https://www.bilibili.com/video/BV1L8U3zAEkQ/) · [北荒孤鳩](https://www.bilibili.com/video/BV1eEUAzqEMJ/) · [Whoops SEO](https://seo.whoops.com.tw/gpt-6-3-astra-multimodal-physics-verification/) · [李莫游](https://www.bilibili.com/video/BV1WVUFz5Ey7/) · [Crítica de dotey](https://x.com/dotey/status/2132919690213441783) · [Reddit r/singularity](https://www.reddit.com/r/singularity/comments/1ylu620/chatgpt_63_astra_successfully_tracks_a_die_roll/) · [凉风Kaze con 2 tiradas](https://www.bilibili.com/video/BV15emUzcETs/) · [凉风Kaze con 10 tiradas](https://www.bilibili.com/video/BV1EjmdzdELb/) · [如梦如幻sora](https://www.bilibili.com/video/BV1ApUPz9Epm/)
 
 - **Modelos** · GPT-6.3 Astra
 - [¿Interviene el modelo?](../README.es.md#model-loop) · Sí, con código o herramientas. Varias pruebas usaron simulaciones físicas del dado, entre 1800 y 90 000.
@@ -153,3 +154,15 @@ Buenos resultados con sonidos distintivos como motores, fichas de mahjong y ecos
 - **Qué se ocultó** · La escena visual.
 - **Resultado** · Según la publicación, reconoció el ruido de las fichas de mahjong en una demostración escenificada.
 - **Limitaciones** · El sonido de fondo podría proceder de jugadores cercanos o de un televisor.
+
+<a id="osgood-dice-3x5"></a>
+## Dado en un cubilete: 3 vídeos y 5 agentes para cada uno
+
+[Publicación original](https://x.com/osgood001/status/2132872642919358789) · Osgood (@osgood001) · 15 dic · [Aviso del autor](https://x.com/osgood001/status/2132873239529681379)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí, con código o herramientas. La segunda versión de las instrucciones pedía a cada agente ejecutar una simulación antes de predecir.
+- **Qué recibió** · Tres vídeos cortos de un dado agitado en un cubilete, grabados por dos personas y cortados antes de destapar el dado.
+- **Qué se ocultó** · La cara superior del dado.
+- **Resultado** · Cinco personas ejecutaron cada una su propio agente con los tres vídeos. Según su recuento, acertaron unas 10 de 15 predicciones.
+- **Limitaciones** · Nota de la comunidad: los vídeos nunca muestran el dado destapado, así que las predicciones no se pueden comprobar con las imágenes.

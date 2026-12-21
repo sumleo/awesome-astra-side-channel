@@ -6,7 +6,7 @@
 <p align="center"><a href="#volkov-podcast-lip"><img src="../assets/demos/volkov-podcast-lip.es.gif" width="640" alt="Ilustración. En un vídeo sin audio, una persona dice 184 palabras. El modelo reconoce 15 por sí solo (8,2 %) y 132 con cuatro herramientas de lectura de labios (71,7 %)."></a></p>
 <p align="center"><sub>Ilustración de la prueba · <a href="#volkov-podcast-lip">Prueba a ciegas con 52 s de un pódcast propio</a></sub></p>
 
-En una prueba a ciegas, el modelo por sí solo acertó cerca del 8 %. Alcanzó el 72 % con herramientas de lectura de labios de código abierto.
+El modelo por sí solo acertó entre cerca del 8 % y aproximadamente la mitad. Solo llegó al 72–86 % con herramientas externas de lectura de labios. Muchos vídeos virales no tienen audio con el que comparar.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
@@ -19,6 +19,14 @@ En una prueba a ciegas, el modelo por sí solo acertó cerca del 8 %. Alcanzó e
 | [Supuesta lectura de labios junto a una cancha sin audio](#lakshya-zero-audio-lip) | Vídeo público sin sonido | Resultado y edición sin verificar |
 | [Prueba independiente sin audio con un tercio de aciertos y palabras inventadas](#gostev-muted-lip-miss) | Vídeo mudo, solo herramienta nativa | Un tercio de aciertos y alucinaciones fluidas |
 | [Nombres de empresas censurados en una entrevista pública](#weibo-bleeped-company-lip) | Entrevista con pitidos | Dos nombres sin verificar |
+| [Repetición de The Verge: sus propias frases sin sonido](#verge-hart-lip-miss) | Vídeo propio silenciado | Supuso «pasta» con una confianza muy baja |
+| [35 s de sí mismo sin sonido: 88 de 102 palabras con un modelo externo](#creatormagic-lip-tools) | Vídeo propio silenciado de 35 s | 88/102 palabras (86 %) con un modelo externo de lectura de labios |
+| [Fragmento silenciado de Dario Amodei en 60 Minutes](#hqmank-amodei-60-minutes) | Entrevista silenciada de 12,5 s | La mejor de 4 configuraciones: 15/29 palabras y una frase inventada |
+| [Shedeur Sanders responde solo moviendo los labios, desde tres ángulos](#alexmichael-shedeur-sanders) | Tres ángulos de cámara sin sonido | Respuestas a 5 preguntas, imposibles de comprobar |
+| [Vídeo silenciado de Kylie Jenner, doblado después](#chetaslua-kylie-jenner) | Vídeo silenciado de una famosa | Afirma haber leído las palabras y las dobló. Sin audio original con el que comparar |
+| [Xi Jinping y Wang Yi al salir del plenario del G20](#realsert-xi-wang-yi) | Intercambio sin sonido en una cumbre | Frases marcadas como diálogo simulado, con un ajuste del 10–30 % |
+| [«100 % de precisión» en su propio vídeo silenciado](#alliekmiller-own-footage) | Vídeo propio silenciado | Afirma un 100 %. No compartió el vídeo ni el texto |
+| [Un vídeo a petición con esfuerzo medio, alto y máximo](#break-the-build-effort) | Vídeo a petición, tres niveles de esfuerzo | Solo el esfuerzo máximo dio un resultado |
 
 <a id="volkov-podcast-lip"></a>
 ## Prueba a ciegas con 52 s de un pódcast propio
@@ -127,3 +135,99 @@ En una prueba a ciegas, el modelo por sí solo acertó cerca del 8 %. Alcanzó e
 - **Qué se ocultó** · Los dos nombres censurados.
 - **Resultado** · El modelo propuso dos nombres en un solo vídeo, sin indicar el número de intentos.
 - **Limitaciones** · No se aportó el audio original para cotejarlos. El tema de la conversación ya permite proponer nombres plausibles.
+
+<a id="verge-hart-lip-miss"></a>
+## Repetición de The Verge: sus propias frases sin sonido
+
+[Publicación original](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · Robert Hart (The Verge) · 17 dic · [Resumen de Unite.AI](https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeo propio leyendo frases de series de televisión, con el audio eliminado.
+- **Qué se ocultó** · Las frases pronunciadas.
+- **Resultado** · Falló. Supuso que hablaba de pasta o de una prueba de referencia de un proyecto, con una confianza muy baja. La superposición de seguimiento de labios que se ve en los vídeos virales no apareció por defecto.
+- **Limitaciones** · Pocos detalles sobre el intento. No se indica el número de pruebas.
+
+<a id="creatormagic-lip-tools"></a>
+## 35 s de sí mismo sin sonido: 88 de 102 palabras con un modelo externo
+
+[Publicación original](https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/) · Mike Russell (Creator Magic) · 16 dic · [Publicación en X](https://x.com/CreatorMagicAI/status/2133121944413143317) · [Vídeo](https://www.youtube.com/watch?v=TqntZENSyL8)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí, con código o herramientas. Astra encontró y ejecutó un modelo externo de lectura de labios.
+- **Qué recibió** · 35 segundos de sí mismo hablando, con el audio eliminado. Se le pidió usar solo lo que pudiera ver.
+- **Qué se ocultó** · Las palabras pronunciadas.
+- **Resultado** · Acertó 88 de 102 palabras (86 %), comparadas con el audio original. El modelo encontró un modelo de lectura de labios, lo ejecutó y comparó las pasadas.
+- **Limitaciones** · Un solo vídeo corto de la cara del autor. No es el modelo por sí solo.
+
+<a id="hqmank-amodei-60-minutes"></a>
+## Fragmento silenciado de Dario Amodei en 60 Minutes
+
+[Publicación original](https://x.com/hqmank/status/2132724874850484735) · Kai (@hqmank) · 15 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · 12,5 s de una entrevista de 60 Minutes con el audio eliminado y esfuerzo de razonamiento alto. Cuatro configuraciones, desde cuadrículas de recortes de la boca hasta el vídeo mudo completo.
+- **Qué se ocultó** · Las palabras pronunciadas.
+- **Resultado** · El mejor intento acertó 15 de 29 palabras, entre ellas «in the world of AI», e inventó «being one of the pioneers», que Amodei nunca dijo.
+- **Limitaciones** · Conclusión del autor: cerca de la mitad, lejos del 100 %. La persona que aparece en el vídeo no participó en la prueba.
+
+<a id="alexmichael-shedeur-sanders"></a>
+## Shedeur Sanders responde solo moviendo los labios, desde tres ángulos
+
+[Publicación original](https://x.com/alexmichael/status/2132975458799198260) · Alex (@alexmichael) · 15 dic · [Decrypt](https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy) · [Pasquale Pillitteri](https://pasqualepillitteri.it/en/news/43221/chatgpt-lip-reading-gpt-6-3-viral-videos-tests)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Tres ángulos de cámara de la entrevista en la que el quarterback respondió solo moviendo los labios.
+- **Qué se ocultó** · Sus respuestas a cinco preguntas.
+- **Resultado** · Reconstruyó las respuestas a las cinco preguntas.
+- **Limitaciones** · Las respuestas nunca se dijeron en voz alta, así que no hay nada que comprobar. La persona que aparece en el vídeo no participó en la prueba.
+
+<a id="chetaslua-kylie-jenner"></a>
+## Vídeo silenciado de Kylie Jenner, doblado después
+
+[Publicación original](https://x.com/chetaslua/status/2133105216136602093) · Chetaslua (@chetaslua) · 16 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Un vídeo de Kylie Jenner sin audio.
+- **Qué se ocultó** · Lo que se dijo.
+- **Resultado** · Dice que Astra dedujo las palabras. Después generó las voces y el sonido de fondo con Higgsfield.
+- **Limitaciones** · No hay cifra de precisión ni audio original con el que comparar. Las personas que aparecen en el vídeo no participaron en la prueba.
+
+<a id="realsert-xi-wang-yi"></a>
+## Xi Jinping y Wang Yi al salir del plenario del G20
+
+[Publicación original](https://x.com/realsert8964/status/2132976740696006837) · 真實荒漠 (@realsert8964) · 15 dic · [Pasquale Pillitteri](https://pasqualepillitteri.it/en/news/43221/chatgpt-lip-reading-gpt-6-3-viral-videos-tests)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Imágenes de un breve intercambio entre Xi Jinping y Wang Yi antes de que Xi abandonara el plenario.
+- **Qué se ocultó** · Lo que dijeron.
+- **Resultado** · Subtituló unas pocas frases cortas («All right», «You go ahead»), cada una con un grado de ajuste de entre el 10 % y el 30 %.
+- **Limitaciones** · El vídeo se etiqueta como 拟对白 / 非原话 (diálogo simulado, no las palabras originales) y aclara que el grado de ajuste no es la probabilidad de que la frase se dijera. Muchas republicaciones eliminaron esa etiqueta. Wang Yi apenas mueve la boca. Las personas que aparecen en el vídeo no participaron en la prueba.
+
+<a id="alliekmiller-own-footage"></a>
+## «100 % de precisión» en su propio vídeo silenciado
+
+[Publicación original](https://x.com/alliekmiller/status/2132613793620664400) · Allie K. Miller (@alliekmiller) · 14 dic · [Pasquale Pillitteri](https://pasqualepillitteri.it/en/news/43221/chatgpt-lip-reading-gpt-6-3-viral-videos-tests)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Un vídeo de ella misma hablando, sin audio.
+- **Qué se ocultó** · Sus palabras.
+- **Resultado** · Dice que dedujo sus palabras exactas, con un 100 % de precisión, y que silenciarse en Zoom ya no protege.
+- **Limitaciones** · La publicación adjunta una captura de pantalla, no el vídeo. Sin protocolo a ciegas.
+
+<a id="break-the-build-effort"></a>
+## Un vídeo a petición con esfuerzo medio, alto y máximo
+
+[Publicación original](https://x.com/break_the_build/status/2133610143447425460) · Daniel Luedke (@break_the_build) · 17 dic · [Petición](https://x.com/_Zaraquin/status/2133562549086138629)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Un vídeo de 41 s. Otra cuenta había pedido que alguien le hiciera «lip-sync» con GPT-6.3 Astra.
+- **Qué se ocultó** · Lo que se dice en el vídeo.
+- **Resultado** · Con esfuerzo medio «no funcionó realmente», con alto fue mejor y con el máximo «por fin dio resultados». En conjunto no le impresionó.
+- **Limitaciones** · No se comprobó la precisión. El vídeo procedía de otra cuenta y las personas que aparecen en él no participaron en la prueba.

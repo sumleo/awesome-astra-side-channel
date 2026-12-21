@@ -6,7 +6,7 @@
 <p align="center"><a href="#zimubang-cut-deck"><img src="../assets/demos/zimubang-cut-deck.es.gif" width="640" alt="Ilustración. Se corta ante la cámara una baraja cuyo orden se conoce. El modelo propone el 8 de corazones, la carta 16. Era el 10 de picas, la carta 11."></a></p>
 <p align="center"><sub>Ilustración de la prueba · <a href="#zimubang-cut-deck">Corte de una baraja</a></sub></p>
 
-Falló al identificar la carta tras un corte. La demostración más difundida con piedras de go advertía de que era una escenificación.
+Falló al identificar la carta tras un corte. La demostración más difundida con piedras de go advertía de que era una escenificación. La predicción de ruleta fue una sola tirada en un vídeo editado.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
@@ -15,6 +15,8 @@ Falló al identificar la carta tras un corte. La demostración más difundida co
 | [Nigiri en el go con piedras en el puño](#yike-go-nigiri) | Vídeo del puño cerrado | La descripción advierte que es una escenificación |
 | [Mezcla y seguimiento de una baraja](#paradigma-card-shuffle) | Orden inicial y vídeo con sonido | Se afirma que siguió la secuencia en un vídeo |
 | [Posición de una carta tras barajar con ayuda de Codex y la onda de audio](#alannnnc-codex-shuffle) | 25 s de vídeo y sonido | Acierto exacto a la primera en unos 11 min (una prueba) |
+| [Ruleta anunciada con 4 segundos de antelación](#skadoosh-roulette) | Una tirada de ruleta | Anunció el 34 rojo. Una sola tirada en un vídeo editado |
+| [Póker: la mano oculta de un rival vista por una cámara de mesa](#bober-poker-hole-cards) | Vídeo de una mesa de póker | Solo una afirmación, sin preparación ni número de pruebas |
 
 <a id="zimubang-cut-deck"></a>
 ## Corte de una baraja
@@ -75,3 +77,27 @@ Falló al identificar la carta tras un corte. La demostración más difundida co
 - **Qué se ocultó** · La posición final de la dama de tréboles.
 - **Resultado** · En unos 11 min estimó la posición 45 desde arriba u 8 desde abajo (±2 cartas). Acertó exactamente en el único intento.
 - **Limitaciones** · El autor reconoció que pudo ser suerte y que falta repetirlo. La comprobación se grabó aparte y se recreó la sesión de Codex por claridad.
+
+<a id="skadoosh-roulette"></a>
+## Ruleta anunciada con 4 segundos de antelación
+
+[Publicación original](https://x.com/SkadooshGG/status/2133117615078072695) · Skadoosh (@SkadooshGG) · 16 dic · [Republicación de Bark](https://x.com/barkmeta/status/2133191245069504770) · [Pasquale Pillitteri](https://pasqualepillitteri.it/en/news/43231/gpt-6-3-astra-roulette-video-unverified-test) · [Decrypt](https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Un vídeo de 13,5 s de una tirada de ruleta.
+- **Qué se ocultó** · La casilla en la que cae la bola.
+- **Resultado** · La predicción en pantalla se fijó en el 34 rojo unos cuatro segundos antes de que cayera la bola, y la bola cayó en el 34.
+- **Limitaciones** · Una sola tirada, sin instrucciones ni número de intentos. Una revisión fotograma a fotograma encontró un corte a los 4,5 s, donde la velocidad medida de la bola salta de 0,63 a 0,74 rev/s. Nota de la comunidad: las apuestas se cierran antes de ese momento. @barkmeta publicó horas después el mismo vídeo de 13,5 s (6,8 millones de visualizaciones) y su nota de la comunidad señala el corte.
+
+<a id="bober-poker-hole-cards"></a>
+## Póker: la mano oculta de un rival vista por una cámara de mesa
+
+[Publicación original](https://x.com/Bober_smart/status/2133272208071921692) · @Bober_smart · 16 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeo de una mesa de póker grabado con una cámara.
+- **Qué se ocultó** · Las cartas ocultas del rival.
+- **Resultado** · Afirma que dedujo la mano del rival en unos 4 segundos y que detectó una escalera de color 40 segundos antes de que se mostraran las cartas.
+- **Limitaciones** · Publicación de estilo promocional, sin instrucciones, origen de las imágenes ni número de pruebas.
