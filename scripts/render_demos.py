@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render the illustrated demos in demos/ into assets/demos/.
 
-    python3 scripts/render_demos.py              # all scenes, both languages
+    python3 scripts/render_demos.py              # all scenes, all languages
+    python3 scripts/render_demos.py --lang es    # only Spanish
     python3 scripts/render_demos.py hw px        # only these scenes
 
 demos/ is a HyperFrames project (https://hyperframes.heygen.com): one
@@ -12,11 +13,12 @@ scene listed under "demos" in data/cases.json this writes, per language:
     assets/demos/<case>.mp4      for the website (1280 x 720)
     assets/demos/<case>.jpg      the finished frame, the video's poster
 
-Chinese versions carry a .zh before the extension. Needs Node.js 22+ and
+Chinese and Spanish versions use .zh and .es suffixes. Needs Node.js 22+ and
 FFmpeg. Set HYPERFRAMES to use a different CLI than the pinned one.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import shlex
@@ -43,7 +45,11 @@ def run(cmd, **kw):
 
 def main() -> int:
     demos = json.loads((ROOT / "data" / "cases.json").read_text(encoding="utf-8"))["demos"]
-    only = set(sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lang", choices=["en", "zh", "es"])
+    parser.add_argument("scenes", nargs="*")
+    args = parser.parse_args()
+    only = set(args.scenes)
     unknown = only - {d["scene"] for d in demos}
     if unknown:
         sys.exit(f"No such scene: {sorted(unknown)}")
@@ -53,7 +59,9 @@ def main() -> int:
         for index, demo in enumerate(demos):
             if only and demo["scene"] not in only:
                 continue
-            for lang, suffix in (("en", ""), ("zh", ".zh")):
+            for lang, suffix in (("en", ""), ("zh", ".zh"), ("es", ".es")):
+                if args.lang and args.lang != lang:
+                    continue
                 name = demo["case"] + suffix
                 master = Path(tmp) / f"{name}.mp4"
                 start = index * SECONDS

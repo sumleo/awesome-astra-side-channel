@@ -2,7 +2,7 @@
 
 > 镜头没拍到的,模型猜到了。
 
-[English](README.md) | 中文 · [网页版](https://sumleo.github.io/awesome-astra-side-channel/) · [数据 (JSON)](data/cases.json) · [全部报道与论文](cases/references.md) · [参与贡献](CONTRIBUTING.md)
+[English](README.md) | 中文 | [Español](README.es.md) · [网页版](https://sumleo.github.io/awesome-astra-side-channel/) · [数据 (JSON)](data/cases.json) · [全部报道与论文](cases/references.md) · [参与贡献](CONTRIBUTING.md)
 
 GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入。没过几天,各种「把没拍到的东西猜出来」的测试就开始刷屏:只拍半截笔杆猜出写了什么,听键盘声猜出打了什么,只拍手机背面猜出锁屏密码。
 

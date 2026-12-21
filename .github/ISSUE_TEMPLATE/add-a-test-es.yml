@@ -1,0 +1,73 @@
+name: Proponer una prueba
+description: Publicación, vídeo o página donde un modelo deduce algo que no se le mostró.
+title: "[Test] "
+labels: ["new entry"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Enlace
+      description: Publicación, vídeo o página original.
+      placeholder: https://x.com/...
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Autoría y fecha
+      placeholder: "@usuario, 13 de diciembre"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Modelo
+      placeholder: GPT-6.3 Astra
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: ¿Qué recibió el modelo y qué se le ocultó?
+      placeholder: Vídeo de 20 segundos con sonido. Se ven la mano y la parte superior del bolígrafo. El papel y la punta quedan fuera de plano.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Resultado comunicado
+      placeholder: Acertó «Hello World» con las dos mayúsculas.
+    validations:
+      required: true
+  - type: dropdown
+    id: model_loop
+    attributes:
+      label: ¿Hay que enviar cada nueva grabación al modelo?
+      description: Elige lo que documente la fuente, independientemente de la fiabilidad del resultado. Consulta la [guía](https://github.com/sumleo/awesome-astra-side-channel/blob/main/CONTRIBUTING.es.md#intervenci%C3%B3n-del-modelo).
+      options:
+        - "Sí, el modelo vio o escuchó la grabación y respondió"
+        - "Sí, con código u otras herramientas"
+        - "Sí, mediante una aplicación o servicio que envía cada grabación al modelo"
+        - "No, el código o método publicado funciona sin el modelo"
+        - "No lo sé"
+    validations:
+      required: true
+  - type: textarea
+    id: model_loop_note
+    attributes:
+      label: ¿Qué código, herramienta o aplicación se utilizó?
+      description: Si solo se utilizó el modelo, deja el campo en blanco. Incluye un enlace si es público.
+  - type: textarea
+    id: related
+    attributes:
+      label: Enlaces relacionados
+      description: Publicaciones posteriores, correcciones o artículos de prensa. Deja el campo en blanco si no conoces ninguno.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Reglas
+      options:
+        - label: El enlace lleva a la fuente original y no a una copia.
+          required: true
+        - label: Las personas evaluadas dieron su consentimiento.
+          required: true
