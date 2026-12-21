@@ -4,6 +4,12 @@
   // Language links: remember the choice so the first-visit redirect
   // (see the inline script on the English page) stops second-guessing it.
   document.querySelectorAll("[data-set-lang]").forEach(function (link) {
+    function keepLocation() {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+    keepLocation();
+    window.addEventListener("hashchange", keepLocation);
     link.addEventListener("click", function () {
       try {
         localStorage.setItem("lang", link.getAttribute("data-set-lang"));

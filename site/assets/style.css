@@ -139,6 +139,7 @@ html:lang(zh) h2 { letter-spacing: 0; line-height: 1.3; }
 
 .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -157,6 +158,10 @@ html:lang(zh) h2 { letter-spacing: 0; line-height: 1.3; }
 .brand svg { width: 1.5rem; height: 1.5rem; flex: none; }
 .brand-ink { stroke: var(--pen); }
 .top-links { display: flex; flex: none; gap: 1.25rem; white-space: nowrap; }
+@media (max-width: 34rem) {
+  .top { gap: 0.45rem; }
+  .top-links { font-size: 0.9375rem; }
+}
 .top-links a { color: var(--ink); font-weight: 600; }
 
 .hero {
