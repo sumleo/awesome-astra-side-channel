@@ -94,7 +94,7 @@ def rate(positive, negative):
     return count / (2 * len(positive) * len(ordered))
 
 
-def vibration(path):
+def vibration_groups(path):
     groups = defaultdict(list)
     with path.open() as stream:
         for row in csv.DictReader(stream):
@@ -109,13 +109,18 @@ def vibration(path):
                 rms = float(row[f"acc{joint}rms_3_100"])
                 for band in ("all", str(int(temp))):
                     groups[band, phase, joint].append(rms)
+    return groups
+
+
+def vibration(path):
+    groups = vibration_groups(path)
     return {band: {phase: dict(n=len(groups[band, phase, 2]),
                                joint2=statistics.median(groups[band, phase, 2]),
                                joint3=statistics.median(groups[band, phase, 3]))
                    for phase in ("healthy", "oil_leaking")} for band in ("all", "64", "65")}
 
 
-def timing(path):
+def timing_groups(path):
     groups = defaultdict(list)
     splits = ("healthy_eval", "late", "faulty_test")
     with path.open() as stream:
@@ -124,13 +129,20 @@ def timing(path):
                 for op in ("all", row["operation"]):
                     groups[op, row["split"]].append(int(row["cycle_extra_samples"]))
 
+    return groups
+
+
+def timing(path):
+    groups = timing_groups(path)
+    splits = ("healthy_eval", "late", "faulty_test")
+
     def counts(values):
         return dict(n=len(values), one=sum(x >= 1 for x in values), two=sum(x >= 2 for x in values))
     return {op: {key: counts(groups[op, key]) for key in splits}
             for op in sorted({op for op, _ in groups})}
 
 
-def contact(collision, guided):
+def contact_groups(collision, guided):
     # External torque at joint 1, 1 kHz. Differences stay inside each 100 ms window.
     rows = defaultdict(list)
     offsets = (-200, -100, 0, 100, 200)
@@ -143,6 +155,12 @@ def contact(collision, guided):
                     start = 256 + offset
                     values = list(map(float, row[start:start + 100]))
                     rows[offset, label].append(max(abs(b - a) for a, b in zip(values, values[1:])))
+    return rows
+
+
+def contact(collision, guided):
+    rows = contact_groups(collision, guided)
+    offsets = sorted({t for t, _ in rows})
     return {str(t): dict(collision_n=len(rows[t, "collision"]), manual_n=len(rows[t, "manual"]),
                          collision_median=statistics.median(rows[t, "collision"]),
                          manual_median=statistics.median(rows[t, "manual"]),
@@ -156,11 +174,10 @@ def samples(raw, code):
     return result
 
 
-def printer(manifest, recording):
+def printer_windows(manifest, recording):
     info = json.loads(manifest.read_text())
     audio = info["session_audio"][0]
     phase = next(p for p in info["phases"] if p["name"] == "printing_motion")
-    counts = defaultdict(list)
     with tempfile.TemporaryFile() as raw:
         subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", str(recording),
                         "-f", "s16le", "-"], stdout=raw, check=True)
@@ -168,11 +185,11 @@ def printer(manifest, recording):
         if digest(raw) != audio["pcm_validation"]["published_decoded_pcm_sha256"]:
             raise ValueError("Decoded samples differ from published PCM")
 
-        def level(t):
+        def window(t):
             hz = audio["sample_rate_hz"]
             raw.seek(2 * round(t * hz))
             x = samples(raw.read(2 * (hz // 5)), "h")
-            return 20 * math.log10(statistics.pstdev(x))
+            return x
 
         last_end = 0
         for e in info["fault_intervals"]:
@@ -181,9 +198,17 @@ def printer(manifest, recording):
             last_end = e["end_seconds"]
             if gap < 2 or e["duration_seconds"] < .2 or not phase["start"] <= t < phase["end"]:
                 continue
-            reference = level(t - 1.5)
-            for ms in (-1000, -800, -600, -400, -200, 0):
-                counts[ms].append(level(t + ms / 1000) - reference)
+            yield e["interval_id"], {ms: window(t + ms / 1000)
+                                     for ms in (-1500, -1000, -800, -600, -400, -200, 0)}
+
+
+def printer(manifest, recording):
+    counts = defaultdict(list)
+    for _, windows in printer_windows(manifest, recording):
+        reference = 20 * math.log10(statistics.pstdev(windows[-1500]))
+        for ms, x in windows.items():
+            if ms != -1500:
+                counts[ms].append(20 * math.log10(statistics.pstdev(x)) - reference)
     return {str(ms): dict(n=len(d), louder=sum(x > 0 for x in d),
                           median_db=round(statistics.median(d), 4)) for ms, d in counts.items()}
 
@@ -261,7 +286,7 @@ def contrast(rows):
     return [x - y for x, y in zip(*means)]
 
 
-def drone(path, listen=False):
+def profiles(path, listen=False):
     rows, seen, demo = [], set(), {}
     for (direction, site, snr, fault, index), x in clips(path):
         seen.add((direction, fault, index))
@@ -272,6 +297,11 @@ def drone(path, listen=False):
             demo.setdefault(damaged, (x, rows[-1][2]))
     if len(rows) != 6000 or len(seen) != len(rows):
         raise ValueError("Unexpected drone split or repeated clip ID")
+    return rows, demo
+
+
+def drone(path, listen=False):
+    rows, demo = profiles(path, listen)
     directions = sorted({key[0] for key, *_ in rows})
     groups = sorted({key for key, *_ in rows})
     out = {}
@@ -322,6 +352,20 @@ def playback(demo, score):
     print(f"Label: {'AB'[order.index(True)]}. Spectral rule: {'AB'[winner]}.", file=sys.stderr)
 
 
+def compare(actual, expected, key="results"):
+    """Fail on changed group membership or results beyond floating-point noise."""
+    if isinstance(expected, dict):
+        if not isinstance(actual, dict) or actual.keys() != expected.keys():
+            raise ValueError(f"{key}: different keys")
+        for field in expected:
+            compare(actual[field], expected[field], f"{key}/{field}")
+    elif isinstance(expected, float) and isinstance(actual, (float, int)):
+        if not math.isclose(actual, expected, rel_tol=1e-9, abs_tol=1e-12):
+            raise ValueError(f"{key}: {actual} differs from {expected}")
+    elif actual != expected:
+        raise ValueError(f"{key}: {actual} differs from {expected}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
@@ -332,6 +376,7 @@ def main():
              "printer": (printer, ["session.json", "asd3dp_s0034_ch1.flac"]),
              "contact": (contact, ["cls-joint-1.csv", "ctc-joint-1.csv"])}
     parser.add_argument("--only", choices=tasks)
+    parser.add_argument("--check", type=Path, help="Compare calculated values to an aggregate JSON file")
     args = parser.parse_args()
     if args.listen and args.only not in (None, "drone"):
         parser.error("--listen requires the drone comparison")
@@ -341,6 +386,10 @@ def main():
             inputs = [source(args.cache, f, args.fetch) for f in files]
             options = {"listen": args.listen} if name == "drone" else {}
             out[name] = task(*inputs, **options)
+    if args.check:
+        expected = json.loads(args.check.read_text())
+        compare(out, {args.only: expected[args.only]} if args.only else expected)
+        print(f"Verified {len(out)} comparisons", file=sys.stderr)
     print(json.dumps(out, indent=2, allow_nan=False))
 
 

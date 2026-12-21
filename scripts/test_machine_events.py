@@ -9,6 +9,8 @@ import tempfile
 import unittest
 
 import machine_events as events
+import machine_pairs
+import summarize_trials as trials
 
 
 class MachineEvents(unittest.TestCase):
@@ -41,6 +43,41 @@ class MachineEvents(unittest.TestCase):
             (Path(work) / events.DRONE).write_bytes(b"partial")
             with self.assertRaises(ValueError):
                 events.source(Path(work), events.DRONE, False)
+
+    def test_stable_pairs(self):
+        indices = machine_pairs.choose(range(50), 30, "test")
+        self.assertEqual(len(set(indices)), 30)
+        self.assertEqual(indices, machine_pairs.choose(range(50), 30, "test"))
+        with self.assertRaises(ValueError):
+            machine_pairs.choose(range(29), 30, "test")
+
+    def test_swap_and_missing_view(self):
+        rows = {(name, f"{task}/{i}", label): {"choice": label if name == "perfect" else "B"}
+                for task in trials.TASKS for name in ("perfect", "fixed")
+                for i in range(30) for label in "AB"}
+        result = trials.summarize(rows)
+        self.assertEqual(result["fixed"]["printer"],
+                         dict(correct=30, top=0, consistent=0, both_correct=0))
+        self.assertEqual(result["perfect"]["printer"],
+                         dict(correct=60, top=30, consistent=30, both_correct=30))
+        rows.popitem()
+        with self.assertRaises(ValueError):
+            trials.summarize(rows)
+
+    def test_question_key_separation(self):
+        pair = dict(pair="printer/1", positive=[2], negative=[1], rule=1)
+        views = list(machine_pairs.blind_views([pair]))
+        self.assertEqual(len({q["id"] for q, _ in views}), 2)
+        self.assertEqual({key[2] for _, key in views}, {"A", "B"})
+        for q, (token, pair_id, label) in views:
+            self.assertEqual(set(q), {"id", "task", "A", "B"})
+            self.assertEqual((q["id"], pair_id, q[label]), (token, pair["pair"], [2]))
+
+    def test_check_values(self):
+        events.compare({"rate": .4 + 1e-13}, {"rate": .4})
+        for result in [{"rate": .41}, {}, {"rate": .4, "extra": 0}]:
+            with self.assertRaises(ValueError):
+                events.compare(result, {"rate": .4})
 
     def test_published_summary(self):
         data = Path(__file__).resolve().parents[1] / "data/machine_events.json"
