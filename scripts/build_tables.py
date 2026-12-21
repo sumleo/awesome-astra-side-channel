@@ -4,14 +4,15 @@
     python3 scripts/build_tables.py          # rewrite the generated blocks
     python3 scripts/build_tables.py --check  # fail if they are out of date
 
-Only the text between each pair of markers is touched:
+Also generate cases/*.es.md in full. Elsewhere only update marked blocks:
 
-  README.md and README.zh-CN.md
+  README.md, README.zh-CN.md and README.es.md
     <!-- glance:start -->      the "At a glance" table, one row per category
     <!-- model-loop:start -->  what each "Model in the loop" label means, with counts
     <!-- machines:start -->    public data for machine comparisons, outside the case counts
     <!-- cases:start -->       each category's featured tests, with the label column
-  CONTRIBUTING.md
+    <!-- references:start -->  selected references in README.es.md
+  CONTRIBUTING.md and CONTRIBUTING.es.md
     <!-- model-loop:start -->  the label definitions, so collaborators read the same words
 """
 from __future__ import annotations
@@ -21,7 +22,7 @@ import json
 import sys
 from pathlib import Path
 
-from build_showcase import splice
+from build_showcase import category_file, category_media, splice
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = 3  # linked examples per label in the "Model in the loop" table, one per category
@@ -55,29 +56,43 @@ TEXT = {
         "loop_head": "| 标注 | 含义 | 条数 | 例子 |\n|---|---|---:|---|",
         "loop_total": "每段新的录像或录音都要交给模型的测试:{inside} 条,共 {total} 条。",
     },
+    "es": {
+        "file": "README.es.md",
+        "machine_intro": "¿Qué puede revelar una grabación sobre una máquina? Estos datos públicos permiten hacer comparaciones controladas. Las preguntas de investigación se presentan por separado y quedan fuera del recuento de pruebas con modelos.",
+        "machine_images": "KR3 R540 en el experimento de carga, según {}. A1 mini y P1P en otro estudio, según {}.",
+        "machine_head": "| Datos públicos | Señal → estado oculto | Variables que controlar |\n|---|---|---|",
+        "glance_head": "| Categoría | Qué se oculta | Casos | Resumen | Detalles |\n|---|---|---:|---|---|",
+        "cases_head": "| Prueba | Entrada | Resultado y limitaciones | [¿Interviene el modelo?](#model-loop) |\n|---|---|---|---|",
+        "notes": "detalles",
+        "more": "+ Otros {n} casos en [{file}]({file}).",
+        "more_one": "+ Otro caso en [{file}]({file}).",
+        "loop_intro": "¿Hay que enviar cada nueva grabación al modelo? La etiqueta refleja lo que describe la fuente. No evalúa la fiabilidad del resultado.",
+        "loop_head": "| Etiqueta | Significado | Pruebas | Ejemplos |\n|---|---|---:|---|",
+        "loop_total": "En {inside} de las {total} pruebas, cada grabación nueva requiere el modelo.",
+    },
 }
 
 
 def loc(obj: dict, key: str, lang: str) -> str:
     """A field in the given language, falling back to English."""
-    return (obj.get(f"{key}_zh") if lang == "zh" else None) or obj[key]
+    return obj.get(f"{key}_{lang}") or obj[key]
 
 
 def glance_block(lang: str, data: dict) -> str:
     rows = []
     for cat in data["categories"]:
         n = sum(1 for c in data["cases"] if c["category"] == cat["id"])
-        name = cat["file"].rsplit("/", 1)[-1]
+        name = category_file(cat, lang).rsplit("/", 1)[-1]
         rows.append(
             f'| [{loc(cat, "title", lang)}](#{cat["id"]}) | {loc(cat, "what_is_hidden", lang)} | {n} '
-            f'| {loc(cat, "verdict", lang)} | [{name}]({cat["file"]}) |'
+            f'| {loc(cat, "verdict", lang)} | [{name}]({category_file(cat, lang)}) |'
         )
     return TEXT[lang]["glance_head"] + "\n" + "\n".join(rows)
 
 
 def loop_block(lang: str, data: dict) -> str:
     t = TEXT[lang]
-    pages = {c["id"]: c["file"] for c in data["categories"]}
+    pages = {c["id"]: category_file(c, lang) for c in data["categories"]}
     rows = []
     for label in data["model_loop_labels"]:
         mine = [c for c in data["cases"] if c["model_loop"] == label["id"]]
@@ -112,7 +127,7 @@ def cases_block(lang: str, data: dict) -> str:
         section = [f'<a id="{cat["id"]}"></a>\n### {loc(cat, "title", lang)}', loc(cat, "verdict", lang)]
         if shown:
             rows = [
-                f'| [{loc(c, "title", lang)}]({c["source_url"]}) · [{t["notes"]}]({cat["file"]}#{c["id"]}) '
+                f'| [{loc(c, "title", lang)}]({c["source_url"]}) · [{t["notes"]}]({category_file(cat, lang)}#{c["id"]}) '
                 f'| {loc(c, "short_input", lang)} | {loc(c, "short_result", lang)} '
                 f'| {loc(labels[c["model_loop"]], "label", lang)} |'
                 for c in shown
@@ -120,7 +135,7 @@ def cases_block(lang: str, data: dict) -> str:
             section.append(t["cases_head"] + "\n" + "\n".join(rows))
         rest = len(mine) - len(shown)
         if rest:
-            section.append(t["more_one" if rest == 1 else "more"].format(n=rest, file=cat["file"]))
+            section.append(t["more_one" if rest == 1 else "more"].format(n=rest, file=category_file(cat, lang)))
         parts.append("\n\n".join(section))
     return "\n\n".join(parts)
 
@@ -145,12 +160,71 @@ def machines_block(lang: str, data: dict) -> str:
     ])
 
 
-def contributing_block(data: dict) -> str:
+def contributing_block(data: dict, lang: str) -> str:
+    heading = "Etiqueta | Significado" if lang == "es" else "Shown as | What it means"
     rows = [
-        f'| `{label["id"]}` | {label["label"]} / {label["label_zh"]} | {label["meaning"]} |'
+        f'| `{label["id"]}` | {label["label"]} / {label["label_zh"]} / {label["label_es"]} | {loc(label, "meaning", lang)} |'
         for label in data["model_loop_labels"]
     ]
-    return "| `model_loop` | Shown as | What it means |\n|---|---|---|\n" + "\n".join(rows)
+    return f"| `model_loop` | {heading} |\n|---|---|---|\n" + "\n".join(rows)
+
+
+def spanish_references(data: dict, featured: bool) -> str:
+    def selected(items):
+        return [r for r in items if not featured or r.get("featured")]
+
+    coverage = [
+        f'| [{r["title_es"]}]({r["url"]}) | {r["note_es"]} |'
+        for r in selected(data["coverage"])
+    ]
+    papers = [
+        f'| [{r["title"]}]({r["url"]}) | {r["authors"]} ({r["venue"]} {r["year"]}) | {r["note_es"]} |'
+        for r in selected(data["papers"])
+    ]
+    related = [f'- [{r["name"]}]({r["url"]}) — {r["note_es"]}' for r in data["related_lists"]]
+    intro = (
+        f'Consulta [todas las referencias](cases/references.es.md) para ver los '
+        f'{len(data["coverage"])} artículos y los {len(data["papers"])} estudios.'
+        if featured else '# Referencias\n\n[Volver a la lista](../README.es.md) · [English](references.md)'
+    )
+    return "\n\n".join([
+        intro,
+        "| Artículo o verificación | Conclusión |\n|---|---|\n" + "\n".join(coverage),
+        "| Estudio | Autoría y publicación | Tema |\n|---|---|---|\n" + "\n".join(papers),
+        "## Listas relacionadas", "\n".join(related),
+    ])
+
+
+def spanish_category(cat: dict, data: dict, media: str) -> str:
+    cases = [c for c in data["cases"] if c["category"] == cat["id"]]
+    labels = {row["id"]: row["label_es"] for row in data["model_loop_labels"]}
+    index = [f'| [{c["title_es"]}](#{c["id"]}) | {c["short_input_es"]} | {c["short_result_es"]} |' for c in cases]
+    parts = [
+        f'# {cat["title_es"]}',
+        f'[Volver a la lista](../README.es.md#{cat["id"]}) · [English]({Path(cat["file"]).name})',
+        cat["verdict_es"],
+        "| Prueba | Entrada | Resultado y limitaciones |\n|---|---|---|\n" + "\n".join(index),
+    ]
+    if media:
+        parts.insert(2, media)
+    for c in cases:
+        cid = c["id"]
+        parts.append(f'<a id="{cid}"></a>\n## {c["title_es"]}')
+        links = [f'[{name}]({url})' for name, url in c.get("more_links_es", {}).items()]
+        source = f'[Publicación original]({c["source_url"]}) · {loc(c, "author", "es")} · {c["date_es"]}'
+        parts.append(" · ".join([source, *links]))
+        loop = labels[c["model_loop"]]
+        if c.get("model_loop_note_es"):
+            loop += ". " + c["model_loop_note_es"]
+        parts.append("\n".join([
+            f'- **Modelos** · {", ".join(c.get("models_es", c["models"]))}',
+            f'- [¿Interviene el modelo?](../README.es.md#model-loop) · {loop}',
+            f'- **Qué recibió** · {c["given_es"]}',
+            f'- **Qué se ocultó** · {c["hidden_es"]}',
+            f'- **Resultado** · {c["result_es"]}',
+            f'- **Limitaciones** · {c["caveat_es"]}',
+        ]))
+    return "\n\n".join(parts)
 
 
 def wanted() -> dict[Path, str]:
@@ -168,15 +242,24 @@ def wanted() -> dict[Path, str]:
         text = splice(text, "model-loop", loop_block(lang, data), path)
         text = splice(text, "cases", cases_block(lang, data), path)
         text = splice(text, "machines", machines_block(lang, data), path)
+        if lang == "es":
+            text = splice(text, "references", spanish_references(data, True), path)
         out[path] = text
-    path = ROOT / "CONTRIBUTING.md"
-    out[path] = splice(path.read_text(encoding="utf-8"), "model-loop", contributing_block(data), path)
+    for lang, name in (("en", "CONTRIBUTING.md"), ("es", "CONTRIBUTING.es.md")):
+        path = ROOT / name
+        out[path] = splice(path.read_text(encoding="utf-8"), "model-loop", contributing_block(data, lang), path)
+    videos = json.loads((ROOT / "data/media.json").read_text(encoding="utf-8"))["videos"]
+    media = category_media(data, videos, "es")
+    header = "<!-- Generado por scripts/build_tables.py a partir de data/cases.json -->\n"
+    for cat in data["categories"]:
+        out[ROOT / category_file(cat, "es")] = header + spanish_category(cat, data, media.get(cat["id"], "")) + "\n"
+    out[ROOT / "cases/references.es.md"] = header + spanish_references(data, False) + "\n"
     return out
 
 
 def stale() -> dict[Path, str]:
     """The files whose generated blocks no longer match the data, with the text they should hold."""
-    return {path: text for path, text in wanted().items() if path.read_text(encoding="utf-8") != text}
+    return {path: text for path, text in wanted().items() if not path.exists() or path.read_text(encoding="utf-8") != text}
 
 
 def main() -> int:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the "Watch the tests" section of both READMEs, and the video cover
+"""Write the "Watch the tests" section of all READMEs, and the video cover
 or illustration that opens each category page.
 
     python3 scripts/build_showcase.py          # rewrite the generated blocks
@@ -51,7 +51,23 @@ TEXT = {
         "post": "原帖",
         "where": {"x": "X", "youtube": "YouTube", "bilibili": "B 站"},
     },
+    "es": {
+        "file": "README.es.md",
+        "videos": "**Vídeos originales.** Cada portada abre la publicación original. En la [web]({site}) puedes reproducir directamente {n} de las {total} pruebas.",
+        "drawn": "**Pruebas sin vídeo.** Estas animaciones recrean las condiciones y los resultados descritos en publicaciones o artículos que no incluían grabaciones.",
+        "join": "¿Falta alguna prueba? [Añádela](../../issues/new/choose).",
+        "cover_alt": "Portada del vídeo original · {title}",
+        "watch": "Ver en {where}",
+        "illus": "Ilustración",
+        "post": "publicación original",
+        "where": {"x": "X", "youtube": "YouTube", "bilibili": "Bilibili"},
+    },
 }
+
+
+def category_file(cat: dict, lang: str) -> str:
+    path = cat["file"]
+    return path.removesuffix(".md") + ".es.md" if lang == "es" else path
 
 
 def esc(text: str) -> str:
@@ -74,11 +90,11 @@ def table(cells: list[str], columns: int) -> str:
 def readme_block(lang: str, data: dict, videos: dict) -> str:
     t = TEXT[lang]
     cases = {c["id"]: c for c in data["cases"]}
-    pages = {c["id"]: c["file"] for c in data["categories"]}
+    pages = {c["id"]: category_file(c, lang) for c in data["categories"]}
     demos = {d["case"]: d for d in data["demos"]}
 
     def loc(obj, key):
-        return (obj.get(f"{key}_zh") if lang == "zh" else None) or obj[key]
+        return obj.get(f"{key}_{lang}") or obj[key]
 
     covers, drawn = [], []
     for case_id in data["showcase"]:
@@ -99,7 +115,7 @@ def readme_block(lang: str, data: dict, videos: dict) -> str:
                 f'<sub>▶ <a href="{source}">{watch}</a>{length} · {result}</sub>'
             )
         elif case_id in demos:
-            name = case_id + (".zh" if lang == "zh" else "")
+            name = case_id + (f".{lang}" if lang != "en" else "")
             drawn.append(
                 f'<a href="{notes}"><img src="assets/demos/{name}.gif" width="100%" alt="{esc(loc(demos[case_id], "alt"))}"></a><br>\n'
                 f"{head}\n"
@@ -107,29 +123,50 @@ def readme_block(lang: str, data: dict, videos: dict) -> str:
             )
 
     playable = sum(1 for c in data["cases"] if c["id"] in videos)
-    parts = [t["videos"].format(site=SITE, n=playable, total=len(data["cases"])), table(covers, 3)]
+    site = SITE.replace("#watch", "es/#watch") if lang == "es" else SITE
+    parts = [t["videos"].format(site=site, n=playable, total=len(data["cases"])), table(covers, 3)]
     if drawn:
         parts += [t["drawn"], table(drawn, 2)]
     parts.append(t["join"])
     return "\n\n".join(parts)
 
 
-def page_block(case: dict, video: dict | None, demo: dict | None) -> str:
-    """What opens a category page: the cover of the original video, or the illustration."""
-    anchor, title, source = f'#{case["id"]}', esc(case["title"]), esc(case["source_url"])
+def page_block(case: dict, video: dict | None, demo: dict | None, lang: str = "en") -> str:
+    """Open the category with the original cover when available, otherwise a demo."""
+    t = TEXT[lang]
+    title = case.get(f"title_{lang}") or case["title"]
+    link = f'<a href="#{case["id"]}">{esc(title)}</a>'
     if video and video.get("poster"):
-        where = TEXT["en"]["where"][video["platform"]]
+        where = t["where"][video["platform"]]
+        watch = f"Ver el original en {where}" if lang == "es" else f"Watch the original on {where}"
         length = f' · {clock(video["seconds"])}' if video.get("seconds") else ""
-        return (
-            f'<p align="center"><a href="{source}"><img src="{esc(video["poster"])}" width="640" alt="{esc(TEXT["en"]["cover_alt"].format(title=case["title"]))}"></a></p>\n'
-            f'<p align="center"><sub>▶ <a href="{source}">Watch the original on {where}</a>{length} · <a href="{anchor}">{title}</a></sub></p>'
-        )
-    if demo:
-        return (
-            f'<p align="center"><a href="{anchor}"><img src="../assets/demos/{case["id"]}.gif" width="640" alt="{esc(demo["alt"])}"></a></p>\n'
-            f'<p align="center"><sub>An illustration of <a href="{anchor}">{title}</a>, drawn for this list. Not the original footage.</sub></p>'
-        )
-    return ""
+        href, src = esc(case["source_url"]), esc(video["poster"])
+        alt = t["cover_alt"].format(title=title)
+        caption = f'▶ <a href="{href}">{watch}</a>{length} · {link}'
+    elif demo and not video:
+        href = "#" + case["id"]
+        suffix = f".{lang}" if lang != "en" else ""
+        src = f'../assets/demos/{case["id"]}{suffix}.gif'
+        alt = demo.get(f"alt_{lang}") or demo["alt"]
+        caption = (f"Ilustración de la prueba · {link}" if lang == "es" else
+                   f"An illustration of {link}, drawn for this list. Not the original footage.")
+    else:
+        return ""
+    return (
+        f'<p align="center"><a href="{href}"><img src="{src}" width="640" alt="{esc(alt)}"></a></p>\n'
+        f'<p align="center"><sub>{caption}</sub></p>'
+    )
+
+
+def category_media(data: dict, videos: dict, lang: str) -> dict[str, str]:
+    cases = {c["id"]: c for c in data["cases"]}
+    demos = {d["case"]: d for d in data["demos"]}
+    media = {}
+    for cid in data["showcase"]:
+        case = cases[cid]
+        if case["category"] not in media:
+            media[case["category"]] = page_block(case, videos.get(cid), demos.get(cid), lang)
+    return media
 
 
 def splice(text: str, name: str, block: str, path: Path) -> str:
@@ -144,16 +181,13 @@ def stale() -> dict[Path, str]:
     """The files whose generated blocks no longer match the data, with the text they should hold."""
     data = json.loads((ROOT / "data" / "cases.json").read_text(encoding="utf-8"))
     videos = json.loads((ROOT / "data" / "media.json").read_text(encoding="utf-8"))["videos"]
-    cases = {c["id"]: c for c in data["cases"]}
-
     wanted = {}
     for lang, t in TEXT.items():
         path = ROOT / t["file"]
         wanted[path] = splice(path.read_text(encoding="utf-8"), "showcase", readme_block(lang, data, videos), path)
-    demos = {d["case"]: d for d in data["demos"]}
+    media = category_media(data, videos, "en")
     for cat in data["categories"]:
-        first = next((cases[i] for i in data["showcase"] if cases[i]["category"] == cat["id"]), None)
-        block = page_block(first, videos.get(first["id"]), demos.get(first["id"])) if first else ""
+        block = media.get(cat["id"])
         if block:
             path = ROOT / cat["file"]
             wanted[path] = splice(path.read_text(encoding="utf-8"), "watch", block, path)
