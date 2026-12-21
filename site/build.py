@@ -80,6 +80,7 @@ TEXT = {
         "papers_h": "Background papers",
         "papers_lead": "These attacks have been in the security literature for years, each built on a purpose-trained system. What is new is a general-purpose model attempting them from a prompt.",
         "machines_h": "Robots and 3D printers",
+        "machine_events": "[Try the drone listening demo and four other hardware comparisons](cases/machine-events.md).",
         "machines_caption": "KR3 R540 in the load experiment, from {}. A1 mini and P1P in a separate study, from {}.",
         "machines_lead": "These public datasets support controlled comparisons. The questions below are separate from the model test counts.",
         "related_h": "Related lists",
@@ -141,6 +142,7 @@ TEXT = {
         "papers_h": "背景论文",
         "papers_lead": "这类攻击在安全领域的论文里已经存在多年,每一种都要专门训练一套系统。新的地方在于,现在是一个通用模型凭一句提示词就去尝试。",
         "machines_h": "机器人与 3D 打印机",
+        "machine_events": "[试听无人机录音并查看另外四项实机比较](cases/machine-events.zh-CN.md)。",
         "machines_caption": "负载实验中的 KR3 R540 见 {}。另一项研究中的 A1 mini 与 P1P 打印机见 {}。",
         "machines_lead": "这些公开数据集可用于设计对照实验。以下问题不计入模型测试总数。",
         "related_h": "相关列表",
@@ -202,6 +204,7 @@ TEXT = {
         "papers_h": "Estudios de referencia",
         "papers_lead": "La literatura de seguridad lleva años describiendo estos ataques con sistemas entrenados para cada tarea. La novedad es que un modelo de propósito general intente realizarlos a partir de una instrucción.",
         "machines_h": "Robots e impresoras 3D",
+        "machine_events": "[Escucha las grabaciones del dron y consulta las otras cuatro pruebas](cases/machine-events.es.md).",
         "machines_caption": "KR3 R540 en el experimento de carga, según {}. A1 mini y P1P en otro estudio, según {}.",
         "machines_lead": "Estos conjuntos de datos públicos permiten hacer comparaciones controladas. Las preguntas siguientes quedan fuera del recuento de pruebas con modelos.",
         "related_h": "Listas relacionadas",
@@ -654,7 +657,7 @@ def render_page(lang, readme, data, template, version, videos):
         f'<p>{esc(t["machines_lead"])}</p>'
         f'<figure class="equipment"><div>{equipment}</div>'
         f'<figcaption>{caption} {license_link}</figcaption></figure>'
-        f'<ul>{machines}</ul></section>',
+        f'<ul>{machines}</ul><p class="read-more">{inline(t["machine_events"])}</p></section>',
     ]
     if related:
         reading.append(f'<section class="read-block"><h3>{esc(t["related_h"])}</h3><ul>{related}</ul></section>')

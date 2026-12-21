@@ -306,8 +306,15 @@ KR3 R540 en el experimento de carga, según [Bátrla et al. (2026), fig. 3](http
 | [IMAD-DS](https://doi.org/10.5281/zenodo.12665499) (CC BY-SA 4.0) | Sonido del brazo → ajuste de carga | Comparar ajustes con el mismo ruido de fondo. Reservar días completos de grabación para la prueba. |
 | [Manipulación de objetos](https://doi.org/10.5281/zenodo.6372438) (CC BY 4.0) | Sonido de los impactos → contenido de un recipiente | Igualar el movimiento y el día de grabación. El micrófono de la mano se diseñó para detectar el contenido. |
 | [Superficies interiores](https://doi.org/10.17632/j73s4z6mnv.1) (CC BY-NC 4.0) | Aceleración del chasis → cuatro o seis ruedas | Reservar materiales de suelo para la prueba y excluir los canales de motores que revelen el número de ruedas. |
+| [Dron A](https://doi.org/10.5281/zenodo.7779574) (CC BY 4.0) | Sonido a bordo → hélice dañada | Igualar maniobra y ruido añadido. Comparar espectro y nivel sonoro en el mismo dron sujeto con cuerdas. |
+| [Desgaste del KR16](https://doi.org/10.15131/shef.data.27368490.v1) (CC BY 4.0) | Vibración de la articulación 2 → fase de fuga de aceite en la 3 | Comparar la misma rutina en intervalos de temperatura. La fecha también distingue las fases. |
+| [ME-AD](https://doi.org/10.5281/zenodo.20817531) (CC BY-SA 4.0) | Muestras por ciclo → fase del ensayo de desgaste | Comparar con la duración habitual por operación. La fase final se define por el orden temporal. Se desconoce el instante de avería. |
+| [ASD3DP](https://doi.org/10.5281/zenodo.21313911) (CC BY 4.0) | Micrófono externo → anomalía audible del cabezal | Comparar ventanas iguales antes y después de la marca auditiva. Se desconoce el instante físico del contacto. |
+| [Contacto en el LWR4+](https://doi.org/10.5281/zenodo.6461868) (CC BY 4.0) | Par en la articulación 1 → colisión o contacto manual | Desplazar la ventana en torno al contacto. Las etiquetas describen el protocolo. Se desconocen el lugar del contacto y la intención. |
 
 <!-- machines:end -->
+
+[Cinco comparaciones con equipos físicos y una prueba de escucha](cases/machine-events.es.md) cubren daños en hélices, lubricación, duración de los ciclos y contacto. Ejecuta `python3 scripts/machine_events.py /ruta/a/la/cache --only drone --fetch --listen` para escuchar dos grabaciones en orden aleatorio y ver el resultado del análisis espectral.
 
 Ejecuta `python3 scripts/robot_signals.py` para descargar en memoria tres archivos WAV de Reachy y el ZIP del KR3. El programa calcula la frecuencia dominante de las variaciones de volumen en un grupo de grabaciones y compara la corriente de la articulación A2 en pares de elevaciones del mismo lote cuyas cargas difieren en uno u ocho niveles de masa. El ritmo sirve para estimar la velocidad seleccionada. Ambas comparaciones reutilizan las mismas elevaciones.
 
