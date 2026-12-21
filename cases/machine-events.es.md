@@ -16,6 +16,19 @@ Basta la biblioteca estándar de Python 3.9 o posterior. El análisis de audio r
 
 El primer comando descarga menos de 1 MB. El programa comprueba cada archivo con SHA-256. Omite `--fetch` para trabajar sin conexión. Puedes aislar las otras pruebas con `--only timing`, `--only printer` y `--only contact`. Compara el archivo JSON con los [resultados agregados](../data/machine_events.json). Puede haber pequeñas diferencias de redondeo entre plataformas.
 
+## ¿Se mantiene la elección al invertir el orden?
+
+Tras descargar los cinco conjuntos de datos, comprueba los resultados y genera 30 pares por tarea. Al invertir el orden se obtienen 60 preguntas por tarea con las mismas observaciones.
+
+    python3 scripts/machine_events.py "$CACHE" --check data/machine_events.json
+    python3 scripts/machine_pairs.py "$CACHE" --blind "$CACHE/trials"
+
+Guarda `key.csv` por separado. Prepara cada pregunta con la tarea y los valores A y B de `questions.jsonl`. Pregunta qué opción corresponde a una hélice dañada, una fuga de aceite, un ciclo de la fase final, un evento de la impresora o una colisión. Al terminar, cruza las respuestas con la clave mediante `id`. Guarda un CSV con las columnas `model,pair,answer,choice`. Indica con A o B la fila correcta y la elegida.
+
+    python3 scripts/summarize_trials.py predictions.csv
+
+El resumen cuenta los aciertos y las elecciones de la fila superior sobre 60. También cuenta en cuántos de los 30 pares se eligió el mismo elemento en ambos órdenes y en cuántos se acertó las dos veces. Elegir siempre B da 30 aciertos y cero pares estables. Para comparar dos ejecuciones idénticas añade `--repeat second.csv`.
+
 ## ¿En qué grabación se oye una hélice dañada?
 
 [Yi, Choi y Lee, 2023](https://doi.org/10.5281/zenodo.7779574) · CC BY 4.0 · [Protocolo de grabación](https://arxiv.org/abs/2304.11708).

@@ -16,6 +16,19 @@ Use Python 3.9 or later and FFmpeg for the audio tests. The Python script uses o
 
 The first command needs less than 1 MB. Each download is checked against a SHA-256 digest. Omit `--fetch` to work entirely offline. Other individual tests are `--only timing`, `--only printer` and `--only contact`. Compare the JSON with [the aggregate measurements](../data/machine_events.json). Small floating-point differences can occur between platforms.
 
+## Can the choice survive a swap?
+
+After caching all five releases, verify the measurements and create 30 pairs per task. The two orders give 60 questions per task. They reuse the same observations.
+
+    python3 scripts/machine_events.py "$CACHE" --check data/machine_events.json
+    python3 scripts/machine_pairs.py "$CACHE" --blind "$CACHE/trials"
+
+Keep `key.csv` separate. Use only the task and the A and B values in `questions.jsonl` to prepare each question. Ask which item represents a cut propeller, an oil leak, a final test cycle, a printer event or a collision. Match the predictions by `id` to the key after testing. Save a CSV with columns `model,pair,answer,choice` using A or B for the correct and chosen rows.
+
+    python3 scripts/summarize_trials.py predictions.csv
+
+The summary counts correct and top-row choices out of 60. It counts consistent pairs and pairs correct in both orders out of 30. A fixed choice of B gets 30 correct and zero consistent pairs. For a second run on identical questions add `--repeat second.csv`.
+
 ## Which clip has a cut propeller?
 
 [Yi, Choi and Lee, 2023](https://doi.org/10.5281/zenodo.7779574) · CC BY 4.0 · [Recording protocol](https://arxiv.org/abs/2304.11708).

@@ -16,6 +16,19 @@
 
 第一条命令下载不到 1 MB。每个文件都要通过 SHA-256 校验。不加 `--fetch` 即可离线运行。也可单独指定 `--only timing`、`--only printer` 或 `--only contact`。输出可与[汇总结果](../data/machine_events.json)比较, 不同平台的浮点数末位可能略有差异。
 
+## 交换顺序后，选择会改变吗？
+
+下载全部五个数据集后，核对结果并为每项任务生成 30 对样本。每对按两种顺序展示，每项任务共 60 道题，两次展示使用相同的观测值。
+
+    python3 scripts/machine_events.py "$CACHE" --check data/machine_events.json
+    python3 scripts/machine_pairs.py "$CACHE" --blind "$CACHE/trials"
+
+单独保存 `key.csv`。出题时只使用 `questions.jsonl` 中的任务名称和 A、B 两组数值。根据任务，询问哪一项对应受损的螺旋桨、漏油、试验末期的周期、打印机事件或碰撞。测试结束后，用 `id` 将预测与答案表关联。将结果保存为包含 `model,pair,answer,choice` 四列的 CSV 文件，正确答案和实际选择均用 A 或 B 表示。
+
+    python3 scripts/summarize_trials.py predictions.csv
+
+汇总结果包括 60 道题中的答对次数和选择上排的次数，以及 30 对样本中两次选中同一样本的对数和两次都答对的对数。始终选 B 会答对 30 次，但一致的样本对数为零。若用同一组题目重复测试，可添加 `--repeat second.csv` 比较两次结果。
+
 ## 哪段录音里有切损的螺旋桨?
 
 [Yi、Choi 和 Lee, 2023](https://doi.org/10.5281/zenodo.7779574) · CC BY 4.0 · [录音方法](https://arxiv.org/abs/2304.11708)。
