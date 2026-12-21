@@ -20,9 +20,9 @@
   <div id="root" data-composition-id="lip" data-width="1280" data-height="720">
     <div id="lip-scene" class="d-scene clip" data-start="0" data-duration="10" data-track-index="0">
       <div class="d-head">
-        <span class="d-title" data-zh="读唇">Lip reading</span>
-        <span class="d-credit" data-zh="原型：Alex Volkov 的盲测，12 月 16 日">after Alex Volkov’s blind test, Dec 16</span>
-        <span class="d-illus" data-zh="示意动画，非原视频">Illustration, not the footage</span>
+        <span class="d-title" data-es="Lectura de labios" data-zh="读唇">Lip reading</span>
+        <span class="d-credit" data-es="Prueba a ciegas de Alex Volkov, 16 dic" data-zh="原型：Alex Volkov 的盲测，12 月 16 日">after Alex Volkov’s blind test, Dec 16</span>
+        <span class="d-illus" data-es="Recreación ilustrativa" data-zh="示意动画，非原视频">Illustration, not the footage</span>
       </div>
 
       <div class="d-stage" data-layout-allow-overflow>
@@ -41,13 +41,13 @@
               <path d="M36 14l14 16M50 14L36 30" stroke="#E5533D" />
             </g>
           </svg>
-          <div class="d-tag d-tag-seen" style="left: 26px; top: 20px"><i></i><span data-zh="镜头拍到的：没有声音">On camera: no sound</span></div>
+          <div class="d-tag d-tag-seen" style="left: 26px; top: 20px"><i></i><span data-es="Vídeo sin sonido" data-zh="镜头拍到的：没有声音">On camera: no sound</span></div>
         </div>
 
         <div class="d-ghost" id="lip-audio"><div id="lip-bars"></div></div>
-        <div class="d-tag d-tag-unseen" style="left: 400px; top: 0"><span data-zh="没给它听的：音轨">Never heard: the audio</span></div>
+        <div class="d-tag d-tag-unseen" style="left: 400px; top: 0"><span data-es="Sin acceso al audio" data-zh="没给它听的：音轨">Never heard: the audio</span></div>
 
-        <div id="lip-label" data-zh="他一共说了 184 个词，读对了几个？">He said 184 words. How many did it read?</div>
+        <div id="lip-label" data-es="Dijo 184 palabras. ¿Cuántas acertó?" data-zh="他一共说了 184 个词，读对了几个？">He said 184 words. How many did it read?</div>
         <div id="lip-grid"></div>
       </div>
 
@@ -65,9 +65,11 @@
     (function () {
       var D = window.DEMO;
       var scene = D.setup("lip-scene");
-      var zh = D.isZh();
+      var lang = D.language();
       var WORDS = 184, ALONE = 15, TOOLS = 132;
-      var TEXT = zh
+      var TEXT = lang === "es"
+        ? { alone: "Solo Astra", tools: "Con 4 lectores de labios", of: function (n) { return n + " de " + WORDS + " palabras"; } }
+        : lang === "zh"
         ? { alone: "Astra 自己读", tools: "调用 4 个读唇工具后", of: function (n) { return WORDS + " 个词里读对 " + n + " 个"; } }
         : { alone: "Astra on its own", tools: "With 4 lip-reading tools", of: function (n) { return n + " of " + WORDS + " words"; } };
 
@@ -121,7 +123,8 @@
           pill.style.borderStyle = on ? "solid" : "dashed";
         });
         who.textContent = second ? TEXT.tools : TEXT.alone;
-        num.textContent = (100 * count / WORDS).toFixed(1) + "%";
+        var score = (100 * count / WORDS).toFixed(1);
+        num.textContent = lang === "es" ? score.replace(".", ",") + " %" : score + "%";
         num.style.color = second ? "#AEB9EA" : "#EF9D62";
         sub.textContent = TEXT.of(count);
 

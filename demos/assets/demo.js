@@ -4,18 +4,18 @@
 // runs a clock from 0 to the scene's length and calls the scene's
 // draw(t) on every frame. Seeking to any time gives the same picture.
 (function () {
-  // The language is the project's one variable ("lang": en or zh), set
+  // The language is the project's one variable ("lang": en, zh or es), set
   // from the Variables panel or with render --variables '{"lang":"zh"}'.
   // Read when the first scene sets up, once the runtime has the values.
-  var zh = null;
-  function isZh() {
-    if (zh === null) {
+  var lang = null;
+  function language() {
+    if (lang === null) {
       var vars = {};
       try { vars = window.__hyperframes.getVariables() || {}; } catch (e) {}
-      zh = /^zh/i.test(vars.lang || "");
-      if (zh) document.documentElement.lang = "zh-Hans";
+      lang = /^(zh|es)/i.test(vars.lang || "") ? vars.lang.slice(0, 2).toLowerCase() : "en";
+      document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
     }
-    return zh;
+    return lang;
   }
 
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -43,18 +43,19 @@
     miss: '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   };
 
-  // Put the page language into a scene: Chinese copy lives next to the
-  // English in data-zh, and [data-icon] placeholders get their SVG.
+  // Put the page language into a scene: translated copy lives next to the
+  // English in data-zh and data-es, and [data-icon] placeholders get their SVG.
   function setup(id) {
     var el = document.getElementById(id);
     if (!el) return null;
     el.querySelectorAll("[data-icon]").forEach(function (node) {
       node.insertAdjacentHTML("afterbegin", ICONS[node.getAttribute("data-icon")] || "");
     });
-    if (isZh()) {
-      el.querySelectorAll("[data-zh]").forEach(function (node) {
+    var attr = "data-" + language();
+    if (lang !== "en") {
+      el.querySelectorAll("[" + attr + "]").forEach(function (node) {
         var icon = node.querySelector(":scope > svg");
-        node.textContent = node.getAttribute("data-zh");
+        node.textContent = node.getAttribute(attr);
         if (icon) node.insertBefore(icon, node.firstChild);
       });
     }
@@ -78,5 +79,5 @@
     return tl;
   }
 
-  window.DEMO = { isZh: isZh, clamp: clamp, seg: seg, lerp: lerp, ease: ease, rng: rng, setup: setup, rise: rise, play: play };
+  window.DEMO = { language: language, clamp: clamp, seg: seg, lerp: lerp, ease: ease, rng: rng, setup: setup, rise: rise, play: play };
 })();
