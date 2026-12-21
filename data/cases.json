@@ -5217,6 +5217,71 @@
       "control": "Hold out floor materials and omit motor channels that give away the wheel count.",
       "control_zh": "留出部分地面材质用于测试, 去掉会直接暴露轮数的电机通道。",
       "control_es": "Reservar materiales de suelo para la prueba y excluir los canales de motores que revelen el número de ruedas."
+    },
+    {
+      "name": "Drone A",
+      "name_zh": "无人机 A",
+      "name_es": "Dron A",
+      "url": "https://doi.org/10.5281/zenodo.7779574",
+      "license": "CC BY 4.0",
+      "question": "Onboard sound → cut propeller",
+      "question_zh": "机载麦克风录音 → 螺旋桨是否被切损",
+      "question_es": "Sonido a bordo → hélice dañada",
+      "control": "Match maneuver and added noise. Compare spectral shape with loudness on the same tethered drone.",
+      "control_zh": "匹配飞行动作和叠加噪声, 在同一架系留无人机上比较频谱形状和音量。",
+      "control_es": "Igualar maniobra y ruido añadido. Comparar espectro y nivel sonoro en el mismo dron sujeto con cuerdas."
+    },
+    {
+      "name": "KR16 wear test",
+      "name_zh": "KR16 磨损试验",
+      "name_es": "Desgaste del KR16",
+      "url": "https://doi.org/10.15131/shef.data.27368490.v1",
+      "license": "CC BY 4.0",
+      "question": "Joint 2 vibration → joint 3 oil-leak phase",
+      "question_zh": "关节 2 的振动 → 关节 3 是否处于漏油阶段",
+      "question_es": "Vibración de la articulación 2 → fase de fuga de aceite en la 3",
+      "control": "Compare the same routine within temperature bands. The two phases also differ in date.",
+      "control_zh": "在相同温度区间内比较同一动作。两个阶段的录制日期也不同。",
+      "control_es": "Comparar la misma rutina en intervalos de temperatura. La fecha también distingue las fases."
+    },
+    {
+      "name": "ME-AD",
+      "name_zh": "ME-AD",
+      "name_es": "ME-AD",
+      "url": "https://doi.org/10.5281/zenodo.20817531",
+      "license": "CC BY-SA 4.0",
+      "question": "Cycle sample count → stage of wear test",
+      "question_zh": "周期采样点数 → 磨损试验阶段",
+      "question_es": "Muestras por ciclo → fase del ensayo de desgaste",
+      "control": "Compare with each operation’s usual length. The final cycles are a chronological label, with no independent failure time.",
+      "control_zh": "与每种操作的常规周期长度比较。末段周期按时间顺序划分, 没有独立的故障时间标记。",
+      "control_es": "Comparar con la duración habitual por operación. La fase final se define por el orden temporal. Se desconoce el instante de avería."
+    },
+    {
+      "name": "ASD3DP",
+      "name_zh": "ASD3DP",
+      "name_es": "ASD3DP",
+      "url": "https://doi.org/10.5281/zenodo.21313911",
+      "license": "CC BY 4.0",
+      "question": "External microphone → audible toolhead event",
+      "question_zh": "外部麦克风 → 可听见的打印头异常",
+      "question_es": "Micrófono externo → anomalía audible del cabezal",
+      "control": "Compare equal windows before and after a listener’s mark. The physical contact time is unknown.",
+      "control_zh": "比较听音标记前后等长的片段。实际接触时间未知。",
+      "control_es": "Comparar ventanas iguales antes y después de la marca auditiva. Se desconoce el instante físico del contacto."
+    },
+    {
+      "name": "LWR4+ contact",
+      "name_zh": "LWR4+ 接触试验",
+      "name_es": "Contacto en el LWR4+",
+      "url": "https://doi.org/10.5281/zenodo.6461868",
+      "license": "CC BY 4.0",
+      "question": "Joint 1 torque → collision or manual contact",
+      "question_zh": "关节 1 的扭矩 → 碰撞或手动接触",
+      "question_es": "Par en la articulación 1 → colisión o contacto manual",
+      "control": "Shift the window across onset. The labels describe the protocol. Contact location and human intent remain unknown.",
+      "control_zh": "在接触起点前后移动时间窗。标签仅描述实验条件, 接触部位和人的意图未知。",
+      "control_es": "Desplazar la ventana en torno al contacto. Las etiquetas describen el protocolo. Se desconocen el lugar del contacto y la intención."
     }
   ],
   "related_lists": [

@@ -306,8 +306,15 @@ KR3 R540 in the load experiment, from [Bátrla et al. (2026), Fig. 3](https://do
 | [IMAD-DS](https://doi.org/10.5281/zenodo.12665499) (CC BY-SA 4.0) | Arm sound → load setting | Compare settings within the same background. Reserve whole recording days for testing. |
 | [Object manipulation](https://doi.org/10.5281/zenodo.6372438) (CC BY 4.0) | Impact sound → container contents | Match the motion and recording day. The hand microphone was designed to sense contents. |
 | [Indoor surfaces](https://doi.org/10.17632/j73s4z6mnv.1) (CC BY-NC 4.0) | Chassis acceleration → four or six wheels | Hold out floor materials and omit motor channels that give away the wheel count. |
+| [Drone A](https://doi.org/10.5281/zenodo.7779574) (CC BY 4.0) | Onboard sound → cut propeller | Match maneuver and added noise. Compare spectral shape with loudness on the same tethered drone. |
+| [KR16 wear test](https://doi.org/10.15131/shef.data.27368490.v1) (CC BY 4.0) | Joint 2 vibration → joint 3 oil-leak phase | Compare the same routine within temperature bands. The two phases also differ in date. |
+| [ME-AD](https://doi.org/10.5281/zenodo.20817531) (CC BY-SA 4.0) | Cycle sample count → stage of wear test | Compare with each operation’s usual length. The final cycles are a chronological label, with no independent failure time. |
+| [ASD3DP](https://doi.org/10.5281/zenodo.21313911) (CC BY 4.0) | External microphone → audible toolhead event | Compare equal windows before and after a listener’s mark. The physical contact time is unknown. |
+| [LWR4+ contact](https://doi.org/10.5281/zenodo.6461868) (CC BY 4.0) | Joint 1 torque → collision or manual contact | Shift the window across onset. The labels describe the protocol. Contact location and human intent remain unknown. |
 
 <!-- machines:end -->
+
+[Five hardware comparisons and a listening demo](cases/machine-events.md) cover propeller damage, lubrication, cycle timing and contact. Run `python3 scripts/machine_events.py /path/to/cache --only drone --fetch --listen` to hear a pair in random order and reveal the spectral ranking. The printer and arm comparisons show why the time at which a recording stops matters.
 
 Run `python3 scripts/robot_signals.py` to download three Reachy WAVs and the KR3 ZIP into memory. It reports the peak loudness rhythm in Hz for one set of clips and compares current on joint A2 for pairs of lifts one or eight mass ranks apart within each batch. Rhythm is a proxy for the speed setting. Both comparisons reuse the same lifts.
 
