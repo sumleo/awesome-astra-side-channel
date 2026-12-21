@@ -81,6 +81,9 @@ TEXT = {
         "coverage_h": "Coverage and fact-checks",
         "papers_h": "Background papers",
         "papers_lead": "These attacks have been in the security literature for years, each built on a purpose-trained system. What is new is a general-purpose model attempting them from a prompt.",
+        "machines_h": "Robots and 3D printers",
+        "machines_caption": "KR3 R540 in the load experiment, from {}. A1 mini and P1P in a separate study, from {}.",
+        "machines_lead": "These public datasets support controlled comparisons. The questions below are separate from the model test counts.",
         "related_h": "Related lists",
         "all_refs": "All {coverage} articles and {papers} papers",
         "submit": "Submit a test",
@@ -141,6 +144,9 @@ TEXT = {
         "coverage_h": "报道与事实核查",
         "papers_h": "背景论文",
         "papers_lead": "这类攻击在安全领域的论文里已经存在多年,每一种都要专门训练一套系统。新的地方在于,现在是一个通用模型凭一句提示词就去尝试。",
+        "machines_h": "机器人与 3D 打印机",
+        "machines_caption": "负载实验中的 KR3 R540 见 {}。另一项研究中的 A1 mini 与 P1P 打印机见 {}。",
+        "machines_lead": "这些公开数据集可用于设计对照实验。以下问题不计入模型测试总数。",
         "related_h": "相关列表",
         "all_refs": "全部 {coverage} 篇报道和 {papers} 篇论文",
         "submit": "提交一个测试",
@@ -562,6 +568,19 @@ def render_page(lang, readme, data, template, version, videos):
         f'<span class="sub">{esc(p.get("authors", ""))}, {esc(p.get("venue", ""))} {esc(p.get("year", ""))}. {inline(loc(p, "note"))}</span></li>'
         for p in pick(data.get("papers", []))
     )
+    equipment = "".join(
+        f'<img src="{base}assets/machines/{esc(photo["file"])}" alt="{esc(loc(photo, "alt"))}" loading="lazy">'
+        for photo in data["machine_images"]
+    )
+    credits = [anchor(photo["url"], esc(loc(photo, "credit"))) for photo in data["machine_images"]]
+    caption = esc(t["machines_caption"]).format(*credits)
+    license_link = anchor("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")
+    machines = "".join(
+        f'<li>{anchor(d["url"], esc(loc(d, "name")))} ({esc(d["license"])})'
+        f'<span class="sub">{esc(loc(d, "question"))}</span>'
+        f'<span class="sub">{esc(loc(d, "control"))}</span></li>'
+        for d in data["machine_datasets"]
+    )
     related = "".join(
         f'<li>{anchor(r["url"], esc(r["name"]))}<span class="sub">{inline(loc(r, "note"))}</span></li>'
         for r in data.get("related_lists", [])
@@ -573,6 +592,11 @@ def render_page(lang, readme, data, template, version, videos):
     reading = [
         f'<section class="read-block"><h3>{esc(t["coverage_h"])}</h3><ul>{coverage}</ul><p class="read-more">{all_refs}</p></section>',
         f'<section class="read-block"><h3>{esc(t["papers_h"])}</h3><p>{esc(t["papers_lead"])}</p><ul>{papers}</ul></section>',
+        f'<section class="read-block" id="machines"><h3>{esc(t["machines_h"])}</h3>'
+        f'<p>{esc(t["machines_lead"])}</p>'
+        f'<figure class="equipment"><div>{equipment}</div>'
+        f'<figcaption>{caption} {license_link}</figcaption></figure>'
+        f'<ul>{machines}</ul></section>',
     ]
     if related:
         reading.append(f'<section class="read-block"><h3>{esc(t["related_h"])}</h3><ul>{related}</ul></section>')
@@ -657,6 +681,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SITE / "assets", OUT / "assets")
+    shutil.copytree(ROOT / "assets" / "machines", OUT / "assets" / "machines", ignore=shutil.ignore_patterns("*.md"))
     # The illustrations: the page uses the MP4s and their posters. The
     # GIFs in the same folder are for the READMEs and stay behind.
     (OUT / "assets" / "demos").mkdir(exist_ok=True)

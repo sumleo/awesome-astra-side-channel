@@ -47,6 +47,9 @@ All media roundups, independent fact-checks, and related security papers referen
 | [GitHub (TKasperczyk/jarvis-arc): Skydive WebRTC media-stream analysis](https://github.com/TKasperczyk/jarvis-arc) | Independent Skydive protocol analysis and WebRTC testing; continuous screen/audio transport, not a side-channel accuracy evaluation. |
 | [YouTube (@Mark_Kashef): Skydive 18-task macOS sandbox evaluation](https://www.youtube.com/watch?v=PHURcA-M8a8) | 18 sandbox tasks testing Skydive approvals and visible-screen access; includes an uncontrolled approval discrepancy. |
 | [Hacker News: Opensky (turn-based alternative to Skydive)](https://news.ycombinator.com/item?id=50920909) | Discussion comparing local/screenshot-based alternatives with Skydive's continuous cloud-streaming architecture; no exploit test. |
+| [The Verge: reporter retests the viral clips](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) | Handwriting worked only at high effort; lip reading and passcode missed |
+| [Decrypt: from reading lips to guessing PINs](https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy) | Roundup of viral claims, noting which are unverified |
+| [21st Century Business Herald: experts on staged demos](https://m.21jingji.com/article/20261218/herald/b2201e702e96b695e0d77ee7fae18713.html) | Dice guessing may be staged; masking strength decides what can be recovered |
 
 ## Background papers
 
@@ -66,8 +69,8 @@ All media roundups, independent fact-checks, and related security papers referen
 | [VisiSploit: An Optical Covert-Channel to Leak Data through an Air-Gap](https://arxiv.org/abs/1607.03946) | Guri, Zadov and Elovici | arXiv | 2016 | Optical data exfiltration from displays |
 | [Listen to Your Key: Towards Acoustics-based Physical Key Inference (SpiKey)](https://dl.acm.org/doi/10.1145/3376897.3377853) | Ramesh, Ramprasad and Han | ACM HotMobile | 2020 | Physical key bitting inferred from insertion acoustics |
 | [My Smartphone Knows What You Print](https://dl.acm.org/doi/10.1145/2976749.2978300) | Song et al. | ACM CCS | 2016 | 3D-printed geometry recovered from acoustic/sensor leaks |
+| [Fingerprinting Robot Movements via Acoustic Side Channel](https://arxiv.org/abs/2209.10240) | Shah, Ahmed and Nagaraja | arXiv | 2022 | Robot movements classified from smartphone audio |
+| [Side-Channel Attacks Survive Noise Cancellation in 3D Printers](https://arxiv.org/abs/2606.13952v2) | Yocam et al. | arXiv | 2026 | Print identification from recording length, sound and vibration under different time controls |
+| [Making Sense of Audio Vibration for Liquid Height Estimation in Robotic Pouring](https://arxiv.org/abs/1903.00650) | Liang et al. | arXiv | 2019 | A robot uses sound to control liquid height during pouring, an example of intentional sensing |
 | [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | OpenAI | Launch post | 2026 | OpenAI's model launch post |
-| [The Verge: reporter retests the viral clips](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) | Handwriting worked only at high effort; lip reading and passcode missed |
-| [Decrypt: from reading lips to guessing PINs](https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy) | Roundup of viral claims, noting which are unverified |
-| [21st Century Business Herald: experts on staged demos](https://m.21jingji.com/article/20261218/herald/b2201e702e96b695e0d77ee7fae18713.html) | Dice guessing may be staged; masking strength decides what can be recovered |
 | [Watch and Crack: Password Inference from Smart-Glasses Video](https://arxiv.org/abs/2609.06539) | Orenbach and Wool | ACM CCS | 2026 | Passwords inferred from smart-glasses video of typing on a phone |
