@@ -10,7 +10,7 @@ GPT-6.3 Astra se lanzó el 11 de diciembre de 2026 y admite vídeo y audio de fo
 
 <!-- showcase:start -->
 
-**Vídeos originales.** Cada portada abre la publicación original. En la [web](https://sumleo.github.io/awesome-astra-side-channel/es/#watch) puedes reproducir directamente 51 de las 114 pruebas.
+**Vídeos originales.** Cada portada abre la publicación original. En la [web](https://sumleo.github.io/awesome-astra-side-channel/es/#watch) puedes reproducir directamente 56 de las 141 pruebas.
 
 <table>
 <tr>
@@ -90,16 +90,16 @@ GPT-6.3 Astra se lanzó el 11 de diciembre de 2026 y admite vídeo y audio de fo
 
 | Categoría | Qué se oculta | Casos | Resumen | Detalles |
 |---|---|---:|---|---|
-| [Escritura a mano y dibujo](#handwriting) | La punta del bolígrafo y el papel | 31 | Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla con ruido, cursiva o letra poco legible. Una repetición solo funcionó con esfuerzo de razonamiento alto. | [handwriting.es.md](cases/handwriting.es.md) |
-| [Tecleo](#typing) | El teclado o la pantalla | 16 | Depende del sonido de las teclas y de patrones del idioma. La precisión cae con caracteres aleatorios o teclados desconocidos. En un directo, el texto tecleado a la vista sirvió de datos de entrenamiento para recuperar la parte oculta. | [typing.es.md](cases/typing.es.md) |
-| [Código de desbloqueo del móvil](#passcode) | La pantalla del móvil y el PIN | 4 | En una prueba con cinco vídeos acertó en cuatro, con hasta diez intentos por vídeo. El método no se ha publicado. En la repetición de The Verge el modelo primero se negó y después respondió casi al azar. | [passcode.es.md](cases/passcode.es.md) |
-| [Lectura de labios](#lip-reading) | La pista de audio de un vídeo silenciado | 17 | El modelo por sí solo acertó entre cerca del 8 % y aproximadamente la mitad. Solo llegó al 72–86 % con herramientas externas de lectura de labios. Muchos vídeos virales no tienen audio con el que comparar. | [lip-reading.es.md](cases/lip-reading.es.md) |
-| [Luz, reflejos y cámaras tapadas](#reflections-and-light) | Una pantalla detrás del objetivo o fuera de plano | 4 | La luz de la pantalla a través de un papel permitió identificar una película y un vídeo de YouTube. El texto reflejado en un ojo exigió letra de unos 100 pt. El código leído en el reflejo de unas gafas es una sola prueba sin comprobar. | [reflections-and-light.es.md](cases/reflections-and-light.es.md) |
-| [Pixelado y texto oculto](#pixelation) | Texto y cifras pixelados | 6 | Vuelve a pixelar posibles textos y tipografías para comparar números cortos o textos públicos por fuerza bruta. Falla con mensajes poco comunes o bloques pequeños. Un recuadro negro opaco resistió. | [pixelation.es.md](cases/pixelation.es.md) |
+| [Escritura a mano y dibujo](#handwriting) | La punta del bolígrafo y el papel | 39 | Funciona con frases conocidas o escritas despacio o en grande. Falla con ruido, cursiva o letra poco legible. En dos pruebas controladas, Astra leyó 93 de 100 palabras y 15 de 20 mensajes en vídeo mudo. Solo con sonido, una prueba acertó 11 de 20 palabras y otra casi nada. | [handwriting.es.md](cases/handwriting.es.md) |
+| [Tecleo](#typing) | El teclado o la pantalla | 21 | Depende del sonido de las teclas y de patrones del idioma. La precisión cae con caracteres aleatorios o teclados desconocidos. En un directo, el texto tecleado a la vista sirvió de datos de entrenamiento para recuperar la parte oculta. | [typing.es.md](cases/typing.es.md) |
+| [Código de desbloqueo del móvil](#passcode) | La pantalla del móvil y el PIN | 5 | En una prueba con cinco vídeos acertó en cuatro, con hasta diez intentos por vídeo. El método no se ha publicado. En la repetición de The Verge el modelo primero se negó y después respondió casi al azar. | [passcode.es.md](cases/passcode.es.md) |
+| [Lectura de labios](#lip-reading) | La pista de audio de un vídeo silenciado | 22 | El modelo por sí solo acertó entre cerca del 8 % y aproximadamente la mitad. Solo llegó al 72–86 % con herramientas externas de lectura de labios. Muchos vídeos virales no tienen audio con el que comparar. | [lip-reading.es.md](cases/lip-reading.es.md) |
+| [Luz, reflejos y cámaras tapadas](#reflections-and-light) | Una pantalla detrás del objetivo o fuera de plano | 6 | La luz de la pantalla a través de un papel permitió identificar una película y un vídeo de YouTube. El texto reflejado en un ojo exigió letra de unos 100 pt. El código leído en el reflejo de unas gafas es una sola prueba sin comprobar. | [reflections-and-light.es.md](cases/reflections-and-light.es.md) |
+| [Pixelado y texto oculto](#pixelation) | Texto y cifras pixelados | 7 | Vuelve a pixelar posibles textos y tipografías para comparar números cortos o textos públicos por fuerza bruta. Falla con mensajes poco comunes o bloques pequeños. Un recuadro negro opaco resistió. | [pixelation.es.md](cases/pixelation.es.md) |
 | [Solo sonido](#sound-alone) | Toda la escena, sin vídeo o con un cubilete opaco | 12 | Buenos resultados con sonidos distintivos como motores, fichas de mahjong y ecos de al menos 350 ms. La mayoría de las pruebas con dados fallaron. Una prueba que declara 10 aciertos de 15 nunca muestra el dado destapado. | [sound-alone.es.md](cases/sound-alone.es.md) |
 | [Cartas y objetos ocultos](#cards-and-objects) | Las caras de las cartas y los objetos dentro de un puño | 7 | Falló al identificar la carta tras un corte. La demostración más difundida con piedras de go advertía de que era una escenificación. La predicción de ruleta fue una sola tirada en un vídeo editado. | [cards-and-objects.es.md](cases/cards-and-objects.es.md) |
-| [Pulso, emociones y mentiras](#pulse-and-emotion) | El pulso y el estado de ánimo | 5 | El pulso leído en el color de la piel no tenía ninguna medición con la que comparar. Los detectores de mentiras superpuestos a entrevistas no tienen una respuesta correcta que comprobar. | [pulse-and-emotion.es.md](cases/pulse-and-emotion.es.md) |
-| [Otros casos virales con indicios directos](#same-wave) | Indicios visibles, como fotos o tiras de papel triturado | 12 | La reconstrucción de documentos requiere extender los fragmentos sobre una superficie plana. Algunos vídeos de geolocalización son recreaciones. Una llave se reconstruyó a partir de fotos. | [same-wave.es.md](cases/same-wave.es.md) |
+| [Pulso, emociones y mentiras](#pulse-and-emotion) | El pulso y el estado de ánimo | 6 | Una lectura del pulso quedó a 5 ppm de la de un reloj inteligente y otra no tenía con qué compararse. Los detectores de mentiras superpuestos a entrevistas no tienen una respuesta correcta que comprobar. | [pulse-and-emotion.es.md](cases/pulse-and-emotion.es.md) |
+| [Otros casos virales con indicios directos](#same-wave) | Indicios visibles, como fotos o tiras de papel triturado | 16 | La reconstrucción de documentos requiere extender los fragmentos sobre una superficie plana. Algunos vídeos de geolocalización son recreaciones. Una llave se reconstruyó a partir de fotos. | [same-wave.es.md](cases/same-wave.es.md) |
 
 <!-- glance:end -->
 
@@ -112,12 +112,12 @@ GPT-6.3 Astra se lanzó el 11 de diciembre de 2026 y admite vídeo y audio de fo
 
 | Etiqueta | Significado | Pruebas | Ejemplos |
 |---|---|---:|---|
-| Sí | El modelo vio o escuchó la grabación y respondió. La fuente no menciona el uso de código ni de otras herramientas. | 92 | [Escritura a partir del movimiento de la mano y el sonido del bolígrafo](cases/handwriting.es.md#saad-pen-ablation) · [Vídeo de las manos al teclear con el teclado fuera de plano](cases/typing.es.md#thereal4982-typing) · [Cinco vídeos con la pantalla completamente tapada](cases/passcode.es.md#intelligence-phone-pin) |
-| Sí, con código o herramientas | Además del modelo se usaron programas de lectura de labios, simulaciones, servicios de transcripción, búsquedas en internet u otras herramientas. No se publicó un método reutilizable. | 18 | [Tecleo en directo en el Bloc de notas, con la pantalla borrada a mitad](cases/typing.es.md#ttolsam-chzzk-notepad) · [Prueba a ciegas con 52 s de un pódcast propio](cases/lip-reading.es.md#volkov-podcast-lip) · [Identificación de una película por la luz sobre papel blanco](cases/reflections-and-light.es.md#paper-flicker-movie) |
+| Sí | El modelo vio o escuchó la grabación y respondió. La fuente no menciona el uso de código ni de otras herramientas. | 104 | [Escritura a partir del movimiento de la mano y el sonido del bolígrafo](cases/handwriting.es.md#saad-pen-ablation) · [Vídeo de las manos al teclear con el teclado fuera de plano](cases/typing.es.md#thereal4982-typing) · [Cinco vídeos con la pantalla completamente tapada](cases/passcode.es.md#intelligence-phone-pin) |
+| Sí, con código o herramientas | Además del modelo se usaron programas de lectura de labios, simulaciones, servicios de transcripción, búsquedas en internet u otras herramientas. No se publicó un método reutilizable. | 25 | [Tecleo en directo en el Bloc de notas, con la pantalla borrada a mitad](cases/typing.es.md#ttolsam-chzzk-notepad) · [Prueba a ciegas con 52 s de un pódcast propio](cases/lip-reading.es.md#volkov-podcast-lip) · [Identificación de una película por la luz sobre papel blanco](cases/reflections-and-light.es.md#paper-flicker-movie) |
 | Sí, mediante una aplicación | La prueba se convirtió en una aplicación o servicio que sigue enviando cada grabación al modelo. | 1 | [Averías de coches a partir del sonido del motor](cases/sound-alone.es.md#atareh-car-audio) |
-| No | Un programa o método publicado procesa nuevas grabaciones sin recurrir al modelo, aunque este pudo ayudar a crearlo. | 3 | [Decodificador acústico de código abierto derivado de Astra](cases/typing.es.md#rocketeee-decoder) · [Billete de tren casero en 16 tiras](cases/same-wave.es.md#chasheng-16-strips) · [Dex-Writing reproduce en MuJoCo los movimientos de la mano](cases/handwriting.es.md#studeas-dex-writing) |
+| No | Un programa o método publicado procesa nuevas grabaciones sin recurrir al modelo, aunque este pudo ayudar a crearlo. | 11 | [Decodificador acústico de código abierto derivado de Astra](cases/typing.es.md#rocketeee-decoder) · [Billete de tren casero en 16 tiras](cases/same-wave.es.md#chasheng-16-strips) · [18 vídeos mudos: 66 % de error por palabra solo, 15 % con Auto-AVSR](cases/lip-reading.es.md#lipreadpro-18-clips) |
 
-En 111 de las 114 pruebas, cada grabación nueva requiere el modelo.
+En 130 de las 141 pruebas, cada grabación nueva requiere el modelo.
 
 <!-- model-loop:end -->
 
@@ -128,7 +128,7 @@ En 111 de las 114 pruebas, cada grabación nueva requiere el modelo.
 <a id="handwriting"></a>
 ### Escritura a mano y dibujo
 
-Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla con ruido, cursiva o letra poco legible. Una repetición solo funcionó con esfuerzo de razonamiento alto.
+Funciona con frases conocidas o escritas despacio o en grande. Falla con ruido, cursiva o letra poco legible. En dos pruebas controladas, Astra leyó 93 de 100 palabras y 15 de 20 mensajes en vídeo mudo. Solo con sonido, una prueba acertó 11 de 20 palabras y otra casi nada.
 
 | Prueba | Entrada | Resultado y limitaciones | [¿Interviene el modelo?](#model-loop) |
 |---|---|---|---|
@@ -145,8 +145,11 @@ Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla
 | [Chino poco legible con Astra, Gemini y Qwen4 35B](https://www.bilibili.com/video/BV1r5CyzXEH4/) · [detalles](cases/handwriting.es.md#dycsrl-cross-model) | Escritura poco legible | Astra tardó 1,5 h en la primera línea. Gemini y Qwen4 lograron resultados similares | Sí |
 | [Tres intentos fallidos de 蔡蔡TV, TVBS y 七际_Sun](https://news.tvbs.com.tw/life/4065744) · [detalles](cases/handwriting.es.md#caicai-tvbs-qiji-misses) | Bolígrafo y sonido | 0/4 en 蔡蔡TV y errores en TVBS y 七际_Sun | Sí |
 | [Repetición de The Verge: escritura a mano solo con esfuerzo alto](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · [detalles](cases/handwriting.es.md#verge-hart-handwriting) | Mano y bolígrafo, cuaderno fuera de plano | Palabra por palabra con esfuerzo alto. Muy lejos con esfuerzo medio | Sí |
+| [20 palabras al azar solo por el sonido del bolígrafo: 11 aciertos](https://strangemodels.com/handwriting/) · [detalles](cases/handwriting.es.md#strangemodels-pen-sound) | Audio del bolígrafo + muestras de letras | 11/20 palabras al azar. Frase exacta de otra persona | Sí, con código o herramientas |
+| [PEN-EVAL: 100 palabras a partir del bolígrafo con cinco modelos](https://arxiv.org/abs/2612.44715) · [detalles](cases/handwriting.es.md#pen-eval-100-words) | 100 vídeos, solo el cuerpo del bolígrafo | Astra: 93/100 sin sonido, 84/100 con sonido. Los demás, 0 | Sí, con código o herramientas |
+| [MotionLeak: 20 mensajes de cinco personas, con la página oculta](https://arxiv.org/abs/2612.35017) · [detalles](cases/handwriting.es.md#motionleak-handwriting) | 20 mensajes, mano + bolígrafo | 15/20 exactos con vídeo mudo. Casi nada solo con sonido | Sí |
 
-+ Otros 18 casos en [cases/handwriting.es.md](cases/handwriting.es.md).
++ Otros 23 casos en [cases/handwriting.es.md](cases/handwriting.es.md).
 
 <a id="typing"></a>
 ### Tecleo
@@ -164,8 +167,10 @@ Depende del sonido de las teclas y de patrones del idioma. La precisión cae con
 | [Frases tecleadas con y sin pistas](https://www.bilibili.com/video/BV19pCQzhE14/) · [detalles](cases/typing.es.md#qimaomao-hinted-sentences) | Audio con algunas pistas | El autor señala que las pistas y el contexto revelaron información | Sí |
 | [Decodificador acústico de código abierto derivado de Astra](https://github.com/rocketeee/acoustic-keystroke-decoder) · [detalles](cases/typing.es.md#rocketeee-decoder) | WAV de 106 y 76 pulsaciones | Primera opción correcta en el 84,7 % de 106 pulsaciones y el 86,1 % a ciegas | No |
 | [Tecleo en directo en el Bloc de notas, con la pantalla borrada a mitad](https://www.ajunews.com/view/20261218145252090) · [detalles](cases/typing.es.md#ttolsam-chzzk-notepad) | Sonido de las teclas y primera parte visible | 78,0 % con la primera opción en su propia comprobación. El texto oculto casi coincidió | Sí, con código o herramientas |
+| [MotionLeak: 20 mensajes tecleados, a 40 cm y desde el otro lado de la sala](https://arxiv.org/abs/2612.35017) · [detalles](cases/typing.es.md#motionleak-typing) | 20 mensajes, manos + sonido de teclas | 10/20 exactos a 2-3 m. 2/20 solo con sonido | Sí |
+| [307 caracteres a partir del sonido de un portátil real](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) · [detalles](cases/typing.es.md#maxintel-laptop-307) | 5 min etiquetados + 48 s sin etiquetar | 307/307 caracteres con audio de práctica etiquetado | No |
 
-+ Otros 7 casos en [cases/typing.es.md](cases/typing.es.md).
++ Otros 10 casos en [cases/typing.es.md](cases/typing.es.md).
 
 <a id="passcode"></a>
 ### Código de desbloqueo del móvil
@@ -177,7 +182,7 @@ En una prueba con cinco vídeos acertó en cuatro, con hasta diez intentos por v
 | [Cinco vídeos con la pantalla completamente tapada](https://x.com/Intelligence_ai/status/2132995321836052915) · [detalles](cases/passcode.es.md#intelligence-phone-pin) | 5 vídeos del dorso del móvil | Astra 4/5, Neon 1/5 y Opus 0/5 en hasta 10 intentos | Sí |
 | [Repetición de The Verge: primero se negó y después respondió casi al azar](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · [detalles](cases/passcode.es.md#verge-hart-passcode) | Vídeos como los virales | Se negó. Después, al azar o con un 5 % de confianza como máximo | Sí |
 
-+ Otros 2 casos en [cases/passcode.es.md](cases/passcode.es.md).
++ Otros 3 casos en [cases/passcode.es.md](cases/passcode.es.md).
 
 <a id="lip-reading"></a>
 ### Lectura de labios
@@ -194,8 +199,10 @@ El modelo por sí solo acertó entre cerca del 8 % y aproximadamente la mitad. S
 | [Escenas de cine en dialectos chinos sin audio](https://www.bilibili.com/video/BV1zjUuzAE9D/) · [detalles](cases/lip-reading.es.md#chinese-dialect-lip) | Escenas sin sonido | Aciertos en escenas famosas, con posible memorización | Sí |
 | [Repetición de The Verge: sus propias frases sin sonido](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · [detalles](cases/lip-reading.es.md#verge-hart-lip-miss) | Vídeo propio silenciado | Supuso «pasta» con una confianza muy baja | Sí |
 | [35 s de sí mismo sin sonido: 88 de 102 palabras con un modelo externo](https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/) · [detalles](cases/lip-reading.es.md#creatormagic-lip-tools) | Vídeo propio silenciado de 35 s | 88/102 palabras (86 %) con un modelo externo de lectura de labios | Sí, con código o herramientas |
+| [18 vídeos mudos: 66 % de error por palabra solo, 15 % con Auto-AVSR](https://lipreadpro.com/blog/how-to-read-lips-with-gpt-6-3-astra) · [detalles](cases/lip-reading.es.md#lipreadpro-18-clips) | 18 vídeos mudos, 564 palabras | Error por palabra: 66 % solo, 15 % con un modelo de labios | No |
+| [MotionLeak: 20 mensajes sin sonido, ninguno recuperado](https://arxiv.org/abs/2612.35017) · [detalles](cases/lip-reading.es.md#motionleak-lip-miss) | 20 mensajes, labios sin sonido | 0/20 en los tres modelos | Sí |
 
-+ Otros 9 casos en [cases/lip-reading.es.md](cases/lip-reading.es.md).
++ Otros 12 casos en [cases/lip-reading.es.md](cases/lip-reading.es.md).
 
 <a id="reflections-and-light"></a>
 ### Luz, reflejos y cámaras tapadas
@@ -208,6 +215,9 @@ La luz de la pantalla a través de un papel permitió identificar una película 
 | [Texto reflejado en un ojo](https://x.com/DoctorYev/status/2132540568379220366) · [detalles](cases/reflections-and-light.es.md#doctoryev-eye-reflection) | Primer plano del reflejo ocular | Conjeturas simuladas al 3–11 %. Cero caracteres en la réplica | Sí |
 | [Cámara web cubierta con papel blanco](https://x.com/trackoor/status/2132669826766414203) · [detalles](cases/reflections-and-light.es.md#trackoor-paper-webcam) | Cámara web cubierta de papel | Cuadrícula de 2 × 2 y vídeo identificado en 78 s | Sí |
 | [Código de seis cifras a partir del reflejo en unas gafas](https://www.bilibili.com/video/BV1uJmmzQEJk/) · [detalles](cases/reflections-and-light.es.md#liushu-glasses-passcode) | Reflejo en las lentes, móvil de espaldas | Según quien subió el vídeo, las seis cifras eran correctas | Sí |
+| [Seis cifras en un ojo, en tres tamaños](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) · [detalles](cases/reflections-and-light.es.md#maxintel-eye-reflection) | 3 primeros planos de ojos | 2/3 exactos. El menor, con 2 cifras erróneas | Sí |
+
++ Otro caso en [cases/reflections-and-light.es.md](cases/reflections-and-light.es.md).
 
 <a id="pixelation"></a>
 ### Pixelado y texto oculto
@@ -222,6 +232,8 @@ Vuelve a pixelar posibles textos y tipografías para comparar números cortos o 
 | [Siete errores en 30 líneas de WeChat pixeladas](https://www.bilibili.com/video/BV1juUGzvEvh/) · [detalles](cases/pixelation.es.md#ajiang-wechat-30-lines) | Chat pixelado de 30 líneas | Acertó VibeBar y falló 7/30 líneas | Sí |
 | [Cuatro formas de tapar texto: el recuadro negro opaco resistió](https://ai.codefather.cn/resource/learn/2133537704267296770) · [detalles](cases/pixelation.es.md#yupi-four-redactions) | Mosaico, desenfoque, rotulador y recuadro negro | Leyó con exactitud 3 de las 4 zonas tapadas. El recuadro negro opaco resistió | Sí, con código o herramientas |
 | [Captura de chat con mosaico: tres fallos y después 22 minutos](https://news.qq.com/rain/a/20261218A092RR00) · [detalles](cases/pixelation.es.md#yicai-chat-mosaic) | Mosaico completo frente a parcial | El mosaico completo falló. El parcial se restauró en unos 22 min | Sí |
+
++ Otro caso en [cases/pixelation.es.md](cases/pixelation.es.md).
 
 <a id="sound-alone"></a>
 ### Solo sonido
@@ -259,11 +271,12 @@ Falló al identificar la carta tras un corte. La demostración más difundida co
 <a id="pulse-and-emotion"></a>
 ### Pulso, emociones y mentiras
 
-El pulso leído en el color de la piel no tenía ninguna medición con la que comparar. Los detectores de mentiras superpuestos a entrevistas no tienen una respuesta correcta que comprobar.
+Una lectura del pulso quedó a 5 ppm de la de un reloj inteligente y otra no tenía con qué compararse. Los detectores de mentiras superpuestos a entrevistas no tienen una respuesta correcta que comprobar.
 
 | Prueba | Entrada | Resultado y limitaciones | [¿Interviene el modelo?](#model-loop) |
 |---|---|---|---|
 | [Pulso a partir de un vídeo 4K de su cara](https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/) · [detalles](cases/pulse-and-emotion.es.md#creatormagic-heart-rate) | Vídeo 4K de la cara | 77 lpm. 113 de 393 lecturas superaron sus comprobaciones | Sí |
+| [Pulso en un vídeo hablando: 73 frente a los 78 del reloj](https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186) · [detalles](cases/pulse-and-emotion.es.md#telegraph-pulse-watch) | Vídeo propio hablando | 73 ppm frente a 78 en el reloj | Sí |
 
 + Otros 4 casos en [cases/pulse-and-emotion.es.md](cases/pulse-and-emotion.es.md).
 
@@ -283,8 +296,10 @@ La reconstrucción de documentos requiere extender los fragmentos sobre una supe
 | [Geolocalización de una foto del ferri entre Finlandia y Suecia](https://www.bilibili.com/video/BV1EbmDzGEpE/) · [detalles](cases/same-wave.es.md#chaoyang-ferry-photo) | Foto personal en un ferri | Ruta identificada según el autor | Sí |
 | [Vídeos dramatizados de geolocalización e identificación de vuelos](https://www.bilibili.com/video/BV1Z1UgzwERV/) · [detalles](cases/same-wave.es.md#dramatized-geo-disclaimers) | Vídeos virales de ubicaciones y vuelos | Las descripciones advierten de la dramatización | Sí |
 | [Llave de casa reconstruida a partir de fotos e impresa en 3D](https://x.com/skalskip92/status/2133621869232160816) · [detalles](cases/same-wave.es.md#skalski-key-blender) | Fotos de su propia llave | Dice que la copia impresa abrió su cerradura | Sí, con código o herramientas |
+| [Páginas trituradas de los archivos de Epstein publicados por el FBI](https://x.com/thijs/status/2133393147673882981) · [detalles](cases/same-wave.es.md#thijs-jshred) | 109 páginas de fotos de fragmentos | 9.741 de unos 9.774 fragmentos colocados; 4.276 provisionales | Sí, con código o herramientas |
+| [Apuntes rotos «restaurados» al encontrar el original en internet](https://weibo.com/2/detail/5377533760769367) · [detalles](cases/same-wave.es.md#ifeng-torn-notes) | Apuntes rotos y otras pruebas | Apuntes hallados en la web. Otras 3 pruebas fallaron | Sí, con código o herramientas |
 
-+ Otros 3 casos en [cases/same-wave.es.md](cases/same-wave.es.md).
++ Otros 5 casos en [cases/same-wave.es.md](cases/same-wave.es.md).
 
 <!-- cases:end -->
 
@@ -317,7 +332,7 @@ Para comparar las impresoras, ejecuta `python3 scripts/print_duration.py /ruta/a
 
 <!-- references:start -->
 
-Consulta [todas las referencias](cases/references.es.md) para ver los 42 artículos y los 19 estudios.
+Consulta [todas las referencias](cases/references.es.md) para ver los 42 artículos y los 24 estudios.
 
 | Artículo o verificación | Conclusión |
 |---|---|
@@ -341,6 +356,9 @@ Consulta [todas las referencias](cases/references.es.md) para ver los 42 artícu
 | [iSpy: Automatic Reconstruction of Typed Input from Compromising Reflections](https://dl.acm.org/doi/10.1145/2046707.2046769) | Raguram et al. (ACM CCS 2011) | Reflejos de pantallas en gafas y ojos |
 | [Fingerprinting Robot Movements via Acoustic Side Channel](https://arxiv.org/abs/2209.10240) | Shah, Ahmed and Nagaraja (arXiv 2022) | Clasificación de movimientos de robots a partir de audios de móvil |
 | [Side-Channel Attacks Survive Noise Cancellation in 3D Printers](https://arxiv.org/abs/2606.13952v2) | Yocam et al. (arXiv 2026) | Identificación de piezas por la duración, el sonido y la vibración de la impresión con distintos controles temporales |
+| [MotionLeak: Assessing Motion-Based Privacy Leakage in the Age of Multimodal Large Language Models](https://arxiv.org/abs/2612.35017) | Wu and Cong (arXiv 2026) | Los mismos 20 mensajes escritos a mano, tecleados y hablados, leídos por tres modelos |
+| [PEN-EVAL: A Pen-Trajectory Reasoning Benchmark for Multimodal Agents](https://arxiv.org/abs/2612.44715) | Chen et al. (arXiv 2026) | 100 palabras leídas por el movimiento del bolígrafo, con cinco modelos comparados |
+| [Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work](https://arxiv.org/abs/2612.39025) | Xia et al. (arXiv 2026) | BenchImpossible: 60 tareas de canal lateral, desde contadores eléctricos hasta bolsas de aperitivos. GPT-6.3 Astra resolvió 51 al menos una vez en tres intentos |
 
 ## Listas relacionadas
 

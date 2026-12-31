@@ -3,7 +3,7 @@
 
 [Volver a la lista](../README.es.md#pulse-and-emotion) · [English](pulse-and-emotion.md)
 
-El pulso leído en el color de la piel no tenía ninguna medición con la que comparar. Los detectores de mentiras superpuestos a entrevistas no tienen una respuesta correcta que comprobar.
+Una lectura del pulso quedó a 5 ppm de la de un reloj inteligente y otra no tenía con qué compararse. Los detectores de mentiras superpuestos a entrevistas no tienen una respuesta correcta que comprobar.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
@@ -12,6 +12,7 @@ El pulso leído en el color de la piel no tenía ninguna medición con la que co
 | [«Detector de mentiras» con imágenes de Elizabeth Holmes](#sobradob-holmes-lie) | Imágenes de una entrevista | Veredicto «LIE». Afirma un 100 % |
 | [Análisis de microexpresiones en una entrevista de Justin Sun](#leafyeah-justin-sun) | Fragmento de entrevista de 82 s | Marcó 5 señales defensivas. Sin veredicto de mentira |
 | [Cronología de microexpresiones en un vídeo facial de 32 s](#getllms-micro-expressions) | Vídeo facial de 32 s | Curvas de expresión, sin comprobar la precisión |
+| [Pulso en un vídeo hablando: 73 frente a los 78 del reloj](#telegraph-pulse-watch) | Vídeo propio hablando | 73 ppm frente a 78 en el reloj |
 
 <a id="creatormagic-heart-rate"></a>
 ## Pulso a partir de un vídeo 4K de su cara
@@ -72,3 +73,15 @@ El pulso leído en el color de la piel no tenía ninguna medición con la que co
 - **Qué se ocultó** · Cuándo la persona sonrió, abrió la boca, cerró los ojos o movió las cejas.
 - **Resultado** · El modelo analizó 160 fotogramas de muestra y MediaPipe siguió los puntos de referencia de la cara a lo largo de 800 fotogramas. El resultado fueron curvas en tiempo real de sonrisa, apertura de la boca, cierre de los ojos y movimiento de las cejas.
 - **Limitaciones** · Registra cuándo alguien sonrió, no por qué. Sin validación. Información de NetEase. No se encontró la publicación original de GetLLMs.
+
+<a id="telegraph-pulse-watch"></a>
+## Pulso en un vídeo hablando: 73 frente a los 78 del reloj
+
+[Publicación original](https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186) · The Telegraph Online (India) · dic 2026
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Un vídeo del periodista hablando.
+- **Qué se ocultó** · La frecuencia cardiaca, medida en ese momento con un reloj inteligente.
+- **Resultado** · Astra dio 73 pulsaciones por minuto. El reloj marcaba 78.
+- **Limitaciones** · Una sola lectura. El periódico advierte de que no sirve para uso médico. Consultado en una copia sindicada en Dailyhunt.

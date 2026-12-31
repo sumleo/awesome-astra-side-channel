@@ -33,6 +33,11 @@
 | [Xi Jinping and Wang Yi leaving the G20 plenary](#realsert-xi-wang-yi) | 真實荒漠 (@realsert8964) | Dec 15 | [Original](https://x.com/realsert8964/status/2132976740696006837) |
 | ["100% accuracy" on her own muted clip](#alliekmiller-own-footage) | Allie K. Miller (@alliekmiller) | Dec 14 | [Original](https://x.com/alliekmiller/status/2132613793620664400) |
 | [A requested clip at medium, high and max effort](#break-the-build-effort) | Daniel Luedke (@break_the_build) | Dec 17 | [Original](https://x.com/break_the_build/status/2133610143447425460) |
+| [18 silent clips: 66% word error alone, 15% with Auto-AVSR](#lipreadpro-18-clips) | Lip Reader Pro | Dec 19 | [Original](https://lipreadpro.com/blog/how-to-read-lips-with-gpt-6-3-astra) |
+| [MotionLeak: 20 silent messages, none recovered](#motionleak-lip-miss) | Wu and Cong (MotionLeak) | Dec 21 | [Original](https://arxiv.org/abs/2612.35017) |
+| [Two colleagues chatting on mute: near-perfect with two lip models](#better-stack-lip) | Better Stack | Dec 18 | [Original](https://www.youtube.com/watch?v=1-khcO1reIM) |
+| [Muted 2016 weekly address: invented text](#maxintel-weekly-address-lip) | Ned Walsch (Max Intel) | Dec 17 | [Original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) |
+| [Three home tests: lips yes, thumb typing half, lies no](#informative-media-lip) | Informative Media | Dec 22 | [Original](https://www.youtube.com/watch?v=AF3yj4qmueM) |
 
 <a id="volkov-podcast-lip"></a>
 ## Blind test on own 52s podcast clip
@@ -249,3 +254,66 @@
 - **Reported result:** Medium "didn't really work", high did better, max "finally gave me results". He was not impressed overall.
 - **Caveats:** No accuracy check. The clip came from another account, and the people in it did not take part in the test.
 - **Links & follow-ups:** [Request](https://x.com/_Zaraquin/status/2133562549086138629)
+
+<a id="lipreadpro-18-clips"></a>
+## 18 silent clips: 66% word error alone, 15% with Auto-AVSR
+
+- **Author:** Lip Reader Pro (Dec 19)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [No](../README.md#model-loop). Auto-AVSR, the public model it was compared with, reads lips without Astra.
+- **Original link:** [https://lipreadpro.com/blog/how-to-read-lips-with-gpt-6-3-astra](https://lipreadpro.com/blog/how-to-read-lips-with-gpt-6-3-astra)
+- **Given:** 18 public English clips of 9-15 s without audio (564 words), one fresh session each.
+- **Hidden:** The spoken words.
+- **Reported result:** Astra alone had a 66.49% word error rate and left out 308 of the 564 words. The dedicated model Auto-AVSR had 20.74%, and Astra reviewing that model's draft brought it to 15.25%.
+- **Caveats:** Published by a company that sells a lip-reading service, which it reports at 6-9%. Astra's three exact transcripts were all actor clips, some with lines it recognised.
+- **Links & follow-ups:** [Auto-AVSR ONNX](https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx)
+
+<a id="motionleak-lip-miss"></a>
+## MotionLeak: 20 silent messages, none recovered
+
+- **Author:** Wu and Cong (MotionLeak) (Dec 21)
+- **Models:** GPT-6.3 Astra, Qwen3-Omni, Ming-Lite-Omni-1.5
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://arxiv.org/abs/2612.35017](https://arxiv.org/abs/2612.35017)
+- **Given:** Silent video of people speaking, as a close-up of the lower face (20 cm) and from 2-3 m.
+- **Hidden:** The spoken messages, in Chinese, English or both.
+- **Reported result:** No model recovered a complete message. Astra averaged 2.74% similarity up close and 1.58% at a distance; Qwen and Ming scored zero.
+- **Caveats:** Astra was limited to its video tool, with no outside lip-reading model. The same people's handwriting was read far better.
+
+<a id="better-stack-lip"></a>
+## Two colleagues chatting on mute: near-perfect with two lip models
+
+- **Author:** Better Stack (Dec 18)
+- **Models:** GPT-6.3 Astra, Claude Fable 5.2
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Astra downloaded and ran Auto-AVSR and AV-HuBERT.
+- **Original link:** [https://www.youtube.com/watch?v=1-khcO1reIM](https://www.youtube.com/watch?v=1-khcO1reIM)
+- **Given:** A silent clip of a conversation between team members.
+- **Hidden:** The conversation.
+- **Reported result:** Astra's transcript was nearly word for word. Told to rely on its own video understanding, it did much worse. Claude first invented a chat about books, then recovered the speech with the same lip-reading model.
+- **Caveats:** One conversation; no word count given in the summary.
+- **Links & follow-ups:** [Write-up (Stork.AI)](https://www.stork.ai/blog/gpt-63-astra-reconstructed-hidden-handwriting-and-typing) · [Auto-AVSR](https://github.com/mpc001/auto_avsr) · [AV-HuBERT](https://github.com/facebookresearch/av_hubert)
+
+<a id="maxintel-weekly-address-lip"></a>
+## Muted 2016 weekly address: invented text
+
+- **Author:** Ned Walsch (Max Intel) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://maxintel.org/astra-viral-osint-demos-tested-2026.html](https://maxintel.org/astra-viral-osint-demos-tested-2026.html)
+- **Given:** 25 seconds of a public-domain presidential address with the sound removed.
+- **Hidden:** The speech, about a medical research programme.
+- **Reported result:** Failed. It got "last year" right, rated itself about 15% and filled in lines about unemployment insurance.
+- **Caveats:** One clip, no outside lip-reading model.
+- **Links & follow-ups:** [Source video](https://commons.wikimedia.org/wiki/File:2016-03-12_President_Obama%27s_Weekly_Address.webm) · [Submission (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
+
+<a id="informative-media-lip"></a>
+## Three home tests: lips yes, thumb typing half, lies no
+
+- **Author:** Informative Media (Dec 22)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://www.youtube.com/watch?v=AF3yj4qmueM](https://www.youtube.com/watch?v=AF3yj4qmueM)
+- **Given:** A muted video of the creator talking; a thumb-typing clip with the keyboard hidden; a video of a family member answering questions.
+- **Hidden:** The speech, the typed text and which answers were lies.
+- **Reported result:** By the creator's own score: full marks for lip reading, half for typing, zero for lie detection.
+- **Caveats:** Scores are from the video description, which gives no word counts and does not say whether outside tools ran.

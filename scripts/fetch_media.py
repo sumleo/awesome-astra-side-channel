@@ -48,6 +48,8 @@ NO_EMBED = {
     "aimikoda-lie-detector",
     "sobradob-holmes-lie",
     "leafyeah-justin-sun",
+    "informative-media-lip",
+    "thijs-jshred",
 }
 
 PATTERNS = {

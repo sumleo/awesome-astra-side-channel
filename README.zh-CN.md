@@ -10,7 +10,7 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 <!-- showcase:start (written by scripts/build_showcase.py, do not edit by hand) -->
 
-**原视频。** 点封面跳到原帖看视频。在[网页版](https://sumleo.github.io/awesome-astra-side-channel/#watch)里,114 条测试中有 51 条可以直接播放。
+**原视频。** 点封面跳到原帖看视频。在[网页版](https://sumleo.github.io/awesome-astra-side-channel/#watch)里,141 条测试中有 56 条可以直接播放。
 
 <table>
 <tr>
@@ -90,16 +90,16 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 | 类别 | 隐藏了什么 | 条目数 | 小结 | 详情页 |
 |---|---|---:|---|---|
-| [手写与画画](#handwriting) | 笔尖和纸面 | 31 | 慢写大字、常见短语且带声音时能猜中;嘈杂环境、英文连笔或潦草字迹常翻车。一次复测只在高推理强度下成功。 | [handwriting.md](cases/handwriting.md) |
-| [打字](#typing) | 键盘与屏幕 | 16 | 主要靠键盘声音加语言先验填空;遇到随机字符或换键盘后明显失效。有主播的可见打字被拿来训练、还原清屏后的部分。 | [typing.md](cases/typing.md) |
-| [手机密码](#passcode) | 手机屏幕与锁屏密码 | 4 | 一组 5 段视频的测试十次内猜中 4 段,方法未公开;The Verge 复测先遭拒绝,之后近乎乱猜。 | [passcode.md](cases/passcode.md) |
-| [读唇](#lip-reading) | 音轨(静音视频) | 17 | 纯模型约 8% 到一半;借助外部读唇工具才到 72–86%。许多热门片段没有原声可核对。 | [lip-reading.md](cases/lip-reading.md) |
-| [光线、反光与遮挡的摄像头](#reflections-and-light) | 镜头外的屏幕或被遮挡的画面 | 4 | 隔着白纸靠透光认出过一部电影和一段 YouTube 视频;眼球反光读字要约 100 磅大字,镜片反光猜密码只有一次未经核对的演示。 | [reflections-and-light.md](cases/reflections-and-light.md) |
-| [马赛克与遮挡文字](#pixelation) | 被打码的文字与数字 | 6 | 靠同字体重打码穷举短数字或已知文案有效;遇冷门聊天或色块过小即失效,纯黑色块挡住了。 | [pixelation.md](cases/pixelation.md) |
+| [手写与画画](#handwriting) | 笔尖和纸面 | 39 | 慢写大字、常见短语能猜中;嘈杂环境、英文连笔或潦草字迹常翻车。两项对照测试里,Astra 看静音视频读对 93/100 个单词和 15/20 条消息;只听声音时,一项测试对了 11/20 个单词,另一项几乎还原不出。 | [handwriting.md](cases/handwriting.md) |
+| [打字](#typing) | 键盘与屏幕 | 21 | 主要靠键盘声音加语言先验填空;遇到随机字符或换键盘后明显失效。有主播的可见打字被拿来训练、还原清屏后的部分。 | [typing.md](cases/typing.md) |
+| [手机密码](#passcode) | 手机屏幕与锁屏密码 | 5 | 一组 5 段视频的测试十次内猜中 4 段,方法未公开;The Verge 复测先遭拒绝,之后近乎乱猜。 | [passcode.md](cases/passcode.md) |
+| [读唇](#lip-reading) | 音轨(静音视频) | 22 | 纯模型约 8% 到一半;借助外部读唇工具才到 72–86%。许多热门片段没有原声可核对。 | [lip-reading.md](cases/lip-reading.md) |
+| [光线、反光与遮挡的摄像头](#reflections-and-light) | 镜头外的屏幕或被遮挡的画面 | 6 | 隔着白纸靠透光认出过一部电影和一段 YouTube 视频;眼球反光读字要约 100 磅大字,镜片反光猜密码只有一次未经核对的演示。 | [reflections-and-light.md](cases/reflections-and-light.md) |
+| [马赛克与遮挡文字](#pixelation) | 被打码的文字与数字 | 7 | 靠同字体重打码穷举短数字或已知文案有效;遇冷门聊天或色块过小即失效,纯黑色块挡住了。 | [pixelation.md](cases/pixelation.md) |
 | [只听声音](#sound-alone) | 完整现场(纯音频或遮挡骰盅) | 12 | 对发动机异响、麻将声、>=350 毫秒回声定位表现较稳;听声猜骰子多数测试翻车,一条 15 中 10 的说法从未拍到揭盖。 | [sound-alone.md](cases/sound-alone.md) |
 | [牌局与遮挡物](#cards-and-objects) | 牌面与握在手里的物体 | 7 | 切牌实测猜错;走红的围棋猜先视频在简介中自注为趣味演绎而非实测,轮盘预测只有一次且有剪辑。 | [cards-and-objects.md](cases/cards-and-objects.md) |
-| [心率、情绪与说谎](#pulse-and-emotion) | 心率与内心状态 | 5 | 从肤色读出的心率没有对照数据;访谈测谎画面没有标准答案可核对。 | [pulse-and-emotion.md](cases/pulse-and-emotion.md) |
-| [同一波热度,但不算侧信道](#same-wave) | 证据直接可见(碎纸片或照片定位) | 12 | 碎纸拼图依赖人工摊平无重叠;多条热门定位视频注明经过艺术化演绎,还有人凭照片重建了钥匙。 | [same-wave.md](cases/same-wave.md) |
+| [心率、情绪与说谎](#pulse-and-emotion) | 心率与内心状态 | 6 | 一次心率读数与智能手表相差 5 次/分,另一次没有对照数据;访谈测谎画面没有标准答案可核对。 | [pulse-and-emotion.md](cases/pulse-and-emotion.md) |
+| [同一波热度,但不算侧信道](#same-wave) | 证据直接可见(碎纸片或照片定位) | 16 | 碎纸拼图依赖人工摊平无重叠;多条热门定位视频注明经过艺术化演绎,还有人凭照片重建了钥匙。 | [same-wave.md](cases/same-wave.md) |
 
 <!-- glance:end -->
 
@@ -112,12 +112,12 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 | 标注 | 含义 | 条数 | 例子 |
 |---|---|---:|---|
-| 是 | 模型直接看或听这段录像/录音并给出答案,来源没有提到为得出答案而写代码或调用其他工具。 | 92 | [靠手部动作和笔尖摩擦声猜字](cases/handwriting.md#saad-pen-ablation) · [手机拍打字,键盘不入镜](cases/typing.md#thereal4982-typing) · [五段视频,屏幕完全遮住猜手机密码](cases/passcode.md#intelligence-phone-pin) |
-| 是,借助代码或工具 | 得出答案时,除了模型还用了代码或其他软件(如读唇模型、模拟程序、转写服务、网页搜索);没有发布可复用的工具。 | 18 | [主播在记事本打字,后半段清屏](cases/typing.md#ttolsam-chzzk-notepad) · [拿自己的 52 秒播客片段做静音盲测](cases/lip-reading.md#volkov-podcast-lip) · [看白纸上的反光猜电影](cases/reflections-and-light.md#paper-flicker-movie) |
+| 是 | 模型直接看或听这段录像/录音并给出答案,来源没有提到为得出答案而写代码或调用其他工具。 | 104 | [靠手部动作和笔尖摩擦声猜字](cases/handwriting.md#saad-pen-ablation) · [手机拍打字,键盘不入镜](cases/typing.md#thereal4982-typing) · [五段视频,屏幕完全遮住猜手机密码](cases/passcode.md#intelligence-phone-pin) |
+| 是,借助代码或工具 | 得出答案时,除了模型还用了代码或其他软件(如读唇模型、模拟程序、转写服务、网页搜索);没有发布可复用的工具。 | 25 | [主播在记事本打字,后半段清屏](cases/typing.md#ttolsam-chzzk-notepad) · [拿自己的 52 秒播客片段做静音盲测](cases/lip-reading.md#volkov-podcast-lip) · [看白纸上的反光猜电影](cases/reflections-and-light.md#paper-flicker-movie) |
 | 是,经由应用 | 有人把测试做成了应用或服务,但应用仍把每段录像/录音发给模型。 | 1 | [听发动机声音诊断车辆故障](cases/sound-alone.md#atareh-car-audio) |
-| 否 | 已发布的代码或方法可以不经模型处理新的录像/录音;代码本身可能是借助模型写的。 | 3 | [从 Astra 蒸馏出的开源声学解码工具](cases/typing.md#rocketeee-decoder) · [16 条自制火车票碎纸拼图](cases/same-wave.md#chasheng-16-strips) · [Dex-Writing:笔杆动作转 MuJoCo 灵巧手复现](cases/handwriting.md#studeas-dex-writing) |
+| 否 | 已发布的代码或方法可以不经模型处理新的录像/录音;代码本身可能是借助模型写的。 | 11 | [从 Astra 蒸馏出的开源声学解码工具](cases/typing.md#rocketeee-decoder) · [16 条自制火车票碎纸拼图](cases/same-wave.md#chasheng-16-strips) · [18 段静音视频:单独词错率 66%,配合 Auto-AVSR 为 15%](cases/lip-reading.md#lipreadpro-18-clips) |
 
-每段新的录像或录音都要交给模型的测试:111 条,共 114 条。
+每段新的录像或录音都要交给模型的测试:130 条,共 141 条。
 
 <!-- model-loop:end -->
 
@@ -128,7 +128,7 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 <a id="handwriting"></a>
 ### 手写与画画
 
-慢写大字、常见短语且带声音时能猜中;嘈杂环境、英文连笔或潦草字迹常翻车。一次复测只在高推理强度下成功。
+慢写大字、常见短语能猜中;嘈杂环境、英文连笔或潦草字迹常翻车。两项对照测试里,Astra 看静音视频读对 93/100 个单词和 15/20 条消息;只听声音时,一项测试对了 11/20 个单词,另一项几乎还原不出。
 
 | 测试 | 输入 | 结果与局限 | [模型要一直参与](#model-loop) |
 |---|---|---|---|
@@ -145,8 +145,11 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [潦草字迹极限测试:Astra 对比 Gemini 与 Qwen4](https://www.bilibili.com/video/BV1r5CyzXEH4/) · [详情](cases/handwriting.md#dycsrl-cross-model) | 潦草字迹视频 | Astra 耗时 1.5 小时;Gemini 与 Qwen4 也能接近 | 是 |
 | [三次完整失手:蔡蔡TV、TVBS 与七际_Sun](https://news.tvbs.com.tw/life/4065744) · [详情](cases/handwriting.md#caicai-tvbs-qiji-misses) | 笔杆 + 声音 | 四字全错(蔡蔡TV);答非所问(TVBS);失手(七际_Sun) | 是 |
 | [The Verge 实测:手写只在高推理强度下成功](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · [详情](cases/handwriting.md#verge-hart-handwriting) | 手和笔,看不到本子 | 高强度逐字还原;中等强度差得远 | 是 |
+| [只听笔声猜 20 个随机单词:对 11 个](https://strangemodels.com/handwriting/) · [详情](cases/handwriting.md#strangemodels-pen-sound) | 笔声 + 字母样本 | 随机单词 11/20;陌生人的句子全对 | 是,借助代码或工具 |
+| [PEN-EVAL:看笔杆猜 100 个单词,五个模型对比](https://arxiv.org/abs/2612.44715) · [详情](cases/handwriting.md#pen-eval-100-words) | 100 段视频,只露笔杆 | Astra 静音 93/100,有声 84/100;其余为 0 | 是,借助代码或工具 |
+| [MotionLeak:五人手写 20 条消息,看不到纸面](https://arxiv.org/abs/2612.35017) · [详情](cases/handwriting.md#motionleak-handwriting) | 20 条消息,手 + 笔杆 | 静音视频 15/20 全对;只听声音近乎为零 | 是 |
 
-+ 另有 18 条同类测试与补充记录见 [cases/handwriting.md](cases/handwriting.md)。
++ 另有 23 条同类测试与补充记录见 [cases/handwriting.md](cases/handwriting.md)。
 
 <a id="typing"></a>
 ### 打字
@@ -164,8 +167,10 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [给提示词与不给提示词的打字对比](https://www.bilibili.com/video/BV19pCQzhE14/) · [详情](cases/typing.md#qimaomao-hinted-sentences) | 录音 + 部分提示 | 作者坦白存在提示与上下文惯性 | 是 |
 | [从 Astra 蒸馏出的开源声学解码工具](https://github.com/rocketeee/acoustic-keystroke-decoder) · [详情](cases/typing.md#rocketeee-decoder) | 106 键 + 76 键录音 | 106 键 Top-1 84.7%;防背诵盲测 86.1% | 否 |
 | [主播在记事本打字,后半段清屏](https://www.ajunews.com/view/20261218145252090) · [详情](cases/typing.md#ttolsam-chzzk-notepad) | 按键声 + 前半段可见文字 | 自测首选命中 78.0%;清屏部分几乎全部还原 | 是,借助代码或工具 |
+| [MotionLeak:近距与隔几米拍 20 条打字消息](https://arxiv.org/abs/2612.35017) · [详情](cases/typing.md#motionleak-typing) | 20 条消息,手 + 键盘声 | 2-3 米外 10/20 全对;只听声音 2/20 | 是 |
+| [听真实笔记本键盘声还原 307 个字符](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) · [详情](cases/typing.md#maxintel-laptop-307) | 5 分钟有标注 + 48 秒无标注录音 | 有标注练习录音,307/307 字符全对 | 否 |
 
-+ 另有 7 条同类测试与补充记录见 [cases/typing.md](cases/typing.md)。
++ 另有 10 条同类测试与补充记录见 [cases/typing.md](cases/typing.md)。
 
 <a id="passcode"></a>
 ### 手机密码
@@ -177,7 +182,7 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [五段视频,屏幕完全遮住猜手机密码](https://x.com/Intelligence_ai/status/2132995321836052915) · [详情](cases/passcode.md#intelligence-phone-pin) | 5 段拍手机背面的视频 | 十次内:Astra 4/5,Neon 1/5,Opus 0/5 | 是 |
 | [The Verge 实测:先拒绝,后近乎乱猜](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · [详情](cases/passcode.md#verge-hart-passcode) | 仿照走红视频的片段 | 先拒绝,后随机或置信度不超过 5% | 是 |
 
-+ 另有 2 条同类测试与补充记录见 [cases/passcode.md](cases/passcode.md)。
++ 另有 3 条同类测试与补充记录见 [cases/passcode.md](cases/passcode.md)。
 
 <a id="lip-reading"></a>
 ### 读唇
@@ -194,8 +199,10 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [静音电影片段的中文方言读唇](https://www.bilibili.com/video/BV1zjUuzAE9D/) · [详情](cases/lip-reading.md#chinese-dialect-lip) | 静音电影名场面 | 名场面命中(存在记忆先验) | 是 |
 | [The Verge 实测:读自己静音念的台词](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) · [详情](cases/lip-reading.md#verge-hart-lip-miss) | 自己的静音片段 | 猜成「意大利面」,置信度很低 | 是 |
 | [35 秒静音自拍:借助外部模型读对 102 词中的 88 个](https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/) · [详情](cases/lip-reading.md#creatormagic-lip-tools) | 自己的 35 秒静音片段 | 借助外部读唇模型读对 88/102 词(86%) | 是,借助代码或工具 |
+| [18 段静音视频:单独词错率 66%,配合 Auto-AVSR 为 15%](https://lipreadpro.com/blog/how-to-read-lips-with-gpt-6-3-astra) · [详情](cases/lip-reading.md#lipreadpro-18-clips) | 18 段静音视频,564 词 | 词错率:单独 66%,配合读唇模型 15% | 否 |
+| [MotionLeak:20 条静音消息,一条都没还原](https://arxiv.org/abs/2612.35017) · [详情](cases/lip-reading.md#motionleak-lip-miss) | 20 条消息,静音口型 | 三个模型都是 0/20 | 是 |
 
-+ 另有 9 条同类测试与补充记录见 [cases/lip-reading.md](cases/lip-reading.md)。
++ 另有 12 条同类测试与补充记录见 [cases/lip-reading.md](cases/lip-reading.md)。
 
 <a id="reflections-and-light"></a>
 ### 光线、反光与遮挡的摄像头
@@ -208,6 +215,9 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [从眼球反光读屏幕文字](https://x.com/DoctorYev/status/2132540568379220366) · [详情](cases/reflections-and-light.md#doctoryev-eye-reflection) | 近距离眼球反光 | 仅 3–11% 模拟猜测;他人复现 0 字符命中 | 是 |
 | [白纸挡住摄像头还原屏幕](https://x.com/trackoor/status/2132669826766414203) · [详情](cases/reflections-and-light.md#trackoor-paper-webcam) | 白纸遮挡摄像头 | 还原 2×2 网格并在 78 秒认出视频 | 是 |
 | [从眼镜片反光猜出六位密码](https://www.bilibili.com/video/BV1uJmmzQEJk/) · [详情](cases/reflections-and-light.md#liushu-glasses-passcode) | 镜片反光,手机背对镜头 | UP 主称六位全对 | 是 |
+| [眼球反光里的六位数,三种大小](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) · [详情](cases/reflections-and-light.md#maxintel-eye-reflection) | 3 张眼部特写 | 2/3 全对;最小的错 2 位 | 是 |
+
++ 另有 1 条同类测试与补充记录见 [cases/reflections-and-light.md](cases/reflections-and-light.md)。
 
 <a id="pixelation"></a>
 ### 马赛克与遮挡文字
@@ -222,6 +232,8 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [微信打码截图:30 行漏了 7 行](https://www.bilibili.com/video/BV1juUGzvEvh/) · [详情](cases/pixelation.md#ajiang-wechat-30-lines) | 30 行打码聊天图 | 猜中 VibeBar;30 行漏 7 行 | 是 |
 | [四种打码对比,纯黑色块没被破](https://ai.codefather.cn/resource/learn/2133537704267296770) · [详情](cases/pixelation.md#yupi-four-redactions) | 马赛克、模糊、马克笔、黑块 | 四种码破了三种;纯黑色块没破 | 是,借助代码或工具 |
 | [打码聊天截图:三次失败后 22 分钟还原](https://news.qq.com/rain/a/20261218A092RR00) · [详情](cases/pixelation.md#yicai-chat-mosaic) | 全部打码 vs. 部分打码 | 全打码失败;部分打码约 22 分钟还原 | 是 |
+
++ 另有 1 条同类测试与补充记录见 [cases/pixelation.md](cases/pixelation.md)。
 
 <a id="sound-alone"></a>
 ### 只听声音
@@ -259,11 +271,12 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 <a id="pulse-and-emotion"></a>
 ### 心率、情绪与说谎
 
-从肤色读出的心率没有对照数据;访谈测谎画面没有标准答案可核对。
+一次心率读数与智能手表相差 5 次/分,另一次没有对照数据;访谈测谎画面没有标准答案可核对。
 
 | 测试 | 输入 | 结果与局限 | [模型要一直参与](#model-loop) |
 |---|---|---|---|
 | [从 4K 面部视频读心率](https://creatormagic.ai/blog/gpt-6-3-astra-video-audio-tests/) · [详情](cases/pulse-and-emotion.md#creatormagic-heart-rate) | 4K 面部视频 | 77 次/分;393 次读数中 113 次通过自检 | 是 |
+| [从说话视频读心率:73,手表显示 78](https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186) · [详情](cases/pulse-and-emotion.md#telegraph-pulse-watch) | 自己说话的视频 | 73 次/分,手表为 78 | 是 |
 
 + 另有 4 条同类测试与补充记录见 [cases/pulse-and-emotion.md](cases/pulse-and-emotion.md)。
 
@@ -283,8 +296,10 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [芬兰往返瑞典轮渡照片定位](https://www.bilibili.com/video/BV1EbmDzGEpE/) · [详情](cases/same-wave.md#chaoyang-ferry-photo) | 轮渡实拍照片 | 称定位出轮渡位置 | 是 |
 | [经艺术演绎的定位与航班视频免责声明](https://www.bilibili.com/video/BV1Z1UgzwERV/) · [详情](cases/same-wave.md#dramatized-geo-disclaimers) | 热门定位与航班视频 | 简介自注画面为艺术化演绎 | 是 |
 | [凭照片重建钥匙并 3D 打印](https://x.com/skalskip92/status/2133621869232160816) · [详情](cases/same-wave.md#skalski-key-blender) | 自家钥匙的照片 | 自称打印件能开锁 | 是,借助代码或工具 |
+| [FBI 公开的爱泼斯坦碎纸文件](https://x.com/thijs/status/2133393147673882981) · [详情](cases/same-wave.md#thijs-jshred) | 109 页碎纸照片 | 约 9,774 片中拼入 9,741 片;4,276 片为暂定 | 是,借助代码或工具 |
+| [撕碎的笔记「复原」了,其实是上网搜到了原稿](https://weibo.com/2/detail/5377533760769367) · [详情](cases/same-wave.md#ifeng-torn-notes) | 碎笔记 + 其他测试 | 笔记靠搜到原稿;另有 3 项翻车 | 是,借助代码或工具 |
 
-+ 另有 3 条同类测试与补充记录见 [cases/same-wave.md](cases/same-wave.md)。
++ 另有 5 条同类测试与补充记录见 [cases/same-wave.md](cases/same-wave.md)。
 
 <!-- cases:end -->
 
@@ -315,7 +330,7 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 
 ## 核心报道与背景论文
 
-精选事实核查与经典侧信道论文。完整列表(42 篇报道与 19 篇论文)见 [cases/references.md](cases/references.md)。
+精选事实核查与经典侧信道论文。完整列表(42 篇报道与 24 篇论文)见 [cases/references.md](cases/references.md)。
 
 | 报道 / 事实核查 | 要点 |
 |---|---|
@@ -339,6 +354,9 @@ GPT-6.3 Astra 于 2026 年 12 月 11 日发布,原生支持视频和音频输入
 | [iSpy: Automatic Reconstruction of Typed Input from Compromising Reflections](https://dl.acm.org/doi/10.1145/2046707.2046769) | Raguram et al. (ACM CCS 2011) | 从眼镜与眼球反光还原输入 |
 | [Fingerprinting Robot Movements via Acoustic Side Channel](https://arxiv.org/abs/2209.10240) | Shah, Ahmed and Nagaraja (arXiv 2022) | 用智能手机录音识别机器人动作 |
 | [Side-Channel Attacks Survive Noise Cancellation in 3D Printers](https://arxiv.org/abs/2606.13952v2) | Yocam et al. (arXiv 2026) | 在不同时间限制下, 分别用录音时长、声音和振动识别打印对象 |
+| [MotionLeak: Assessing Motion-Based Privacy Leakage in the Age of Multimodal Large Language Models](https://arxiv.org/abs/2612.35017) | Wu and Cong (arXiv 2026) | 同样 20 条消息分别手写、打字、说出,由三个模型还原 |
+| [PEN-EVAL: A Pen-Trajectory Reasoning Benchmark for Multimodal Agents](https://arxiv.org/abs/2612.44715) | Chen et al. (arXiv 2026) | 从笔杆运动还原 100 个单词,对比五个模型 |
+| [Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work](https://arxiv.org/abs/2612.39025) | Xia et al. (arXiv 2026) | BenchImpossible:60 个侧信道任务,从电表到零食袋;GPT-6.3 Astra 三次内至少解出一次的有 51 个 |
 
 ## 相关列表
 

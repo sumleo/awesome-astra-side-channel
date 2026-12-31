@@ -14,6 +14,8 @@ La luz de la pantalla a través de un papel permitió identificar una película 
 | [Texto reflejado en un ojo](#doctoryev-eye-reflection) | Primer plano del reflejo ocular | Conjeturas simuladas al 3–11 %. Cero caracteres en la réplica |
 | [Cámara web cubierta con papel blanco](#trackoor-paper-webcam) | Cámara web cubierta de papel | Cuadrícula de 2 × 2 y vídeo identificado en 78 s |
 | [Código de seis cifras a partir del reflejo en unas gafas](#liushu-glasses-passcode) | Reflejo en las lentes, móvil de espaldas | Según quien subió el vídeo, las seis cifras eran correctas |
+| [Seis cifras en un ojo, en tres tamaños](#maxintel-eye-reflection) | 3 primeros planos de ojos | 2/3 exactos. El menor, con 2 cifras erróneas |
+| [Cuál de seis vídeos se reproducía, por su resplandor](#maxintel-screen-glow) | 20 s de resplandor + 6 candidatos | Vídeo y segundo correctos entre seis candidatos |
 
 <a id="paper-flicker-movie"></a>
 ## Identificación de una película por la luz sobre papel blanco
@@ -62,3 +64,27 @@ La luz de la pantalla a través de un papel permitió identificar una película 
 - **Qué se ocultó** · Un código de seis cifras, visible solo como un reflejo tenue en las lentes.
 - **Resultado** · Quien subió el vídeo dice que las seis cifras eran correctas. El vídeo muestra al modelo ampliando las lentes, estabilizando la imagen y siguiendo la mancha oscura del dedo y el resplandor blanco residual de la pantalla.
 - **Limitaciones** · Un solo intento. Sin número de pruebas ni detalles de la preparación más allá del vídeo de 58 s.
+
+<a id="maxintel-eye-reflection"></a>
+## Seis cifras en un ojo, en tres tamaños
+
+[Publicación original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) · Ned Walsch (Max Intel) · 17 dic · [Propuesta (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Tres primeros planos de ojos creados para la prueba, con un número reflejado de 200, 130 y 80 píxeles de ancho.
+- **Qué se ocultó** · Tres números de seis cifras.
+- **Resultado** · Los dos mayores fueron exactos. El de 80 píxeles lo leyó como 785368 en lugar de 705268, con un 11 % de confianza.
+- **Limitaciones** · Imágenes creadas por el autor. Las dos mayores también se leían al voltearlas y ampliarlas a mano.
+
+<a id="maxintel-screen-glow"></a>
+## Cuál de seis vídeos se reproducía, por su resplandor
+
+[Publicación original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) · Ned Walsch (Max Intel) · 17 dic · [Propuesta (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · No. La página ofrece además un comparador de luz para el navegador que funciona sin Astra.
+- **Qué recibió** · Una grabación de 20 segundos del resplandor de una pantalla y seis vídeos candidatos.
+- **Qué se ocultó** · Qué vídeo se reproducía y desde qué segundo.
+- **Resultado** · Identificó el vídeo y el segundo inicial correctos (13,0 s) en 2 min 4 s, y calculó el retardo de la cámara.
+- **Limitaciones** · Requiere una lista corta: el brillo por sí solo no basta para encontrar un vídeo entre todos los existentes. La herramienta gratuita también acertó.

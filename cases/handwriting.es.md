@@ -6,7 +6,7 @@
 <p align="center"><a href="https://x.com/hqmank/status/2131982229488492833"><img src="https://pbs.twimg.com/amplify_video_thumb/2131981699231997952/img/FJKZTQfL9HYFKaRy.jpg" width="640" alt="Portada del vídeo original · «Hello World» a partir de la parte superior del bolígrafo"></a></p>
 <p align="center"><sub>▶ <a href="https://x.com/hqmank/status/2131982229488492833">Ver el original en X</a> · 0:08 · <a href="#kai-hello-world">«Hello World» a partir de la parte superior del bolígrafo</a></sub></p>
 
-Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla con ruido, cursiva o letra poco legible. Una repetición solo funcionó con esfuerzo de razonamiento alto.
+Funciona con frases conocidas o escritas despacio o en grande. Falla con ruido, cursiva o letra poco legible. En dos pruebas controladas, Astra leyó 93 de 100 palabras y 15 de 20 mensajes en vídeo mudo. Solo con sonido, una prueba acertó 11 de 20 palabras y otra casi nada.
 
 | Prueba | Entrada | Resultado y limitaciones |
 |---|---|---|
@@ -41,6 +41,14 @@ Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla
 | [Escritura fuera de plano mediante seguimiento de 186 fotogramas](#floydbishop-186-frames) | 6,2 s de mano y bolígrafo | Falló sin ejemplos y acertó «TESTING» con código |
 | [Dex-Writing reproduce en MuJoCo los movimientos de la mano](#studeas-dex-writing) | Vídeo y sonido | El prototipo reprodujo trazos en MuJoCo |
 | [Repetición de The Verge: escritura a mano solo con esfuerzo alto](#verge-hart-handwriting) | Mano y bolígrafo, cuaderno fuera de plano | Palabra por palabra con esfuerzo alto. Muy lejos con esfuerzo medio |
+| [20 palabras al azar solo por el sonido del bolígrafo: 11 aciertos](#strangemodels-pen-sound) | Audio del bolígrafo + muestras de letras | 11/20 palabras al azar. Frase exacta de otra persona |
+| [PEN-EVAL: 100 palabras a partir del bolígrafo con cinco modelos](#pen-eval-100-words) | 100 vídeos, solo el cuerpo del bolígrafo | Astra: 93/100 sin sonido, 84/100 con sonido. Los demás, 0 |
+| [MotionLeak: 20 mensajes de cinco personas, con la página oculta](#motionleak-handwriting) | 20 mensajes, mano + bolígrafo | 15/20 exactos con vídeo mudo. Casi nada solo con sonido |
+| [12 vídeos a ciegas con la punta oculta: Astra 12, herramienta abierta 6](#penreader-blind-12) | 12 vídeos con la punta tapada | Astra 12/12. PenReader 6/12 |
+| [Cuatro compañeros con la página fuera de plano: Astra frente a Claude Fable 5.2](#better-stack-handwriting) | Mano + bolígrafo, 4 personas | Astra acertó la frase imprevisible y Claude no |
+| [The Telegraph (India): acierto al tercer intento](#telegraph-third-try) | Vídeo propio, punta oculta | Dos fallos y después palabra por palabra |
+| [«Vengadores 5» con la mano tapando la punta](#zhuangshilihe-avengers) | Bolígrafo + sonido | Recuperó la frase y los trazos |
+| [Una frase en inglés por el sonido del bolígrafo, pero no la mano](#ericmono-pen-sound) | Solo audio del bolígrafo | Frase correcta. Mano equivocada |
 
 <a id="saad-pen-ablation"></a>
 ## Escritura a partir del movimiento de la mano y el sonido del bolígrafo
@@ -413,3 +421,99 @@ Funciona con frases conocidas, escritas despacio o en grande y con sonido. Falla
 - **Qué se ocultó** · Las frases escritas.
 - **Resultado** · Reprodujo sus frases cortas palabra por palabra en varias ocasiones con esfuerzo de razonamiento alto o superior. Con esfuerzo medio, el mismo vídeo quedó muy lejos.
 - **Limitaciones** · Frases cortas. No se publicó el número de pruebas.
+
+<a id="strangemodels-pen-sound"></a>
+## 20 palabras al azar solo por el sonido del bolígrafo: 11 aciertos
+
+[Publicación original](https://strangemodels.com/handwriting/) · Strange Models (@strangemodels) · 21 dic · [GIGAZINE](https://gigazine.net/gsc_news/en/20261224-ai-decodes-handwriting-from-sound) · [Tom's Hardware](https://www.tomshardware.com/tech-industry/artificial-intelligence/chatgpt-astra-decodes-handwriting-from-audio-recording-of-a-person-writing-model-builds-its-own-audio-decoder-and-nails-an-unfamiliar-writers-sentence)
+
+- **Modelos** · GPT-6.3 Astra, Claude Fable 5.2
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí, con código o herramientas. Astra y Fable escribieron un programa que compara el sonido de cada letra y consulta un diccionario.
+- **Qué recibió** · Audio de móvil del bolígrafo sobre el papel, más 123 muestras etiquetadas de las minúsculas de quien escribe.
+- **Qué se ocultó** · Las palabras escritas, sin vídeo.
+- **Resultado** · Acertó a la primera 11 de 20 palabras generadas al azar y dos frases completas de la misma persona. También recuperó palabra por palabra «Everything was null and void», escrita por otra persona a la que nunca había oído.
+- **Limitaciones** · Las primeras rondas, sin muestras de letras, dieron 0 de 3. Una repetición llegó a 13 de 20, pero ya se conocían las respuestas y el autor mantiene 11. Una sola frase de otra persona deja margen a la suerte.
+
+<a id="pen-eval-100-words"></a>
+## PEN-EVAL: 100 palabras a partir del bolígrafo con cinco modelos
+
+[Publicación original](https://arxiv.org/abs/2612.44715) · Chen, Lu, Zhu and Zhang (PEN-EVAL) · 28 dic
+
+- **Modelos** · GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Carbon, Grok 4.7
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí, con código o herramientas. Cada modelo actuó como agente y podía escribir su propio código de seguimiento.
+- **Qué recibió** · 100 vídeos de palabras inglesas sueltas (de 2 a 15 letras) en los que solo se ven la parte superior del bolígrafo y parte de la mano, con y sin sonido.
+- **Qué se ocultó** · La punta del bolígrafo y la palabra escrita.
+- **Resultado** · Astra acertó la ortografía y las mayúsculas de 84 de 100 palabras con sonido y de 93 de 100 sin él. Los otros cuatro modelos no recuperaron ninguna palabra.
+- **Limitaciones** · Una sola persona, un bolígrafo y palabras sueltas. Cada modelo se ejecutó una vez por condición, con los 100 vídeos en la misma sesión.
+
+<a id="motionleak-handwriting"></a>
+## MotionLeak: 20 mensajes de cinco personas, con la página oculta
+
+[Publicación original](https://arxiv.org/abs/2612.35017) · Wu and Cong (MotionLeak) · 21 dic
+
+- **Modelos** · GPT-6.3 Astra, Qwen3-Omni, Ming-Lite-Omni-1.5
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeos laterales de la mano y el bolígrafo, de cerca y de lejos, con y sin sonido, y también solo el sonido de la escritura.
+- **Qué se ocultó** · La página, la tinta y la punta. Los mensajes están en chino, inglés o ambos.
+- **Resultado** · Astra transcribió con exactitud 16 de 20 de cerca con sonido, 15 de 20 sin sonido y 11 de 20 a 2-3 m. Solo con el sonido no recuperó casi nada (9 % de similitud como máximo). Qwen y Ming no recuperaron ningún mensaje en estas vistas.
+- **Limitaciones** · Cinco personas y 20 mensajes, algunos de ellos citas conocidas. Astra usó el esfuerzo máximo y su herramienta de vídeo.
+
+<a id="penreader-blind-12"></a>
+## 12 vídeos a ciegas con la punta oculta: Astra 12, herramienta abierta 6
+
+[Publicación original](https://github.com/nedwalsch/penreader) · Ned Walsch (Max Intel) · 15 dic · [Herramienta web](https://maxintel.org/penreader/) · [Propuesta (#7)](https://github.com/sumleo/awesome-astra-side-channel/issues/7)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · No. PenReader, la herramienta de código abierto con la que se comparó, funciona en el navegador sin Astra.
+- **Qué recibió** · 12 vídeos desordenados de palabras sueltas en letra de imprenta, con todo lo que queda bajo una línea fija tapado en negro y con sonido.
+- **Qué se ocultó** · La punta del bolígrafo y el papel.
+- **Resultado** · La mejor respuesta de Astra fue correcta en los 12. PenReader leyó 6 de los mismos vídeos.
+- **Limitaciones** · Una sola persona, y Astra podía comparar letras entre los cuatro vídeos de cada chat. Según el propio modelo, ajustó a mano los levantamientos, la rotación y la inclinación.
+
+<a id="better-stack-handwriting"></a>
+## Cuatro compañeros con la página fuera de plano: Astra frente a Claude Fable 5.2
+
+[Publicación original](https://www.youtube.com/watch?v=1-khcO1reIM) · Better Stack · 18 dic · [Resumen de Stork.AI](https://www.stork.ai/blog/gpt-63-astra-reconstructed-hidden-handwriting-and-typing)
+
+- **Modelos** · GPT-6.3 Astra, Claude Fable 5.2
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeo desde un ángulo bajo de cuatro miembros del equipo escribiendo, con las mismas instrucciones y nombres de archivo neutros.
+- **Qué se ocultó** · La página y las frases.
+- **Resultado** · Ambos modelos acertaron un dicho conocido y una frase en letón. Solo Astra acertó la imprevisible «I'm having a great time here at Better Stack». Con la letra más desordenada necesitó 23 minutos de instrucciones repetidas.
+- **Limitaciones** · Astra citó como contexto la camiseta de Better Stack de quien escribía. Los detalles proceden de un resumen escrito del vídeo.
+
+<a id="telegraph-third-try"></a>
+## The Telegraph (India): acierto al tercer intento
+
+[Publicación original](https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186) · The Telegraph Online (India) · dic 2026
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeo propio del periodista escribiendo una frase, con la página fuera de plano, la punta oculta y sonido.
+- **Qué se ocultó** · La frase «The quick brown fox jumps over the lazy dog».
+- **Resultado** · La primera respuesta no tenía sentido, la segunda era una frase verosímil pero errónea y la tercera fue correcta palabra por palabra.
+- **Limitaciones** · La frase es un pangrama famoso. Consultado en una copia sindicada en Dailyhunt.
+
+<a id="zhuangshilihe-avengers"></a>
+## «Vengadores 5» con la mano tapando la punta
+
+[Publicación original](https://www.sina.cn/weibo/detail/5376722555896741.html) · 庄时利和 (Weibo) · 16 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · El movimiento del bolígrafo y el sonido de los trazos.
+- **Qué se ocultó** · Los caracteres escritos.
+- **Resultado** · Dio el título chino de «Vengadores 5». El autor dice que incluso reprodujo la letra.
+- **Limitaciones** · Una sola publicación, sin instrucciones, tiempo ni número de intentos. La frase concreta procede del titular que le puso Sina.
+
+<a id="ericmono-pen-sound"></a>
+## Una frase en inglés por el sonido del bolígrafo, pero no la mano
+
+[Publicación original](https://www.youtube.com/watch?v=JdN9Ti3ZZWA) · Eric Mono · 19 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · El sonido de un bolígrafo sobre el papel.
+- **Qué se ocultó** · La frase y, después, con qué mano se escribió.
+- **Resultado** · Dedujo la frase completa en menos de 5 minutos y después tomó por diestra a una persona zurda.
+- **Limitaciones** · Una sola frase, según su autor, sin usar el esfuerzo máximo.

@@ -32,6 +32,11 @@
 | [Air-typing on an "invisible phone" (53 thumb taps)](#thunderbeanage-invisible-phone) | u/ThunderBeanage | Dec 16 | [Original](https://www.reddit.com/r/singularity/comments/1ymltj4/astra_can_read_typing_on_an_invisible_phone/) |
 | [Finger typing on bare surface without keyboard](#localghost-air-typing) | @localghost / u/WaqarKhanHD | Dec 16 | [Original](https://x.com/localghost/status/2133295916090261980) |
 | [Streamer types in Notepad, clears the screen halfway](#ttolsam-chzzk-notepad) | 똘삼 (Chzzk streamer) | Dec 17 | [Original](https://www.ajunews.com/view/20261218145252090) |
+| [MotionLeak: 20 typed messages at 40 cm and across the room](#motionleak-typing) | Wu and Cong (MotionLeak) | Dec 21 | [Original](https://arxiv.org/abs/2612.35017) |
+| [307 characters from a real laptop's key sounds](#maxintel-laptop-307) | Ned Walsch (Max Intel) | Dec 17 | [Original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) |
+| [Keyboard Wizard: 96.4% of a fresh 250-character passage](#keyboard-wizard-250) | William Martin (ScienceIsNeato) | Dec 18 | [Original](https://scienceisneato.substack.com/p/the-sound-of-you-typing-is-enough) |
+| [12 words from 9 seconds of keyboard sound, recording shared](#prdeepakbabu-9s-audio) | Deepak Babu Piskala (@prdeepakbabu) | Dec 19 | [Original](https://x.com/prdeepakbabu/status/2134190986595328480) |
+| [Keyboard out of view, across the room and on a bare desk](#better-stack-typing) | Better Stack | Dec 18 | [Original](https://www.youtube.com/watch?v=1-khcO1reIM) |
 
 <a id="thereal4982-typing"></a>
 ## Phone video of typing, keyboard out of frame
@@ -232,3 +237,67 @@
 - **Hidden:** The text typed after the screen was cleared.
 - **Reported result:** Trained a classifier on 223 keystrokes from the visible part. Its 5-fold cross-validation, with keystroke timing known: top-1 78.0%, top-3 88.8%, top-5 91.5%. The recovered text was nearly identical to what was typed.
 - **Caveats:** The accuracy figures are the model's own check on the visible part; it warned the hidden part may score lower. Reported by Ajunews; the stream recording was not found.
+
+<a id="motionleak-typing"></a>
+## MotionLeak: 20 typed messages at 40 cm and across the room
+
+- **Author:** Wu and Cong (MotionLeak) (Dec 21)
+- **Models:** GPT-6.3 Astra, Qwen3-Omni, Ming-Lite-Omni-1.5
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://arxiv.org/abs/2612.35017](https://arxiv.org/abs/2612.35017)
+- **Given:** Frontal video of the typist's hands with key sounds, from about 40 cm and from 2-3 m; plus the key sounds by themselves.
+- **Hidden:** The screen; the messages are in Chinese, English or both.
+- **Reported result:** Astra transcribed 13 of 20 exactly from 40 cm and 10 of 20 from 2-3 m. From key sounds alone it got 2 of 20, both famous quotations. Qwen and Ming recovered no message.
+- **Caveats:** Five typists and 20 messages. The video and sound-only prompts differed, so the gap is not a clean comparison.
+
+<a id="maxintel-laptop-307"></a>
+## 307 characters from a real laptop's key sounds
+
+- **Author:** Ned Walsch (Max Intel) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [No](../README.md#model-loop). The page also offers a browser keystroke decoder that works without Astra.
+- **Original link:** [https://maxintel.org/astra-viral-osint-demos-tested-2026.html](https://maxintel.org/astra-viral-osint-demos-tested-2026.html)
+- **Given:** A public phone recording of someone typing: 5 minutes with a log of every key, then 48 seconds without one.
+- **Hidden:** The free text typed in the 48 seconds.
+- **Reported result:** All 307 characters exact in 11 min 13 s. A separate 54-key sentence on a synthetic keyboard was also exact, in 52 s.
+- **Caveats:** Needed five minutes of the same typist and keyboard with every key logged. The sound-only draft was about 96% right; English context fixed the rest.
+- **Links & follow-ups:** [SKAID dataset](https://zenodo.org/records/17282184) · [Submission (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
+
+<a id="keyboard-wizard-250"></a>
+## Keyboard Wizard: 96.4% of a fresh 250-character passage
+
+- **Author:** William Martin (ScienceIsNeato) (Dec 18)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [No](../README.md#model-loop). The open-source app guesses the keys locally; ChatGPT then cleaned up the text.
+- **Original link:** [https://scienceisneato.substack.com/p/the-sound-of-you-typing-is-enough](https://scienceisneato.substack.com/p/the-sound-of-you-typing-is-enough)
+- **Given:** Audio of a new passage, after three labelled recordings of another paragraph on the same keyboard.
+- **Hidden:** The typed text.
+- **Reported result:** The software alone reached 58.4% character similarity; with ChatGPT interpreting its output, 96.4% (9 edits away instead of 104).
+- **Caveats:** Without labelled samples the first try was completely wrong. The author had used one of the phrases in earlier chats, and ChatGPT knew the state the author lives in.
+- **Links & follow-ups:** [Keyboard Wizard](https://github.com/ScienceIsNeato/keyboard-wizard)
+
+<a id="prdeepakbabu-9s-audio"></a>
+## 12 words from 9 seconds of keyboard sound, recording shared
+
+- **Author:** Deepak Babu Piskala (@prdeepakbabu) (Dec 19)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Astra wrote its own analysis code for the clip.
+- **Original link:** [https://x.com/prdeepakbabu/status/2134190986595328480](https://x.com/prdeepakbabu/status/2134190986595328480)
+- **Given:** A 9-second recording of a mechanical keyboard.
+- **Hidden:** The typed sentence.
+- **Reported result:** Reportedly all 12 words, punctuation included.
+- **Caveats:** Two of the words reportedly leaked in from an earlier chat. The linked post shares the recording and asks others to retry it with memory off and no hints; the score comes from AGI Hunt's summary.
+- **Links & follow-ups:** [AGI Hunt summary](https://agihunt.info/en/e/1a28d4e9f1acbd165f9762b766e)
+
+<a id="better-stack-typing"></a>
+## Keyboard out of view, across the room and on a bare desk
+
+- **Author:** Better Stack (Dec 18)
+- **Models:** GPT-6.3 Astra, Claude Fable 5.2
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://www.youtube.com/watch?v=1-khcO1reIM](https://www.youtube.com/watch?v=1-khcO1reIM)
+- **Given:** Video of hands typing with the keys out of frame, from close up, from across the room and on a desk with no keyboard.
+- **Hidden:** The typed sentences.
+- **Reported result:** Both models got the first sentence, though Claude missed its last four digits, and both got the across-the-room clip. With the sound removed, Astra no longer got the first test.
+- **Caveats:** Across all of the video's tests the host tallied 11 of 13 for Astra and 6 for Claude. Details come from a written summary of the video.
+- **Links & follow-ups:** [Write-up (Stork.AI)](https://www.stork.ai/blog/gpt-63-astra-reconstructed-hidden-handwriting-and-typing)

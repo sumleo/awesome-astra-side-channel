@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Pulse and state of mind  
-> **Summary:** A pulse read from skin colour had nothing to check it against; lie-detector overlays on interviews have no ground truth.
+> **Summary:** One pulse reading came within 5 bpm of a smartwatch and another had nothing to check it against; lie-detector overlays on interviews have no ground truth.
 
 ## Index
 
@@ -14,6 +14,7 @@
 | ["Lie detector" on Elizabeth Holmes footage](#sobradob-holmes-lie) | Boaz Sobrado (@sobradob) | Dec 16 | [Original](https://x.com/sobradob/status/2133279679331373204) |
 | [Micro-expression scan of a Justin Sun interview](#leafyeah-justin-sun) | Leaf Yeah (Bilibili: PyTorchChina) | Dec 14 | [Original](https://www.bilibili.com/video/BV1D3CXzoEd8/) |
 | [Micro-expression timeline from a 32 s face video](#getllms-micro-expressions) | GetLLMs | Dec 2026 | [Original](https://m.163.com/tech/article/LECA9COH00098IEO.html) |
+| [Pulse from a talking video: 73 against a watch's 78](#telegraph-pulse-watch) | The Telegraph Online (India) | Dec 2026 | [Original](https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186) |
 
 <a id="creatormagic-heart-rate"></a>
 ## Pulse from 4K video of his face
@@ -78,3 +79,15 @@
 - **Hidden:** When the person smiled, opened their mouth, closed their eyes or moved their brows.
 - **Reported result:** The model analysed 160 sampled frames and MediaPipe tracked landmarks over 800 frames, giving live curves for smiling, mouth opening, eye closing and brow movement.
 - **Caveats:** It records when someone smiled, not why; no validation. Reported by NetEase; the original GetLLMs post was not found.
+
+<a id="telegraph-pulse-watch"></a>
+## Pulse from a talking video: 73 against a watch's 78
+
+- **Author:** The Telegraph Online (India) (Dec 2026)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186](https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186)
+- **Given:** A video of the reporter speaking.
+- **Hidden:** Heart rate, read from a smartwatch at the time.
+- **Reported result:** Astra said 73 beats per minute; the smartwatch read 78.
+- **Caveats:** One reading. The paper says it is not for medical use. Read through a syndicated copy on Dailyhunt.

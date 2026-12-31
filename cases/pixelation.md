@@ -22,6 +22,7 @@
 | [Pixelated WeChat chat: missed 7 of 30 lines](#ajiang-wechat-30-lines) | 程序员阿江-Relakkes | Dec 16 | [Original](https://www.bilibili.com/video/BV1juUGzvEvh/) |
 | [Four redaction styles; the solid black box held](#yupi-four-redactions) | 程序员鱼皮 (codefather.cn) | Dec 17 | [Original](https://ai.codefather.cn/resource/learn/2133537704267296770) |
 | [Mosaicked chat screenshot: 3 failures, then 22 minutes](#yicai-chat-mosaic) | Yicai (第一财经) reporter | Dec 18 | [Original](https://news.qq.com/rain/a/20261218A092RR00) |
+| [Eight digits under 10-pixel blocks](#maxintel-pixel-pin) | Ned Walsch (Max Intel) | Dec 17 | [Original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) |
 
 <a id="coolfan-v2ex-mosaic"></a>
 ## 4-digit mosaic reversed in 3 minutes
@@ -95,3 +96,16 @@
 - **Hidden:** The chat messages.
 - **Reported result:** Round 1 failed three times; it could only estimate the characters per bubble. Round 2 took about 22 minutes and essentially restored several messages. Back on round 1 in the same conversation, it then guessed four messages that largely matched, missing only the model name.
 - **Caveats:** Success leaned on context from the readable text. The later round-1 guess came after round 2 in the same conversation.
+
+<a id="maxintel-pixel-pin"></a>
+## Eight digits under 10-pixel blocks
+
+- **Author:** Ned Walsch (Max Intel) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [No](../README.md#model-loop). The page also offers a browser redaction checker that works without Astra.
+- **Original link:** [https://maxintel.org/astra-viral-osint-demos-tested-2026.html](https://maxintel.org/astra-viral-osint-demos-tested-2026.html)
+- **Given:** A card PIN image pixelated in 10-pixel blocks.
+- **Hidden:** The number 4815 1623.
+- **Reported result:** Exact in 1 min 49 s, by rendering candidate numbers in the same font, pixelating them and keeping the closest.
+- **Caveats:** A home-made image with a known font. The site's own free tool solved it in 3 s.
+- **Links & follow-ups:** [Submission (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
