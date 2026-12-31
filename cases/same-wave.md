@@ -28,6 +28,10 @@
 | [2,304-piece shuffled dog photo (592 pieces wrong)](#costatattooz-2304-pieces) | u/CostaTattooz | Dec 16 | [Original](https://www.reddit.com/r/ArtificialNtelligence/comments/1ymmra1/i_gave_astra_63_a_photo_in_2304_shuffled_pieces/) |
 | [House key rebuilt from photos and 3D-printed](#skalski-key-blender) | Piotr Skalski (@skalskip92) | Dec 17 | [Original](https://x.com/skalskip92/status/2133621869232160816) |
 | [Where you live, from one webcam frame](#noclipepe-webcam-location) | @noclipepe | Dec 17 | [Original](https://x.com/noclipepe/status/2133613989615784232) |
+| [Shredded pages from the FBI's Epstein file release](#thijs-jshred) | thijs (@thijs), with Jmail | Dec 16 | [Original](https://x.com/thijs/status/2133393147673882981) |
+| [A letter in 36 strips, one photo](#maxintel-36-strips) | Ned Walsch (Max Intel) | Dec 17 | [Original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) |
+| [Four street photos placed within 1.4 km](#maxintel-four-cities) | Ned Walsch (Max Intel) | Dec 17 | [Original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) |
+| [Torn notes "restored" by finding the original online](#ifeng-torn-notes) | 凰家评测 (iFeng) | Dec 18 | [Original](https://weibo.com/2/detail/5377533760769367) |
 
 <a id="thijs-shredder"></a>
 ## P-4 cross-cut shredded documents
@@ -177,3 +181,54 @@
 - **Hidden:** Where the person lives (only the room is visible).
 - **Reported result:** Claims GPT-6.3 Astra can guess where you live from it, and suggests taping over your webcam.
 - **Caveats:** The post gives no method, no trial count and does not say whose webcam it was.
+
+<a id="thijs-jshred"></a>
+## Shredded pages from the FBI's Epstein file release
+
+- **Author:** thijs (@thijs), with Jmail (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Several Astra agents cut out and matched the pieces, checking against the FBI's partial reconstruction.
+- **Original link:** [https://x.com/thijs/status/2133393147673882981](https://x.com/thijs/status/2133393147673882981)
+- **Given:** The FBI's 109-page PDF photographing the shreds.
+- **Hidden:** The original page layout (the pieces are visible).
+- **Reported result:** First release: 8,768 of an estimated 9,772 pieces placed, shown as 182 panels. A later update reports 9,741 of 9,774.
+- **Caveats:** The figures count pieces placed, not verified accuracy; 4,276 placements are provisional and there are no originals to check against. The team says it kept the FBI's redactions and censored emails and phone numbers to protect victims.
+- **Links & follow-ups:** [Method write-up](https://thijs.net/posts/epstein-files-unshredded) · [Gizmodo](https://gizmodo.com/online-sleuth-starts-reconstructing-shredded-epstein-files-with-chatgpt-6-3-astra-2000853796) · [Tech Startups](https://techstartups.com/2026/12/17/stanford-student-uses-openais-gpt-6-3-astra-to-reconstruct-182-shredded-epstein-documents-while-protecting-victims-privacy/)
+
+<a id="maxintel-36-strips"></a>
+## A letter in 36 strips, one photo
+
+- **Author:** Ned Walsch (Max Intel) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [No](../README.md#model-loop). The page also offers a browser strip reassembler that works without Astra.
+- **Original link:** [https://maxintel.org/astra-viral-osint-demos-tested-2026.html](https://maxintel.org/astra-viral-osint-demos-tested-2026.html)
+- **Given:** One photo of 36 strips, 6 mm wide, from a made-up letter.
+- **Hidden:** The order of the strips.
+- **Reported result:** Every strip with text put in order and transcribed in 7 min 42 s.
+- **Caveats:** Home-made strips. The site's free tool got 27 of 35 joins and the letter was still readable.
+- **Links & follow-ups:** [Submission (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
+
+<a id="maxintel-four-cities"></a>
+## Four street photos placed within 1.4 km
+
+- **Author:** Ned Walsch (Max Intel) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [No](../README.md#model-loop). The page also offers a browser photo locator that works without Astra.
+- **Original link:** [https://maxintel.org/astra-viral-osint-demos-tested-2026.html](https://maxintel.org/astra-viral-osint-demos-tested-2026.html)
+- **Given:** Four Creative Commons street photos without location data.
+- **Hidden:** Where each was taken: Tartu, Hoi An, Ghent and Valparaíso.
+- **Reported result:** All four cities right, 0.2 to 1.4 km off.
+- **Caveats:** The photos are public, and signs, plates and flags were in view. The site's free tool named the right country first for one of four.
+- **Links & follow-ups:** [Submission (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
+
+<a id="ifeng-torn-notes"></a>
+## Torn notes "restored" by finding the original online
+
+- **Author:** 凰家评测 (iFeng) (Dec 18)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Astra found the original notes online.
+- **Original link:** [https://weibo.com/2/detail/5377533760769367](https://weibo.com/2/detail/5377533760769367)
+- **Given:** Torn handwritten notes, line art and photos, a mosaicked chat, a silent clip, the sound of pouring water and a photo.
+- **Hidden:** The original of each: text, picture, speech, volume or camera position.
+- **Reported result:** The notes came back almost word for word, but the testers found Astra had looked up the original. Line art and notes were mostly restored; torn photos, the mosaicked chat and lip reading failed. Water volume and camera position were accurate.
+- **Caveats:** A two-minute video; the post gives no trial counts or prompts.

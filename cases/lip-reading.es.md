@@ -27,6 +27,11 @@ El modelo por sí solo acertó entre cerca del 8 % y aproximadamente la mitad. S
 | [Xi Jinping y Wang Yi al salir del plenario del G20](#realsert-xi-wang-yi) | Intercambio sin sonido en una cumbre | Frases marcadas como diálogo simulado, con un ajuste del 10–30 % |
 | [«100 % de precisión» en su propio vídeo silenciado](#alliekmiller-own-footage) | Vídeo propio silenciado | Afirma un 100 %. No compartió el vídeo ni el texto |
 | [Un vídeo a petición con esfuerzo medio, alto y máximo](#break-the-build-effort) | Vídeo a petición, tres niveles de esfuerzo | Solo el esfuerzo máximo dio un resultado |
+| [18 vídeos mudos: 66 % de error por palabra solo, 15 % con Auto-AVSR](#lipreadpro-18-clips) | 18 vídeos mudos, 564 palabras | Error por palabra: 66 % solo, 15 % con un modelo de labios |
+| [MotionLeak: 20 mensajes sin sonido, ninguno recuperado](#motionleak-lip-miss) | 20 mensajes, labios sin sonido | 0/20 en los tres modelos |
+| [Dos compañeros charlando sin sonido: casi perfecto con dos modelos de labios](#better-stack-lip) | Charla propia sin sonido | Casi literal con herramientas. Mucho peor sin ellas |
+| [Discurso semanal de 2016 sin sonido: texto inventado](#maxintel-weekly-address-lip) | Discurso mudo de 25 s | Dos palabras correctas. El resto, inventado |
+| [Tres pruebas caseras: labios sí, pulgares a medias, mentiras no](#informative-media-lip) | Vídeo propio mudo + pulgares | Labios, pleno. Tecleo, mitad. Mentiras, cero |
 
 <a id="volkov-podcast-lip"></a>
 ## Prueba a ciegas con 52 s de un pódcast propio
@@ -231,3 +236,63 @@ El modelo por sí solo acertó entre cerca del 8 % y aproximadamente la mitad. S
 - **Qué se ocultó** · Lo que se dice en el vídeo.
 - **Resultado** · Con esfuerzo medio «no funcionó realmente», con alto fue mejor y con el máximo «por fin dio resultados». En conjunto no le impresionó.
 - **Limitaciones** · No se comprobó la precisión. El vídeo procedía de otra cuenta y las personas que aparecen en él no participaron en la prueba.
+
+<a id="lipreadpro-18-clips"></a>
+## 18 vídeos mudos: 66 % de error por palabra solo, 15 % con Auto-AVSR
+
+[Publicación original](https://lipreadpro.com/blog/how-to-read-lips-with-gpt-6-3-astra) · Lip Reader Pro · 19 dic · [Auto-AVSR ONNX](https://huggingface.co/eschmechel/auto-avsr-lrs3-vsr-int8-onnx)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · No. Auto-AVSR, el modelo público con el que se comparó, lee los labios sin Astra.
+- **Qué recibió** · 18 vídeos públicos en inglés de 9-15 s sin audio (564 palabras), cada uno en una sesión nueva.
+- **Qué se ocultó** · Las palabras pronunciadas.
+- **Resultado** · Astra por sí solo tuvo una tasa de error por palabra del 66,49 % y omitió 308 de las 564 palabras. El modelo especializado Auto-AVSR tuvo un 20,74 %, y con Astra revisando su borrador bajó al 15,25 %.
+- **Limitaciones** · Lo publica una empresa que vende un servicio de lectura de labios, al que atribuye un 6-9 %. Las tres transcripciones exactas de Astra eran de actores, algunas con frases que reconoció.
+
+<a id="motionleak-lip-miss"></a>
+## MotionLeak: 20 mensajes sin sonido, ninguno recuperado
+
+[Publicación original](https://arxiv.org/abs/2612.35017) · Wu and Cong (MotionLeak) · 21 dic
+
+- **Modelos** · GPT-6.3 Astra, Qwen3-Omni, Ming-Lite-Omni-1.5
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeo mudo de personas hablando, en primer plano de la parte inferior de la cara (20 cm) y a 2-3 m.
+- **Qué se ocultó** · Los mensajes hablados, en chino, inglés o ambos.
+- **Resultado** · Ningún modelo recuperó un mensaje completo. Astra tuvo una similitud media del 2,74 % de cerca y del 1,58 % de lejos. Qwen y Ming, cero.
+- **Limitaciones** · Astra solo disponía de su herramienta de vídeo, sin un modelo externo de lectura de labios. La escritura a mano de las mismas personas se leyó mucho mejor.
+
+<a id="better-stack-lip"></a>
+## Dos compañeros charlando sin sonido: casi perfecto con dos modelos de labios
+
+[Publicación original](https://www.youtube.com/watch?v=1-khcO1reIM) · Better Stack · 18 dic · [Resumen de Stork.AI](https://www.stork.ai/blog/gpt-63-astra-reconstructed-hidden-handwriting-and-typing) · [Auto-AVSR](https://github.com/mpc001/auto_avsr) · [AV-HuBERT](https://github.com/facebookresearch/av_hubert)
+
+- **Modelos** · GPT-6.3 Astra, Claude Fable 5.2
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí, con código o herramientas. Astra descargó y ejecutó Auto-AVSR y AV-HuBERT.
+- **Qué recibió** · Un vídeo mudo de una conversación entre miembros del equipo.
+- **Qué se ocultó** · La conversación.
+- **Resultado** · La transcripción de Astra fue casi literal. Cuando se le pidió usar solo su propia comprensión del vídeo, empeoró mucho. Claude inventó primero una charla sobre libros y después recuperó lo dicho con el mismo modelo de lectura de labios.
+- **Limitaciones** · Una sola conversación. El resumen no da un recuento de palabras.
+
+<a id="maxintel-weekly-address-lip"></a>
+## Discurso semanal de 2016 sin sonido: texto inventado
+
+[Publicación original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) · Ned Walsch (Max Intel) · 17 dic · [Vídeo original](https://commons.wikimedia.org/wiki/File:2016-03-12_President_Obama%27s_Weekly_Address.webm) · [Propuesta (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · 25 segundos de un discurso presidencial de dominio público, sin sonido.
+- **Qué se ocultó** · El discurso, sobre un programa de investigación médica.
+- **Resultado** · Falló. Acertó «last year», se puntuó con un 15 % y rellenó el resto con frases sobre el seguro de desempleo.
+- **Limitaciones** · Un solo vídeo, sin modelo externo de lectura de labios.
+
+<a id="informative-media-lip"></a>
+## Tres pruebas caseras: labios sí, pulgares a medias, mentiras no
+
+[Publicación original](https://www.youtube.com/watch?v=AF3yj4qmueM) · Informative Media · 22 dic
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Un vídeo mudo del creador hablando, otro de pulgares tecleando con el teclado oculto y otro de un familiar respondiendo preguntas.
+- **Qué se ocultó** · Lo dicho, el texto tecleado y qué respuestas eran mentira.
+- **Resultado** · Según la puntuación del creador: pleno en lectura de labios, la mitad en tecleo y cero en detección de mentiras.
+- **Limitaciones** · Las puntuaciones proceden de la descripción del vídeo, que no da recuentos ni indica si se usaron herramientas externas.

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-31",
   "about": "Where each case's original video lives. Written by scripts/fetch_media.py; nothing here is a copy of the video.",
   "videos": {
     "saad-pen-ablation": {
@@ -261,6 +261,10 @@
       "height": 9,
       "seconds": 15
     },
+    "liushu-glasses-passcode": {
+      "platform": "bilibili",
+      "id": "BV1uJmmzQEJk"
+    },
     "xiaoyu-ad-vs-gray": {
       "platform": "bilibili",
       "id": "BV1NTUuzgEcF",
@@ -401,6 +405,34 @@
       "width": 1920,
       "height": 1080,
       "seconds": 82
+    },
+    "better-stack-handwriting": {
+      "platform": "youtube",
+      "id": "1-khcO1reIM",
+      "poster": "https://i.ytimg.com/vi/1-khcO1reIM/maxresdefault.jpg",
+      "width": 16,
+      "height": 9
+    },
+    "ericmono-pen-sound": {
+      "platform": "youtube",
+      "id": "JdN9Ti3ZZWA",
+      "poster": "https://i.ytimg.com/vi/JdN9Ti3ZZWA/maxresdefault.jpg",
+      "width": 16,
+      "height": 9
+    },
+    "better-stack-typing": {
+      "platform": "youtube",
+      "id": "1-khcO1reIM",
+      "poster": "https://i.ytimg.com/vi/1-khcO1reIM/maxresdefault.jpg",
+      "width": 16,
+      "height": 9
+    },
+    "better-stack-lip": {
+      "platform": "youtube",
+      "id": "1-khcO1reIM",
+      "poster": "https://i.ytimg.com/vi/1-khcO1reIM/maxresdefault.jpg",
+      "width": 16,
+      "height": 9
     }
   }
 }

@@ -69,6 +69,11 @@
 | [Making Sense of Audio Vibration for Liquid Height Estimation in Robotic Pouring](https://arxiv.org/abs/1903.00650) | Liang et al. (arXiv 2019) | Un robot usa el sonido para controlar el nivel de líquido al verterlo, un ejemplo de percepción intencionada |
 | [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | OpenAI (Launch post 2026) | Anuncio del lanzamiento del modelo por OpenAI |
 | [Watch and Crack: Password Inference from Smart-Glasses Video](https://arxiv.org/abs/2609.06539) | Orenbach and Wool (ACM CCS 2026) | Inferencia de contraseñas a partir de vídeos de gafas inteligentes que muestran el tecleo en un móvil |
+| [Off the Record: Demystifying Multimodal Side-Channel Inference by Frontier Models](https://arxiv.org/abs/2612.29847) | Liu et al. (arXiv 2026) | Estudio de 90 casos publicados recogidos en esta lista |
+| [MotionLeak: Assessing Motion-Based Privacy Leakage in the Age of Multimodal Large Language Models](https://arxiv.org/abs/2612.35017) | Wu and Cong (arXiv 2026) | Los mismos 20 mensajes escritos a mano, tecleados y hablados, leídos por tres modelos |
+| [PEN-EVAL: A Pen-Trajectory Reasoning Benchmark for Multimodal Agents](https://arxiv.org/abs/2612.44715) | Chen et al. (arXiv 2026) | 100 palabras leídas por el movimiento del bolígrafo, con cinco modelos comparados |
+| [Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work](https://arxiv.org/abs/2612.39025) | Xia et al. (arXiv 2026) | BenchImpossible: 60 tareas de canal lateral, desde contadores eléctricos hasta bolsas de aperitivos. GPT-6.3 Astra resolvió 51 al menos una vez en tres intentos |
+| [The Unwritten Benchmark: A New Challenge for Multimodal Machine Learning in Abstract Perceptual Reasoning](https://riri-y.github.io/unwritten-benchmark/) | Yadav, Yilmaz and Yang (CVPR Findings 2026) | Palabras a partir del sonido y el movimiento, sin tinta. Las personas alcanzaron un 81 % de letras correctas con vídeo mudo y los modelos anteriores, cerca del 10 % |
 
 ## Listas relacionadas
 

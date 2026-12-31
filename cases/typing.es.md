@@ -26,6 +26,11 @@ Depende del sonido de las teclas y de patrones del idioma. La precisión cae con
 | [Tecleo en el aire sobre un «móvil invisible» (53 pulsaciones)](#thunderbeanage-invisible-phone) | Vídeo de los pulgares en el aire | Texto exacto en 11 min (un vídeo) |
 | [Tecleo sobre una superficie sin teclado](#localghost-air-typing) | Dedos sin teclado | Se afirma que recuperó el texto sin teclado |
 | [Tecleo en directo en el Bloc de notas, con la pantalla borrada a mitad](#ttolsam-chzzk-notepad) | Sonido de las teclas y primera parte visible | 78,0 % con la primera opción en su propia comprobación. El texto oculto casi coincidió |
+| [MotionLeak: 20 mensajes tecleados, a 40 cm y desde el otro lado de la sala](#motionleak-typing) | 20 mensajes, manos + sonido de teclas | 10/20 exactos a 2-3 m. 2/20 solo con sonido |
+| [307 caracteres a partir del sonido de un portátil real](#maxintel-laptop-307) | 5 min etiquetados + 48 s sin etiquetar | 307/307 caracteres con audio de práctica etiquetado |
+| [Keyboard Wizard: 96,4 % de un pasaje nuevo de 250 caracteres](#keyboard-wizard-250) | Audio + 3 muestras etiquetadas | 58,4 % solo el programa. 96,4 % con ChatGPT |
+| [12 palabras a partir de 9 segundos de teclado, con la grabación publicada](#prdeepakbabu-9s-audio) | 9 s de audio de teclado (público) | 12/12 palabras, según se informa |
+| [Teclado fuera de plano, desde lejos y sobre una mesa vacía](#better-stack-typing) | Manos tecleando, teclas ocultas | Astra exacto. Claude omitió las 4 últimas cifras |
 
 <a id="thereal4982-typing"></a>
 ## Vídeo de las manos al teclear con el teclado fuera de plano
@@ -218,3 +223,63 @@ Depende del sonido de las teclas y de patrones del idioma. La precisión cae con
 - **Qué se ocultó** · El texto tecleado después de borrar la pantalla.
 - **Resultado** · Entrenó un clasificador con 223 pulsaciones de la parte visible. En su validación cruzada de 5 particiones, con el instante de cada pulsación conocido, acertó el 78,0 % con la primera opción, el 88,8 % entre las tres primeras y el 91,5 % entre las cinco primeras. El texto recuperado era casi idéntico al tecleado.
 - **Limitaciones** · Las cifras de precisión son la comprobación del propio modelo sobre la parte visible. Advirtió de que la parte oculta podía dar un resultado peor. Información de Ajunews. No se encontró la grabación del directo.
+
+<a id="motionleak-typing"></a>
+## MotionLeak: 20 mensajes tecleados, a 40 cm y desde el otro lado de la sala
+
+[Publicación original](https://arxiv.org/abs/2612.35017) · Wu and Cong (MotionLeak) · 21 dic
+
+- **Modelos** · GPT-6.3 Astra, Qwen3-Omni, Ming-Lite-Omni-1.5
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeo frontal de las manos con el sonido de las teclas, a unos 40 cm y a 2-3 m, y también solo el sonido.
+- **Qué se ocultó** · La pantalla. Los mensajes están en chino, inglés o ambos.
+- **Resultado** · Astra transcribió con exactitud 13 de 20 a 40 cm y 10 de 20 a 2-3 m. Solo con el sonido acertó 2 de 20, ambas citas famosas. Qwen y Ming no recuperaron ningún mensaje.
+- **Limitaciones** · Cinco personas y 20 mensajes. Las instrucciones con vídeo y solo con sonido eran distintas, así que la diferencia no es una comparación limpia.
+
+<a id="maxintel-laptop-307"></a>
+## 307 caracteres a partir del sonido de un portátil real
+
+[Publicación original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) · Ned Walsch (Max Intel) · 17 dic · [Conjunto de datos SKAID](https://zenodo.org/records/17282184) · [Propuesta (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · No. La página ofrece además un decodificador de teclas para el navegador que funciona sin Astra.
+- **Qué recibió** · Una grabación pública de móvil de una persona tecleando: 5 minutos con registro de cada tecla y 48 segundos sin él.
+- **Qué se ocultó** · El texto libre tecleado en esos 48 segundos.
+- **Resultado** · Los 307 caracteres exactos en 11 min 13 s. Otra frase de 54 teclas en un teclado sintético también fue exacta, en 52 s.
+- **Limitaciones** · Necesitó cinco minutos de la misma persona y teclado con cada tecla registrada. El borrador basado solo en el sonido acertó cerca del 96 %; el contexto en inglés corrigió el resto.
+
+<a id="keyboard-wizard-250"></a>
+## Keyboard Wizard: 96,4 % de un pasaje nuevo de 250 caracteres
+
+[Publicación original](https://scienceisneato.substack.com/p/the-sound-of-you-typing-is-enough) · William Martin (ScienceIsNeato) · 18 dic · [Keyboard Wizard](https://github.com/ScienceIsNeato/keyboard-wizard)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · No. La aplicación de código abierto deduce las teclas en local y después ChatGPT corrigió el texto.
+- **Qué recibió** · Audio de un pasaje nuevo, tras tres grabaciones etiquetadas de otro párrafo en el mismo teclado.
+- **Qué se ocultó** · El texto tecleado.
+- **Resultado** · El programa solo alcanzó un 58,4 % de similitud; con ChatGPT interpretando su salida, un 96,4 % (a 9 correcciones en lugar de 104).
+- **Limitaciones** · Sin muestras etiquetadas, el primer intento fue un fallo total. Una de las expresiones ya había aparecido en chats anteriores y ChatGPT sabía en qué estado vive el autor.
+
+<a id="prdeepakbabu-9s-audio"></a>
+## 12 palabras a partir de 9 segundos de teclado, con la grabación publicada
+
+[Publicación original](https://x.com/prdeepakbabu/status/2134190986595328480) · Deepak Babu Piskala (@prdeepakbabu) · 19 dic · [Resumen de AGI Hunt](https://agihunt.info/en/e/1a28d4e9f1acbd165f9762b766e)
+
+- **Modelos** · GPT-6.3 Astra
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí, con código o herramientas. Astra escribió su propio código de análisis para la grabación.
+- **Qué recibió** · Una grabación de 9 segundos de un teclado mecánico.
+- **Qué se ocultó** · La frase tecleada.
+- **Resultado** · Según se informa, las 12 palabras, puntuación incluida.
+- **Limitaciones** · Al parecer, dos de las palabras procedían de un chat anterior. La publicación enlazada comparte la grabación y pide repetir la prueba sin memoria ni pistas. El resultado procede del resumen de AGI Hunt.
+
+<a id="better-stack-typing"></a>
+## Teclado fuera de plano, desde lejos y sobre una mesa vacía
+
+[Publicación original](https://www.youtube.com/watch?v=1-khcO1reIM) · Better Stack · 18 dic · [Resumen de Stork.AI](https://www.stork.ai/blog/gpt-63-astra-reconstructed-hidden-handwriting-and-typing)
+
+- **Modelos** · GPT-6.3 Astra, Claude Fable 5.2
+- [¿Interviene el modelo?](../README.es.md#model-loop) · Sí
+- **Qué recibió** · Vídeo de manos tecleando con las teclas fuera de plano, de cerca, desde el otro lado de la sala y sobre una mesa sin teclado.
+- **Qué se ocultó** · Las frases tecleadas.
+- **Resultado** · Ambos modelos acertaron la primera frase, aunque Claude omitió las cuatro cifras finales, y ambos acertaron el vídeo grabado desde lejos. Sin sonido, Astra dejó de acertar la primera prueba.
+- **Limitaciones** · En el total de pruebas del vídeo, el presentador contó 11 de 13 para Astra y 6 para Claude. Los detalles proceden de un resumen escrito del vídeo.

@@ -3,7 +3,7 @@
 [← README](../README.md) · [中文](../README.zh-CN.md) · [JSON](../data/cases.json) · [All References](references.md)
 
 > **What is hidden:** Pen tip and paper  
-> **Summary:** Works on slow, large, or familiar phrases with sound; misses on noisy audio, cursive, or messy writing. One retest worked only at high reasoning effort.
+> **Summary:** Works on slow, large, or familiar phrases; misses on noisy audio, cursive, or messy writing. In two controlled tests Astra read 93 of 100 words and 15 of 20 messages from silent video; from sound alone, one test got 11 of 20 words and another almost nothing.
 
 <!-- watch:start (written by scripts/build_showcase.py) -->
 
@@ -47,6 +47,14 @@
 | [Out-of-frame handwriting via 186-frame tracking code](#floydbishop-186-frames) | Floyd Bishop (@floydbishop) | Dec 16 | [Original](https://www.youtube.com/watch?v=TuoWDKsftJk) |
 | [Dex-Writing: pen motion to MuJoCo hand replay](#studeas-dex-writing) | Studeas (GitHub) | Dec 13 | [Original](https://github.com/Studeas/Dex-Writing) |
 | [The Verge retest: handwriting only at high effort](#verge-hart-handwriting) | Robert Hart (The Verge) | Dec 17 | [Original](https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine) |
+| [20 random words from pen sound alone: 11 right](#strangemodels-pen-sound) | Strange Models (@strangemodels) | Dec 21 | [Original](https://strangemodels.com/handwriting/) |
+| [PEN-EVAL: 100 words from the pen barrel, five models](#pen-eval-100-words) | Chen, Lu, Zhu and Zhang (PEN-EVAL) | Dec 28 | [Original](https://arxiv.org/abs/2612.44715) |
+| [MotionLeak: 20 messages by five writers, page hidden](#motionleak-handwriting) | Wu and Cong (MotionLeak) | Dec 21 | [Original](https://arxiv.org/abs/2612.35017) |
+| [12 blind hidden-tip clips: Astra 12, open-source tool 6](#penreader-blind-12) | Ned Walsch (Max Intel) | Dec 15 | [Original](https://github.com/nedwalsch/penreader) |
+| [Four colleagues, page out of frame: Astra vs. Claude Fable 5.2](#better-stack-handwriting) | Better Stack | Dec 18 | [Original](https://www.youtube.com/watch?v=1-khcO1reIM) |
+| [The Telegraph (India): right on the third attempt](#telegraph-third-try) | The Telegraph Online (India) | Dec 2026 | [Original](https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186) |
+| ["Avengers 5" with a hand over the pen tip](#zhuangshilihe-avengers) | 庄时利和 (Weibo) | Dec 16 | [Original](https://www.sina.cn/weibo/detail/5376722555896741.html) |
+| [An English sentence from pen sound, handedness wrong](#ericmono-pen-sound) | Eric Mono | Dec 19 | [Original](https://www.youtube.com/watch?v=JdN9Ti3ZZWA) |
 
 <a id="saad-pen-ablation"></a>
 ## Handwriting from hand motion and pen sound
@@ -428,3 +436,102 @@
 - **Reported result:** Reproduced his short sentences word for word on multiple occasions at high reasoning effort or above. At medium effort the same video did not come close.
 - **Caveats:** Short sentences; no trial counts published.
 - **Links & follow-ups:** [Unite.AI summary](https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/) · [AI Weekly](https://aiweekly.co/alerts/openais-gpt-63-astra-viral-surveillance-clips-mostly-hype)
+
+<a id="strangemodels-pen-sound"></a>
+## 20 random words from pen sound alone: 11 right
+
+- **Author:** Strange Models (@strangemodels) (Dec 21)
+- **Models:** GPT-6.3 Astra, Claude Fable 5.2
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Astra and Fable wrote a letter-sound matcher with a dictionary.
+- **Original link:** [https://strangemodels.com/handwriting/](https://strangemodels.com/handwriting/)
+- **Given:** Phone audio of pen on paper, plus 123 labelled samples of the writer's lowercase letters.
+- **Hidden:** The written words; no video.
+- **Reported result:** 11 of 20 randomly generated words right on the first guess, plus two full sentences by the same writer. A sentence from a second writer it had never heard, "Everything was null and void," came back word for word.
+- **Caveats:** Early rounds without letter samples scored 0 of 3. A rerun reached 13 of 20, but the answers were known by then, so the author keeps 11. One sentence from one new writer leaves room for luck.
+- **Links & follow-ups:** [GIGAZINE](https://gigazine.net/gsc_news/en/20261224-ai-decodes-handwriting-from-sound) · [Tom's Hardware](https://www.tomshardware.com/tech-industry/artificial-intelligence/chatgpt-astra-decodes-handwriting-from-audio-recording-of-a-person-writing-model-builds-its-own-audio-decoder-and-nails-an-unfamiliar-writers-sentence)
+
+<a id="pen-eval-100-words"></a>
+## PEN-EVAL: 100 words from the pen barrel, five models
+
+- **Author:** Chen, Lu, Zhu and Zhang (PEN-EVAL) (Dec 28)
+- **Models:** GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Carbon, Grok 4.7
+- **Model in the loop:** [Yes, with code or tools](../README.md#model-loop). Each model ran as an agent and could write its own tracking code.
+- **Original link:** [https://arxiv.org/abs/2612.44715](https://arxiv.org/abs/2612.44715)
+- **Given:** 100 clips of single English words (2-15 letters) showing only the upper pen and part of the hand, with and without sound.
+- **Hidden:** Pen tip and the written word.
+- **Reported result:** Astra got spelling and capitals right for 84 of 100 words with sound and 93 of 100 without. The other four models did not recover a single word.
+- **Caveats:** One writer, one pen, single words. Each model ran once per condition, with all 100 clips in one session.
+
+<a id="motionleak-handwriting"></a>
+## MotionLeak: 20 messages by five writers, page hidden
+
+- **Author:** Wu and Cong (MotionLeak) (Dec 21)
+- **Models:** GPT-6.3 Astra, Qwen3-Omni, Ming-Lite-Omni-1.5
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://arxiv.org/abs/2612.35017](https://arxiv.org/abs/2612.35017)
+- **Given:** Side-view clips of the hand and pen barrel, near and far, with and without sound; plus the writing sound by itself.
+- **Hidden:** Page, ink and pen tip; the messages are in Chinese, English or both.
+- **Reported result:** Astra transcribed 16 of 20 exactly up close with sound, 15 of 20 muted and 11 of 20 from 2-3 m. From the sound alone it recovered almost nothing (9% similarity at best). Qwen and Ming recovered no message in these views.
+- **Caveats:** Five people and 20 messages, some of them well-known quotations. Astra ran at maximum effort with its video tool.
+
+<a id="penreader-blind-12"></a>
+## 12 blind hidden-tip clips: Astra 12, open-source tool 6
+
+- **Author:** Ned Walsch (Max Intel) (Dec 15)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [No](../README.md#model-loop). PenReader, the open-source tool it was compared with, runs in the browser without Astra.
+- **Original link:** [https://github.com/nedwalsch/penreader](https://github.com/nedwalsch/penreader)
+- **Given:** 12 shuffled clips of single printed words with everything below a fixed line blacked out; sound kept.
+- **Hidden:** Pen tip and paper.
+- **Reported result:** Astra's best guess was right on all 12. PenReader read 6 of the same clips.
+- **Caveats:** One writer, and Astra could compare letters across the four clips in each chat. By its own account it set pen lifts, rotation and slant by hand.
+- **Links & follow-ups:** [Browser tool](https://maxintel.org/penreader/) · [Submission (#7)](https://github.com/sumleo/awesome-astra-side-channel/issues/7)
+
+<a id="better-stack-handwriting"></a>
+## Four colleagues, page out of frame: Astra vs. Claude Fable 5.2
+
+- **Author:** Better Stack (Dec 18)
+- **Models:** GPT-6.3 Astra, Claude Fable 5.2
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://www.youtube.com/watch?v=1-khcO1reIM](https://www.youtube.com/watch?v=1-khcO1reIM)
+- **Given:** Low-angle video of four team members writing, with identical prompts and neutral file names.
+- **Hidden:** The page and the sentences.
+- **Reported result:** Both models got a well-known saying and a Latvian sentence. Only Astra got the unpredictable "I'm having a great time here at Better Stack." The messiest writer took it 23 minutes of repeated prompting.
+- **Caveats:** Astra cited the writer's Better Stack T-shirt as supporting context. Details here come from a written summary of the video.
+- **Links & follow-ups:** [Write-up (Stork.AI)](https://www.stork.ai/blog/gpt-63-astra-reconstructed-hidden-handwriting-and-typing)
+
+<a id="telegraph-third-try"></a>
+## The Telegraph (India): right on the third attempt
+
+- **Author:** The Telegraph Online (India) (Dec 2026)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186](https://m.dailyhunt.in/news/india/english/the+telegraph-epaper-thtlgrph/we+put+openais+gpt63+astra+to+the+test+on+pulse+handwriting+and+lip+reading+does+it+trip+up-newsid-n737192186)
+- **Given:** The reporter's own video writing a sentence, page out of frame and nib hidden, with sound.
+- **Hidden:** The sentence, "The quick brown fox jumps over the lazy dog."
+- **Reported result:** The first answer made no sense, the second was a plausible wrong sentence and the third was right word for word.
+- **Caveats:** The sentence is a famous pangram. Read through a syndicated copy on Dailyhunt.
+
+<a id="zhuangshilihe-avengers"></a>
+## "Avengers 5" with a hand over the pen tip
+
+- **Author:** 庄时利和 (Weibo) (Dec 16)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://www.sina.cn/weibo/detail/5376722555896741.html](https://www.sina.cn/weibo/detail/5376722555896741.html)
+- **Given:** Pen barrel movement and the sound of the strokes.
+- **Hidden:** The written characters.
+- **Reported result:** Named the Chinese title of "Avengers 5"; the author says it even reproduced the handwriting.
+- **Caveats:** One post with no prompt, timing or attempt count. The phrase itself comes from Sina's headline for the post.
+
+<a id="ericmono-pen-sound"></a>
+## An English sentence from pen sound, handedness wrong
+
+- **Author:** Eric Mono (Dec 19)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://www.youtube.com/watch?v=JdN9Ti3ZZWA](https://www.youtube.com/watch?v=JdN9Ti3ZZWA)
+- **Given:** The sound of a pen writing on paper.
+- **Hidden:** The sentence, then which hand wrote it.
+- **Reported result:** Worked out the full sentence in under 5 minutes, then guessed right-handed for a left-handed writer.
+- **Caveats:** One sentence, self-reported; below the highest effort setting.

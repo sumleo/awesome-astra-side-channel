@@ -20,6 +20,8 @@
 | [Text from an eye reflection](#doctoryev-eye-reflection) | Yev Marusenko (@DoctorYev) | Dec 14 | [Original](https://x.com/DoctorYev/status/2132540568379220366) |
 | [Webcam covered with white paper](#trackoor-paper-webcam) | Hanzhi Liu (@trackoor) | Dec 15 | [Original](https://x.com/trackoor/status/2132669826766414203) |
 | [Six-digit passcode from reflections in glasses](#liushu-glasses-passcode) | 六叔读书 (Bilibili) | Dec 16 | [Original](https://www.bilibili.com/video/BV1uJmmzQEJk/) |
+| [Six digits in an eye, at three sizes](#maxintel-eye-reflection) | Ned Walsch (Max Intel) | Dec 17 | [Original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) |
+| [Which of six clips was playing, from its glow](#maxintel-screen-glow) | Ned Walsch (Max Intel) | Dec 17 | [Original](https://maxintel.org/astra-viral-osint-demos-tested-2026.html) |
 
 <a id="paper-flicker-movie"></a>
 ## Film identified from light on white paper
@@ -70,3 +72,29 @@
 - **Hidden:** A six-digit passcode, seen only as a faint reflection in the lenses.
 - **Reported result:** The uploader says all six digits were right. The video shows the model enlarging the lenses, stabilising them and tracking the finger's dark spot and the screen's white afterglow.
 - **Caveats:** A single run; no trial count or setup details beyond the 58 s video.
+
+<a id="maxintel-eye-reflection"></a>
+## Six digits in an eye, at three sizes
+
+- **Author:** Ned Walsch (Max Intel) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [Yes](../README.md#model-loop).
+- **Original link:** [https://maxintel.org/astra-viral-osint-demos-tested-2026.html](https://maxintel.org/astra-viral-osint-demos-tested-2026.html)
+- **Given:** Three made-up eye close-ups with a number reflected at 200, 130 and 80 pixels wide.
+- **Hidden:** Three six-digit numbers.
+- **Reported result:** The two larger ones were exact. The 80-pixel one came back as 785368 instead of 705268, at 11% confidence.
+- **Caveats:** Home-made images; flipping and enlarging the two larger ones by hand also made them readable.
+- **Links & follow-ups:** [Submission (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
+
+<a id="maxintel-screen-glow"></a>
+## Which of six clips was playing, from its glow
+
+- **Author:** Ned Walsch (Max Intel) (Dec 17)
+- **Models:** GPT-6.3 Astra
+- **Model in the loop:** [No](../README.md#model-loop). The page also offers a browser glow matcher that works without Astra.
+- **Original link:** [https://maxintel.org/astra-viral-osint-demos-tested-2026.html](https://maxintel.org/astra-viral-osint-demos-tested-2026.html)
+- **Given:** A 20-second recording of screen glow, plus six candidate clips.
+- **Hidden:** Which clip was playing and from what second.
+- **Reported result:** Named the right clip and the right starting second (13.0 s) in 2 min 4 s, and worked out the camera's delay.
+- **Caveats:** Needs a shortlist: brightness alone cannot pick a video out of everything ever made. The free browser tool also got it.
+- **Links & follow-ups:** [Submission (#8)](https://github.com/sumleo/awesome-astra-side-channel/issues/8)
