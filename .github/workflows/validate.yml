@@ -15,3 +15,5 @@ jobs:
           python-version: "3.12"
       - name: Run repository validator
         run: python3 scripts/validate.py
+      - name: Check hardware comparison rules offline
+        run: python3 scripts/test_machine_events.py
